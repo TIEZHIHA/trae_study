@@ -40,6 +40,11 @@
 </header>
 <main>
   <section class="grid" id="cards"></section>
+  <section class="card" style="margin-top:14px" id="dv">
+    <h2>疾病逐条核验（最多 100 条）</h2>
+    <p class="muted">通过标准：药物/症状/检查/预防各 ≥1，且登记来源。仅统计库内真实记录。</p>
+    <div id="dvbody" class="muted">加载中…</div>
+  </section>
   <section class="card" style="margin-top:14px">
     <h2>药品说明书查询</h2>
     <div class="row"><input id="drug" placeholder="输入药品名，如 银翘解毒片" /><button onclick="lookup()">查询</button></div>
@@ -67,6 +72,17 @@ async function load(){
     card("准确性（题库回归）",kpi([[ac.rate+"%","通过率"],[ac.passed+"/"+ac.cases,"通过/总数"],[ac.failed,"失败"]])+
       (ac.failures&&ac.failures.length?`<pre>${JSON.stringify(ac.failures,null,1)}</pre>`:"")),
   ].join("");
+  renderDv(a.disease_verify);
+}
+function renderDv(dv){
+  const box=document.getElementById("dvbody");
+  if(!dv||!dv.diseases){box.textContent="暂无疾病数据";return}
+  const rows=(dv.items||[]).map(i=>`<tr>
+    <td>${i.disease}</td><td>${i.drugs}</td><td>${i.symptoms}</td><td>${i.checks}</td><td>${i.prevents}</td>
+    <td>${i.level||"—"}</td>
+    <td>${i.pass?'<span class="tag ok">通过</span>':'<span class="tag warn">缺 '+i.missing.join("/")+'</span>'}</td></tr>`).join("");
+  box.innerHTML=`<p>通过 ${dv.passed} / ${dv.diseases}（${dv.rate}%），来源登记 ${dv.with_source} 条</p>
+    <table><tr><th>疾病</th><th>药</th><th>症</th><th>查</th><th>防</th><th>等级</th><th>结果</th></tr>${rows}</table>`;
 }
 async function lookup(){
   const n=document.getElementById("drug").value.trim();

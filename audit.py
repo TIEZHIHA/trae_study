@@ -92,6 +92,76 @@ def compliance_audit():
     }
 
 
+def _missing_tally(items):
+    tally = {}
+    for i in items:
+        for k in i["missing"]:
+            tally[k] = tally.get(k, 0) + 1
+    return tally
+
+
+def disease_audit(limit=100):
+    """逐疾病完整性核验：四类关系是否齐全、来源是否登记。
+
+    通过标准（全部满足才算 pass）：药物/症状/检查/预防各 ≥1，且登记了来源。
+    只统计库内真实数据，缺什么如实标出，不做补齐或估算。
+    """
+    conn = storage.get_conn()
+    rows = conn.execute(
+        "SELECT name FROM nodes WHERE label='Disease' ORDER BY name LIMIT ?", (limit,)
+    ).fetchall()
+    meta = {}
+    for _, rec in _records():
+        name = rec.get("name")
+        if name:
+            meta[name] = rec.get("meta") or {}
+
+    items, passed = [], 0
+    for r in rows:
+        name = r["name"]
+        counts = {}
+        for rel in ("HAS_DRUG", "HAS_SYMPTOM", "NEED_CHECK", "PREVENTS"):
+            counts[rel] = conn.execute(
+                "SELECT COUNT(*) c FROM edges WHERE src_label='Disease' AND src_name=? AND rel=?",
+                (name, rel),
+            ).fetchone()["c"]
+        m = meta.get(name, {})
+        source = (m.get("来源") or m.get("来源链接") or "").strip()
+        level = (m.get("来源等级") or "").strip().upper()
+        lacks = [k for k, v in (("drug", counts["HAS_DRUG"]), ("symptom", counts["HAS_SYMPTOM"]),
+                                 ("check", counts["NEED_CHECK"]), ("prevent", counts["PREVENTS"]))
+                 if v == 0]
+        if not source:
+            lacks.append("source")
+        ok = not lacks
+        passed += ok
+        items.append({
+            "disease": name,
+            "drugs": counts["HAS_DRUG"], "symptoms": counts["HAS_SYMPTOM"],
+            "checks": counts["NEED_CHECK"], "prevents": counts["PREVENTS"],
+            "source": source, "level": level,
+            "missing": lacks, "pass": ok,
+        })
+    total = len(items)
+    return {
+        "diseases": total,
+        "passed": passed,
+        "failed": total - passed,
+        "rate": round(passed / total * 100, 1) if total else 0.0,
+        "with_source": sum(1 for i in items if i["source"]),
+        "missing_fields": _missing_tally(items),
+        "items": items,
+    }
+
+
+def _missing_tally(items):
+    tally = {}
+    for i in items:
+        for k in i["missing"]:
+            tally[k] = tally.get(k, 0) + 1
+    return tally
+
+
 def accuracy_audit(limit=100):
     """准确性：用题库回归验证，返回通过率与失败样例。"""
     r = qa_service.regression()
@@ -121,4 +191,5 @@ def report():
         "labels": label_audit(),
         "compliance": compliance_audit(),
         "accuracy": accuracy_audit(),
+        "disease_verify": disease_audit(limit=100),
     }

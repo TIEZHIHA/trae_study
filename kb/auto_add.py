@@ -18,12 +18,12 @@ from pathlib import Path
 
 import config
 from build_graph import merge_record, rebuild_from_clean
-from clean import parse_document, validate_record
+from clean import parse_documents, validate_record
 from kb import question_bank
 from segment import build_dict
 import storage
 
-SUPPORTED = {".md", ".txt", ".json", ".html"}
+SUPPORTED = {".md", ".txt", ".json", ".html", ".csv"}
 _SYNC_LOCK = threading.Lock()
 
 
@@ -61,52 +61,77 @@ def _read_text(path):
 
 
 def process_file(path, require_review=None):
-    """处理单个文件，返回 (状态, 详情)。状态：added / updated / pending / skipped / invalid。"""
+    """处理单个文件，返回 (状态, 详情)。状态：added / updated / pending / skipped / invalid。
+
+    一个文件可含多条疾病记录（CSV 按 disease 列聚合），因此逐条入库，
+    CSV 的记录键带疾病名后缀，避免同一文件内多条记录互相覆盖。
+    """
     require_review = config.KB_REQUIRE_REVIEW if require_review is None else require_review
     path_str = str(path)
-    doc_id = make_doc_id(path)
-    prev_id = storage.doc_by_path(path_str)
-    if storage.doc_exists(doc_id):
-        return "skipped", {"doc_id": doc_id, "reason": "已入库"}
-
+    file_id = make_doc_id(path)
     text = _read_text(path)
-    storage.save_raw(doc_id, path_str, text)  # 原始永久保留
+    records = parse_documents(text, source=path_str)
+    if not records:
+        return "invalid", {"doc_id": file_id, "reason": "解析结果为空"}
+    storage.save_raw(file_id, path_str, text)  # 原始永久保留
 
-    record = parse_document(text, source=path_str)
-    ok, reason = validate_record(record)
-    if not ok:
-        return "invalid", {"doc_id": doc_id, "reason": reason}
+    multi = len(records) > 1
+    planned, invalid = [], []
+    for rec in records:
+        ok, reason = validate_record(rec)
+        if not ok:
+            invalid.append({"name": rec.get("name") or "?", "reason": reason})
+            continue
+        rid = f"{file_id}#{rec['name']}" if multi else file_id
+        rpath = f"{path_str}#{rec['name']}" if multi else path_str
+        planned.append((rid, rpath, rec))
+
+    if not planned:
+        reason = invalid[0]["reason"] if invalid else "无有效记录"
+        return "invalid", {"doc_id": file_id, "reason": reason, "invalid": invalid}
 
     # 审核模式：先入 pending 队列，人工确认后再入图
     if require_review:
-        storage.save_pending(doc_id, path_str, record)
-        return "pending", {"doc_id": doc_id, "name": record["name"], "reason": "等待人工审核"}
+        for rid, rpath, rec in planned:
+            storage.save_pending(rid, rpath, rec)
+        return "pending", {"doc_id": file_id, "name": planned[0][2]["name"],
+                           "reason": "等待人工审核", "count": len(planned)}
 
-    storage.save_clean(doc_id, record)
-    storage.mark_doc(doc_id, path_str)
+    added_nodes = added_edges = questions = skipped = 0
+    updated = False
+    for rid, rpath, rec in planned:
+        if storage.doc_exists(rid):
+            skipped += 1
+            continue
+        prev_id = storage.doc_by_path(rpath)
+        storage.save_clean(rid, rec)
+        storage.save_drug_labels(rec.get("labels") or {}, meta=rec.get("meta") or {}, source=rpath)
+        storage.mark_doc(rid, rpath)
+        if prev_id and prev_id != rid:
+            storage.remove_doc(prev_id)
+            storage.qb_delete_entity(rec["name"])
+            updated = True
+        else:
+            s = merge_record(rec)
+            added_nodes += s["nodes_added"]
+            added_edges += s["edges_added"]
+        questions += question_bank.generate_for_record(rec)
 
-    # 同一文件内容变更：删旧版本记录后全量重建，旧关系不会残留
-    if prev_id and prev_id != doc_id:
-        storage.remove_doc(prev_id)
-        storage.qb_delete_entity(record["name"])
+    # 有替换时全量重建，旧版本删除的关系不会残留
+    if updated:
         rebuild_from_clean(truncate=True)
-        questions = question_bank.generate_for_record(record)
-        return "updated", {
-            "doc_id": doc_id,
-            "name": record["name"],
-            "replaced": prev_id[:8],
-            "questions": questions,
-        }
 
-    stats = merge_record(record)
-    questions = question_bank.generate_for_record(record)
+    if skipped == len(planned):
+        return "skipped", {"doc_id": file_id, "reason": "已入库"}
 
-    return "added", {
-        "doc_id": doc_id,
-        "name": record["name"],
-        "nodes_added": stats["nodes_added"],
-        "edges_added": stats["edges_added"],
+    return ("updated" if updated else "added"), {
+        "doc_id": file_id,
+        "name": planned[0][2]["name"],
+        "count": len(planned),
+        "nodes_added": added_nodes,
+        "edges_added": added_edges,
         "questions": questions,
+        "invalid": invalid,
     }
 
 
@@ -116,6 +141,7 @@ def approve(doc_id):
     if not record:
         return {"ok": False, "reason": "pending 中不存在该文档"}
     storage.save_clean(doc_id, record)
+    storage.save_drug_labels(record.get("labels") or {}, meta=record.get("meta") or {}, source=record.get("source", ""))
     stats = merge_record(record)
     questions = question_bank.generate_for_record(record)
     storage.mark_doc(doc_id, record.get("source", ""))

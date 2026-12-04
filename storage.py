@@ -111,6 +111,16 @@ def init_db():
             created_at TEXT
         );
 
+        -- 药品说明书：规格/用法用量/批准文号/厂家 + 权威来源
+        CREATE TABLE IF NOT EXISTS drug_labels (
+            drug          TEXT PRIMARY KEY,
+            fields        TEXT,
+            source        TEXT DEFAULT '',
+            source_url    TEXT DEFAULT '',
+            source_level  TEXT DEFAULT '',
+            retrieved_at  TEXT
+        );
+
         CREATE INDEX IF NOT EXISTS idx_edges_src ON edges(src_label, src_name, rel);
         CREATE INDEX IF NOT EXISTS idx_nodes_name ON nodes(name);
         """
@@ -136,6 +146,56 @@ def save_clean(doc_id, record: dict):
         (doc_id, json.dumps(record, ensure_ascii=False), now()),
     )
     conn.commit()
+
+
+# ---------------------------------------------------------------- 药品说明书
+def save_drug_labels(labels, meta=None, source=""):
+    """按药品名写入说明书字段（规格/用法用量/批准文号等），同一药品以最新写入为准。"""
+    if not labels:
+        return 0
+    meta = meta or {}
+    conn = get_conn()
+    saved = 0
+    for drug, fields in labels.items():
+        drug = (drug or "").strip()
+        if not drug or not fields:
+            continue
+        conn.execute(
+            "INSERT OR REPLACE INTO drug_labels(drug, fields, source, source_url, source_level, retrieved_at) "
+            "VALUES(?,?,?,?,?,?)",
+            (drug, json.dumps(fields, ensure_ascii=False),
+             meta.get("来源", ""), meta.get("来源链接", ""),
+             meta.get("来源等级", ""), now()),
+        )
+        saved += 1
+    conn.commit()
+    return saved
+
+
+def get_drug_label(drug):
+    conn = get_conn()
+    row = conn.execute("SELECT * FROM drug_labels WHERE drug=?", (drug,)).fetchone()
+    if not row:
+        return None
+    out = dict(row)
+    out["fields"] = json.loads(out["fields"] or "{}")
+    return out
+
+
+def labels_stats():
+    """说明书覆盖率与来源等级分布。"""
+    conn = get_conn()
+    total_drugs = conn.execute("SELECT COUNT(*) c FROM nodes WHERE label='Drug'").fetchone()["c"]
+    with_label = conn.execute("SELECT COUNT(*) c FROM drug_labels").fetchone()["c"]
+    rows = conn.execute(
+        "SELECT COALESCE(NULLIF(source_level,''),'未标注') lv, COUNT(*) c FROM drug_labels GROUP BY lv"
+    ).fetchall()
+    return {
+        "drugs_total": total_drugs,
+        "drugs_with_label": with_label,
+        "coverage": round(with_label / total_drugs, 3) if total_drugs else 0.0,
+        "by_level": {r["lv"]: r["c"] for r in rows},
+    }
 
 
 def doc_exists(doc_id):

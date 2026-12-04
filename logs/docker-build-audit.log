@@ -1,0 +1,49 @@
+﻿docker :  Image medqa:1.0.0 Building 
+所在位置 行:15 字符: 1693
++ ... ERM = 'dumb'; cd "D:\C\医药问答系统"; docker compose build app 2>&1 | Tee-O ...
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image medqa:1.0.0 Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 489B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 966B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.5s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#4 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 1.2s done
+#4 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 3.4s done
+#4 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 13.63MB / 14.47MB 7.1s
+#4 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 7.9s done
+#4 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.8s done
+#4 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.1s done
+#4 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.6s done
+#4 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 0.0s done
+#4 ...
+
+#5 [2/5] WORKDIR /app
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 161B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 30.67MB 2.0s done
+#7 DONE 2.0s
+
+#8 [3/5] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [4/5] RUN pip install --no-cache-dir "torch==2.6.0+cpu"         --find-links https://mirrors.aliyun.com/pytorch-wheels/cpu  && pip install --no-cache-dir -r requirements.txt
+#9 1.328 Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple, https://mirrors.aliyun.com/pytorch-wheels/cpu
+#9 1.328 Looking in links: https://mirrors.aliyun.com/pytorch-wheels/cpu
+#9 34.59 Collecting torch==2.6.0+cpu
+#9 34.91   Downloading https://mirrors.aliyun.com/pytorch-wheels/cpu/torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl (178.7 MB)

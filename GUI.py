@@ -26,6 +26,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 import config
+import audit
 import qa_service
 import runtime
 import storage
@@ -99,6 +100,16 @@ def mobile():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.get("/audit", response_class=HTMLResponse)
+def audit_page():
+    """数据质量审计页：规模、权威性、说明书覆盖、合规、准确性。"""
+    page = config.BASE_DIR / "web" / "audit.html"
+    if not page.exists():
+        return HTMLResponse("<h1>web/audit.html 缺失</h1>", status_code=500)
+    return HTMLResponse(page.read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store"})
+
+
 @app.get("/manifest.json")
 def manifest():
     return _serve(config.BASE_DIR / "web" / "manifest.json",
@@ -163,7 +174,25 @@ def demo_cases():
 
 @app.get("/admin/kb/stats")
 def kb_stats():
-    return auto_add.inbox_stats()
+    data = auto_add.inbox_stats()
+    data["labels"] = storage.labels_stats()
+    return data
+
+
+@app.get("/admin/kb/audit")
+def kb_audit():
+    """权威性 / 合规性 / 准确性三项审计，均为库内真实数据计算。"""
+    return audit.report()
+
+
+@app.get("/admin/drug/{name}")
+def drug_detail(name: str):
+    """药品说明书详情：规格、用法用量、批准文号、厂家与来源等级。"""
+    label = storage.get_drug_label(name)
+    if not label:
+        return JSONResponse({"found": False, "drug": name,
+                             "reason": "该药品暂无说明书数据，可向 data/inbox 补充"}, status_code=404)
+    return {"found": True, **label}
 
 
 @app.post("/admin/kb/sync")

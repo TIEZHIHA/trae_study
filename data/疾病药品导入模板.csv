@@ -1,0 +1,2 @@
+disease,alias,desc,symptom,drug,check,prevent,source,source_url,source_level,drug_name,spec,dosage,approval_no,manufacturer,indication,adverse,contraindication,caution,interaction,storage,validity
+示例疾病_请删除,示例别名,示例简介,示例症状,示例药品,示例检查,示例预防,国家药监局,https://www.nmpa.gov.cn,A,示例药品,0.5g*24片,口服一次4片一日3次,国药准字XXXXXXXX,示例药业,示例适应症,示例不良反应,示例禁忌,示例注意事项,示例相互作用,密封保存,24个月

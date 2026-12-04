@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数据质量审计 · 医药知识图谱问答</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--muted:#6b7a90;--line:#e3e9f2;--accent:#185fa5;--warn:#b45309;--ok:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{background:var(--accent);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:18px;font-weight:600}
+  header p{margin:6px 0 0;opacity:.85;font-size:13px}
+  main{max-width:1120px;margin:0 auto;padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  .kpi{display:flex;gap:18px;flex-wrap:wrap}
+  .kpi div{min-width:78px}
+  .kpi b{display:block;font-size:22px;line-height:1.2}
+  .kpi span{color:var(--muted);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px}
+  .tag.ok{background:#e6f4f1;color:var(--ok)}
+  .tag.warn{background:#fdf1e3;color:var(--warn)}
+  input,button{font:inherit}
+  input{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+  button{padding:8px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+  .row{display:flex;gap:8px;margin-bottom:10px}
+  .muted{color:var(--muted);font-size:12px}
+  pre{background:#0f172a;color:#d7e3f4;padding:12px;border-radius:8px;overflow:auto;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>数据质量审计</h1>
+  <p>权威性 · 合规性 · 准确性 —— 全部指标由库内真实记录计算，缺数据时如实显示 0</p>
+</header>
+<main>
+  <section class="grid" id="cards"></section>
+  <section class="card" style="margin-top:14px">
+    <h2>药品说明书查询</h2>
+    <div class="row"><input id="drug" placeholder="输入药品名，如 银翘解毒片" /><button onclick="lookup()">查询</button></div>
+    <div id="result" class="muted">说明：说明书字段来自 data/inbox 导入，未导入时返回「暂无数据」，不会编造。</div>
+  </section>
+</main>
+<script>
+async function j(u){const r=await fetch(u);return r.ok?r.json():{error:r.status}}
+function card(title,body){return `<div class="card"><h2>${title}</h2>${body}</div>`}
+function kpi(items){return `<div class="kpi">${items.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`}
+async function load(){
+  const a=await j("/admin/kb/audit");
+  if(a.error){document.getElementById("cards").innerHTML=card("加载失败","<p class='muted'>"+a.error+"</p>");return}
+  const s=a.scale,au=a.authority,lb=a.labels,cp=a.compliance,ac=a.accuracy;
+  const pct=v=>(v*100).toFixed(0)+"%";
+  document.getElementById("cards").innerHTML=[
+    card("知识规模",kpi([[s.diseases,"疾病"],[s.drugs,"药品"],[s.symptoms,"症状"],[s.checks,"检查"],[s.prevents,"预防"],[s.edges,"关系"]])),
+    card("权威性",kpi([[pct(au.source_coverage),"来源登记覆盖"],[au.with_level,"标注等级"],[au.authority_score||"—","加权权威分"]])+
+      `<p class="muted">等级：A 药监局/药典 · B 指南教材 · C 科普资料 · D 未标注</p>`),
+    card("说明书",kpi([[lb.drugs_with_label+"/"+lb.drugs_total,"已覆盖"],[pct(lb.coverage),"覆盖率"],[lb.drugs_missing_fields,"字段不全"]])+
+      `<p class="muted">必备字段：${(lb.required_fields||[]).join("、")}</p>`),
+    card("合规性",`<p>免责声明 <span class="tag ${cp.disclaimer?'ok':'warn'}">${cp.disclaimer?"已启用":"缺失"}</span></p>
+      <p>高风险就医拦截 <span class="tag ${cp.safety_intent?'ok':'warn'}">${cp.safety_intent?"已启用":"缺失"}</span></p>
+      <p class="muted">${(cp.notes||[]).join("；")}</p>`),
+    card("准确性（题库回归）",kpi([[ac.rate+"%","通过率"],[ac.passed+"/"+ac.cases,"通过/总数"],[ac.failed,"失败"]])+
+      (ac.failures&&ac.failures.length?`<pre>${JSON.stringify(ac.failures,null,1)}</pre>`:"")),
+  ].join("");
+}
+async function lookup(){
+  const n=document.getElementById("drug").value.trim();
+  const box=document.getElementById("result");
+  if(!n){box.textContent="请输入药品名";return}
+  const d=await j("/admin/drug/"+encodeURIComponent(n));
+  if(!d.found){box.innerHTML=`<p class="muted">${d.reason||"暂无说明书数据"}</p>`;return}
+  const f=d.fields||{};
+  box.innerHTML=`<table><tr><th>字段</th><th>内容</th></tr>
+    ${Object.entries(f).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
+    <tr><td>来源</td><td>${d.source||"—"}</td></tr>
+    <tr><td>来源链接</td><td>${d.source_url||"—"}</td></tr>
+    <tr><td>来源等级</td><td>${d.source_level||"—"}</td></tr>
+    <tr><td>抓取时间</td><td>${d.retrieved_at||"—"}</td></tr></table>`;
+}
+load();
+</script>
+</body>
+</html>

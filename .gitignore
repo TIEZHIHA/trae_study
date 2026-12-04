@@ -13,3 +13,6 @@ __pycache__/
 dist/
 logs/server.log
 .server.pid
+
+_tmp/
+_t_*.py

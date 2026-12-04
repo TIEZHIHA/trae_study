@@ -1,0 +1,7 @@
+﻿已找到 Ollama [Ollama.Ollama] 版本 0.40.20
+此应用程序由其所有者授权给你。
+Microsoft 对第三方程序包概不负责，也不向第三方程序包授予任何许可证。
+正在下载 https://github.com/ollama/ollama/releases/download/v0.40.20/OllamaSetup.exe
+执行此命令时发生意外错误： 
+InternetOpenUrl() failed.
+0x80072efd : unknown error

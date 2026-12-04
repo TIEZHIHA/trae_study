@@ -214,6 +214,16 @@ def ask(question):
             _, canonical, surface, _, _ = syms[0]
             symptom = canonical
             symptom_conf = round(min(1.0, len(surface) / max(2, len(canonical))), 2)
+
+    # 规则、模型、症状都没命中时，用向量检索兜底（Ollama 不可用时自动跳过）
+    if not entity and not symptom:
+        try:
+            import embed
+            hits = [h for h in embed.search(q, topk=3) if h[0] == "Disease"]
+            if hits:
+                entity, ner_conf, ner_source = hits[0][1], min(hits[0][2], 0.8), "vector"
+        except Exception:
+            pass
     timings["ner"] = round((time.perf_counter() - t1) * 1000, 2)
     trace.append({
         "step": "2.ner", "entity": entity, "confidence": ner_conf,

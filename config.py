@@ -43,6 +43,13 @@ ENABLE_MODEL = _env_bool("ENABLE_MODEL", True)
 # 置信度阈值：低于该值的识别结果走“低置信度澄清”兜底
 CONF_THRESHOLD = 0.75
 
+# 向量检索（可选）：本机 Ollama + qwen3-embedding:0.6b
+# 未安装 Ollama 或模型时自动降级为关键词检索，不影响主链路
+EMBED_ENABLED = os.getenv("MEDQA_EMBED", "1") == "1"
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+EMBED_MODEL = os.getenv("MEDQA_EMBED_MODEL", "qwen3-embedding:0.6b")
+EMBED_MIN_COS = float(os.getenv("MEDQA_EMBED_MIN_COS", "0.72"))
+
 # 演示服务监听地址与端口
 HOST = os.getenv("MEDQA_HOST", "0.0.0.0")
 PORT = _env_int("MEDQA_PORT", 8000)

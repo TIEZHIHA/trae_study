@@ -14,6 +14,10 @@ services:
       KB_SYNC_INTERVAL_MIN: "10"
       KB_REQUIRE_REVIEW: "false"
       ENABLE_MODEL: "true"
+      # 本地 Ollama 跑在宿主机，容器内走 host.docker.internal
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - medqa-data:/data
     healthcheck:

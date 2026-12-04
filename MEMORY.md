@@ -71,8 +71,53 @@
 - 修复：`schema.INTENT_CN` 增加 9 类中文名，响应加 `intent_cn`，前端优先展示中文。
 - 结果：界面显示“用药咨询”。
 
+### 7. 2026-12-04 向量兜底劫持症状问句
+
+- 时间：上午
+- 操作：`qa_service.answer()` 接入 Ollama 向量兜底后跑回归
+- 报错原文：回归从 36/36 掉到 34/36；`发热怎么办`、`单侧搏动性头痛怎么办` 的 status 由 `ok` 变 `empty`
+- 根因：向量检索放在症状抽取之前，把「发热」这类症状词强判为 Disease 实体，抢走了症状驱动分支。
+- 修复：调整顺序为「规则 → 模型 → 症状抽取 → 仅在无 entity 且无 symptom 时向量兜底」，`ner_source="vector"`。
+- 结果：回归恢复 36/36 100%。
+
+### 8. 2026-12-04 Ollama 安装直连失败
+
+- 时间：上午
+- 操作：`winget install Ollama.Ollama`
+- 报错原文：`InternetOpenUrl() failed 0x80072efd`
+- 根因：访问 `github.com` 下载 `OllamaSetup.exe` 被网络阻断。
+- 修复：改用 `https://gh-proxy.com/https://github.com/.../OllamaSetup.exe`（ghproxy.net 超时、mirror.ghproxy.com 无法解析），curl 下载 1889.1MB 后 `/SILENT` 安装。
+- 结果：`ollama version 0.40.20`，`qwen3-embedding:0.6b` 609.5MB 拉取成功。
+
+### 9. 2026-12-04 向量索引构建超时
+
+- 时间：上午
+- 操作：`embed.build_index(force=True)`
+- 报错原文：`TimeoutError` 调 `/api/embed`（默认 20s）
+- 根因：模型冷启动耗时超过 20 秒。
+- 修复：`_post` 超时改 180s，embed 按 32 条分批。
+- 结果：`indexed=127`。
+
+### 10. 2026-12-04 容器镜像未包含向量代码
+
+- 时间：17:00
+- 操作：`curl /admin/embed/status`
+- 报错原文：`{"detail":"Not Found"}`；容器内 `grep 'import embed' /app/qa_service.py` 无结果
+- 根因：镜像在 embed 兜底与路由改动之前构建，容器跑的是旧代码。
+- 修复：`docker compose up -d --build --wait` 重建；compose 增加 `OLLAMA_HOST=http://host.docker.internal:11434` 与 `extra_hosts`。
+- 结果：容器内 `available=true / indexed=127`，verify 23 PASS + 1 SKIP，selfcheck 94。
+
+### 11. 2026-12-04 medqa-rag 抢占 8000 端口
+
+- 时间：上午
+- 操作：`docker stop` 旧容器后重启本项目
+- 报错原文：容器反复被重建并占用 `8000`
+- 根因：`medqa-rag` compose 项目带 `restart` 策略，单容器 stop 会被 compose 拉起。
+- 修复：`docker compose -p medqa-rag down` 移除整组容器。
+- 结果：8000 端口交还给 `medqa_app`。
+
 ## 环境事实
 
-- 未安装 Docker；`docker --version` 报“无法将 docker 项识别为 cmdlet”。
+- 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

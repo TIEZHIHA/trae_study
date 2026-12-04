@@ -27,6 +27,7 @@ from pydantic import BaseModel
 
 import config
 import audit
+import embed
 import qa_service
 import runtime
 import storage
@@ -177,6 +178,30 @@ def kb_stats():
     data = auto_add.inbox_stats()
     data["labels"] = storage.labels_stats()
     return data
+
+
+@app.get("/admin/embed/status")
+def embed_status():
+    """向量检索状态：Ollama 是否在线、模型是否就绪、索引条数。"""
+    ok = embed.available()
+    indexed = 0
+    if ok:
+        try:
+            indexed = embed.build_index().get("indexed", 0)
+        except Exception:
+            indexed = -1
+    return {"available": ok, "model": config.EMBED_MODEL, "indexed": indexed,
+            "min_cos": config.EMBED_MIN_COS}
+
+
+@app.get("/admin/embed/search")
+def embed_search(q: str, topk: int = 5):
+    """语义检索调试接口：返回最相近的节点与相似度。"""
+    if not embed.available():
+        return JSONResponse({"ok": False, "reason": "Ollama 或模型未就绪"}, status_code=503)
+    hits = embed.search(q, topk=topk, min_cos=0.0)
+    return {"ok": True, "query": q,
+            "hits": [{"label": l, "name": n, "score": s} for l, n, s in hits]}
 
 
 @app.get("/admin/kb/audit")

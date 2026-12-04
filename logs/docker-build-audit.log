@@ -47,3 +47,156 @@
 #9 1.328 Looking in links: https://mirrors.aliyun.com/pytorch-wheels/cpu
 #9 34.59 Collecting torch==2.6.0+cpu
 #9 34.91   Downloading https://mirrors.aliyun.com/pytorch-wheels/cpu/torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl (178.7 MB)
+#9 1014.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.7/178.7 MB 203.2 kB/s eta 0:00:00
+#9 1021.7 Collecting filelock (from torch==2.6.0+cpu)
+#9 1021.8   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl (244 kB)
+#9 1022.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.9/244.9 kB 814.5 kB/s eta 0:00:00
+#9 1028.6 Collecting typing-extensions>=4.10.0 (from torch==2.6.0+cpu)
+#9 1028.6   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 1029.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 103.8 kB/s eta 0:00:00
+#9 1035.8 Collecting networkx (from torch==2.6.0+cpu)
+#9 1035.9   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/9e/c9/b2622292ea83fbb4ec318f5b9ab867d0a28ab43c5717bb85b0a5f6b3b0a4/networkx-3.6.1-py3-none-any.whl (2.1 MB)
+#9 1038.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 878.1 kB/s eta 0:00:00
+#9 1045.4 Collecting jinja2 (from torch==2.6.0+cpu)
+#9 1045.5   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 1045.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 711.6 kB/s eta 0:00:00
+#9 1053.0 Collecting fsspec (from torch==2.6.0+cpu)
+#9 1053.2   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#9 1053.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 756.8 kB/s eta 0:00:00
+#9 1060.8 Collecting sympy==1.13.1 (from torch==2.6.0+cpu)
+#9 1061.0   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl (6.2 MB)
+#9 1070.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 676.2 kB/s eta 0:00:00
+#9 1077.7 Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0+cpu)
+#9 1077.9   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl (536 kB)
+#9 1079.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 407.5 kB/s eta 0:00:00
+#9 1087.6 Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0+cpu)
+#9 1087.9   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/81/a5/a513b76c139a3915b43404324e55c0b7979ae4f0d39eb6f075b0282e90a8/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 1088.1 Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+#9 1099.3 Successfully installed MarkupSafe-3.0.4 filelock-4.3.2 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+#9 1099.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 1107.7 
+#9 1107.7 [notice] A new release of pip is available: 24.0 -> 26.3
+#9 1107.7 [notice] To update, run: pip install --upgrade pip
+#9 1108.4 Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple, https://mirrors.aliyun.com/pytorch-wheels/cpu
+#9 1110.3 Collecting fastapi>=0.110 (from -r requirements.txt (line 3))
+#9 1110.5   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5f/f7/7b5ee0a6b83e48196f2b7c7f407c917dbaa5996f37e91aa29e4c0f258fe7/fastapi-0.165.1-py3-none-any.whl (159 kB)
+#9 1112.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 159.9/159.9 kB 67.8 kB/s eta 0:00:00
+#9 1113.4 Collecting uvicorn>=0.29 (from -r requirements.txt (line 4))
+#9 1113.7   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d2/05/3f8e143f2180eb21ed5e28b3c319143960c797c68852744c4d9116480928/uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#9 1113.8      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.5/87.5 kB 736.2 kB/s eta 0:00:00
+#9 1114.6 Collecting requests>=2.31 (from -r requirements.txt (line 5))
+#9 1114.8   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl (73 kB)
+#9 1115.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 497.5 kB/s eta 0:00:00
+#9 1116.8 Collecting watchdog>=4.0 (from -r requirements.txt (line 6))
+#9 1117.0   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/2a/71/982ce908118adf7c876b0946099a0cbff5cd4e22cf7ddd96ca22290df632/watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (116 kB)
+#9 1117.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.1/116.1 kB 391.3 kB/s eta 0:00:00
+#9 1117.3 Requirement already satisfied: torch>=2.0 in /usr/local/lib/python3.11/site-packages (from -r requirements.txt (line 7)) (2.6.0+cpu)
+#9 1125.3 Collecting matplotlib>=3.8 (from -r requirements.txt (line 8))
+#9 1125.8   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/2e/a4/1ca765c63a60e3096ae2ad132eb25f6f7eab0377418cd0472808befd9665/matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+#9 1200.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 162.4 kB/s eta 0:00:00
+#9 1206.1 Collecting numpy>=1.26 (from -r requirements.txt (line 9))
+#9 1206.3   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/02/03/74fe2a4cb3817d94d86402f2506554130a2f01414e299b5a843e5a8a957f/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#9 1261.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 295.2 kB/s eta 0:00:00
+#9 1262.7 Collecting starlette>=1.6.0 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1263.0   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 1263.0      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 1.3 MB/s eta 0:00:00
+#9 1264.1 Collecting anyio>=4.1.0 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1264.4   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 1264.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 384.7 kB/s eta 0:00:00
+#9 1268.2 Collecting pydantic>=2.9.0 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1268.6   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 1269.5      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 502.8 kB/s eta 0:00:00
+#9 1269.5 Requirement already satisfied: typing-extensions>=4.8.0 in /usr/local/lib/python3.11/site-packages (from fastapi>=0.110->-r requirements.txt (line 3)) (4.16.0)
+#9 1270.1 Collecting typing-inspection>=0.4.2 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1270.3   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 1271.4 Collecting annotated-doc>=0.0.2 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1271.6   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#9 1272.9 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110->-r requirements.txt (line 3))
+#9 1273.1   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#9 1273.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 191.9 kB/s eta 0:00:00
+#9 1274.3 Collecting click>=7.0 (from uvicorn>=0.29->-r requirements.txt (line 4))
+#9 1274.5   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl (126 kB)
+#9 1275.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 138.8 kB/s eta 0:00:00
+#9 1276.0 Collecting h11>=0.8 (from uvicorn>=0.29->-r requirements.txt (line 4))
+#9 1276.2   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl (37 kB)
+#9 1281.4 Collecting charset_normalizer<4,>=2 (from requests>=2.31->-r requirements.txt (line 5))
+#9 1281.5   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/98/ff/6b85c4ee2809f4dbfcee89d128f64d2e5141f2d4c3191cb00048bb93b150/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#9 1282.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 313.2 kB/s eta 0:00:00
+#9 1282.8 Collecting idna<4,>=2.5 (from requests>=2.31->-r requirements.txt (line 5))
+#9 1282.9   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl (69 kB)
+#9 1283.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 327.4 kB/s eta 0:00:00
+#9 1283.8 Collecting urllib3<3,>=1.26 (from requests>=2.31->-r requirements.txt (line 5))
+#9 1283.9   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 1284.2      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 498.3 kB/s eta 0:00:00
+#9 1284.7 Collecting certifi>=2023.5.7 (from requests>=2.31->-r requirements.txt (line 5))
+#9 1284.8   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 1285.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 189.5 kB/s eta 0:00:00
+#9 1285.4 Requirement already satisfied: filelock in /usr/local/lib/python3.11/site-packages (from torch>=2.0->-r requirements.txt (line 7)) (4.3.2)
+#9 1285.4 Requirement already satisfied: networkx in /usr/local/lib/python3.11/site-packages (from torch>=2.0->-r requirements.txt (line 7)) (3.6.1)
+#9 1285.4 Requirement already satisfied: jinja2 in /usr/local/lib/python3.11/site-packages (from torch>=2.0->-r requirements.txt (line 7)) (3.1.6)
+#9 1285.4 Requirement already satisfied: fsspec in /usr/local/lib/python3.11/site-packages (from torch>=2.0->-r requirements.txt (line 7)) (2026.9.0)
+#9 1285.4 Requirement already satisfied: sympy==1.13.1 in /usr/local/lib/python3.11/site-packages (from torch>=2.0->-r requirements.txt (line 7)) (1.13.1)
+#9 1285.4 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch>=2.0->-r requirements.txt (line 7)) (1.3.0)
+#9 1287.2 Collecting contourpy>=1.0.1 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1287.4   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5f/4b/6157f24ca425b89fe2eb7e7be642375711ab671135be21e6faa100f7448c/contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+#9 1288.3      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 372.5 kB/s eta 0:00:00
+#9 1289.1 Collecting cycler>=0.10 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1289.2   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#9 1296.1 Collecting fonttools>=4.28.2 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1296.3   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/36/73/2e685084251b7b5724d20a4caddcb4e60b027d0b3a60cec7d78a3bc9f98f/fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+#9 1317.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 321.7 kB/s eta 0:00:00
+#9 1319.6 Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1319.7   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/89/00/05c2d0369ac322d22d5c05f84b5c4a6856fa6207fbae42869108a28f0383/kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+#9 1323.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 423.1 kB/s eta 0:00:00
+#9 1323.1 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.11/site-packages (from matplotlib>=3.8->-r requirements.txt (line 8)) (26.4)
+#9 1327.8 Collecting pillow>=9 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1328.0   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/36/46/f509b74787f40ce0627501089d630b2c741b63b244c1f40b640b3b01e181/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#9 1348.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 349.4 kB/s eta 0:00:00
+#9 1349.2 Collecting pyparsing>=3 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1349.4   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#9 1349.7      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 341.3 kB/s eta 0:00:00
+#9 1350.9 Collecting python-dateutil>=2.7 (from matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1351.4   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#9 1351.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 369.8 kB/s eta 0:00:00
+#9 1352.3 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi>=0.110->-r requirements.txt (line 3))
+#9 1352.5   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 1390.2 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi>=0.110->-r requirements.txt (line 3))
+#9 1390.8   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/bd/77/9520ca4c8f9bac81c2c4124389a8413c9d0e97e054b1d0c854b71e104297/pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 1426.4      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 63.0 kB/s eta 0:00:00
+#9 1427.0 Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.8->-r requirements.txt (line 8))
+#9 1427.4   Downloading https://pypi.tuna.tsinghua.edu.cn/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 1431.6      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 81.4 kB/s eta 0:00:00
+#9 1431.6 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.11/site-packages (from jinja2->torch>=2.0->-r requirements.txt (line 7)) (3.0.4)
+#9 1431.8 Installing collected packages: watchdog, urllib3, tzdata, typing-inspection, pyparsing, pydantic-core, pillow, opentelemetry-api, numpy, kiwisolver, idna, h11, fonttools, cycler, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, requests, python-dateutil, pydantic, contourpy, anyio, starlette, matplotlib, fastapi
+#9 1436.5 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 contourpy-1.3.3 cycler-0.12.1 fastapi-0.165.1 fonttools-4.69.1 h11-0.16.0 idna-3.20 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.4.6 opentelemetry-api-1.45.3 pillow-13.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-4.0.0 requests-2.34.2 starlette-1.10.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.55.0 watchdog-7.1.1
+#9 1436.5 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 1437.9 
+#9 1437.9 [notice] A new release of pip is available: 24.0 -> 26.3
+#9 1437.9 [notice] To update, run: pip install --upgrade pip
+#9 DONE 1438.7s
+
+#10 [3/5] COPY requirements.txt .
+#10 CACHED
+
+#11 [4/5] RUN pip install --no-cache-dir "torch==2.6.0+cpu"         --find-links https://mirrors.aliyun.com/pytorch-wheels/cpu  && pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [5/5] COPY . .
+#12 DONE 0.3s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 24.0s done
+#13 exporting manifest sha256:7a0155ebc9afe63fa7c75234f1d77abd29387c87b6537f64fb7765a7add275b4 0.0s done
+#13 exporting config sha256:20d079b62bb41e7345f5d195fe9d349a2b4559afe3e25c8ad1dd31e4f73d3a3f 0.0s done
+#13 exporting attestation manifest sha256:ac8bcf90aa8fc4a9b3c5024f3cb428881f78b6d3b104da01d749be400e7d4d67 0.0s done
+#13 exporting manifest list sha256:90e8019214c5054109b3b68890db072557d2be98de5674d01f3680886945eeb5
+#13 exporting manifest list sha256:90e8019214c5054109b3b68890db072557d2be98de5674d01f3680886945eeb5 0.0s done
+#13 naming to docker.io/library/medqa:1.0.0 done
+#13 unpacking to docker.io/library/medqa:1.0.0
+#13 unpacking to docker.io/library/medqa:1.0.0 10.0s done
+#13 DONE 34.2s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.1s
+ Image medqa:1.0.0 Built 

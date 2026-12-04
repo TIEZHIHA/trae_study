@@ -61,3 +61,24 @@ py -3 -m models.train_all
 | D5 备份安全 | 定时 + 打包 + 排除 + 扫描 + 认证齐备 | 默认 dry run |
 | D6 演示 | 网页六区块 + PWA + 移动壳 + 8 条用例 | 截图在 `evidence/` |
 | D7 代码文档 | 模块分层、配置集中、方案与 NOTES 齐备 | — |
+
+## 7. macOS 验证（未完成，原因如实记录）
+
+尝试用 GitHub Actions 的托管 macOS runner 补齐跨平台证据，失败原因：
+
+| 尝试 | 结果 |
+| --- | --- |
+| `runs-on: macos-14` | 立即取消，注解 `The configuration 'macos-14-arm64-us-default' is not supported` |
+| `runs-on: macos-13` | 排队 24 小时后被取消，注解 `exceeded the maximum execution time while awaiting a runner for 24h` |
+
+结论：该账号下 GitHub 托管 macOS runner 不可用（无可用配额/区域限制），
+与仓库是否公开无关。`.github/workflows/macos-verify.yml` 保留为手动触发（`workflow_dispatch`），
+在有 macOS runner 配额的环境下可直接使用。
+
+V5 跨平台验证仍需在实体 Mac 上执行 `./up.sh && ./verify.sh`，
+把 `evidence/verify-*.log` 带回本机后重跑 `python selfcheck.py` 即可转为 PASS。
+
+## 8. 仓库公开后的安全检查
+
+仓库已设为公开，用 `backup/sensitive.py` 扫描全部 94 个已跟踪文件：
+命中 0（无密钥、私钥、手机号、身份证、密码赋值）。`.env`、模型权重、SQLite 库均在 `.gitignore` 中。

@@ -2,11 +2,8 @@ name: macos-verify
 
 # 在 macOS runner 上跑一次完整启动 + 验证，把含 Darwin 的日志提交回仓库，
 # 用于补齐 V5 跨平台证据（本地只有 Windows）。
-# 触发：修改本文件或手动 workflow_dispatch。
+# 触发：手动 workflow_dispatch（自动触发已关闭，见 NOTES 说明）
 on:
-  push:
-    paths:
-      - ".github/workflows/macos-verify.yml"
   workflow_dispatch:
 
 permissions:

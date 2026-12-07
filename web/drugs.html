@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>药物库 · 医药知识图谱问答</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--muted:#6b7a90;--line:#e3e9f2;--accent:#185fa5;--warn:#b45309;--ok:#0f766e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{background:var(--accent);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  header h1{margin:0;font-size:18px;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:13px}
+  header a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.5);padding:4px 10px;border-radius:99px;margin-left:8px}
+  main{max-width:1120px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  .kpi{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+  .kpi b{display:block;font-size:22px;line-height:1.2}
+  .kpi span{color:var(--muted);font-size:12px}
+  input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#eff5fc}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px}
+  .tag.ok{background:#e6f4f1;color:var(--ok)}
+  .tag.warn{background:#fdf1e3;color:var(--warn)}
+  .muted{color:var(--muted);font-size:12px}
+  .scroll{max-height:620px;overflow:auto}
+  .field{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .field span:first-child{color:var(--muted)}
+  a.src{color:var(--accent);word-break:break-all}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>药物库</h1>
+    <p>按名称检索药品 · 查看说明书原文与权威来源 · 关联疾病</p>
+  </div>
+  <div><a href="/">智能问答</a><a href="/audit">数据审计</a></div>
+</header>
+<main>
+  <section class="card">
+    <div class="kpi" id="kpi"></div>
+    <input id="q" placeholder="输入药品名或关键字，如 阿莫西林 / 他汀" oninput="load()" />
+    <div class="scroll">
+      <table>
+        <thead><tr><th>药品</th><th>关联疾病</th><th>说明书</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="3" class="muted">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card" id="detail">
+    <h2>说明书详情</h2>
+    <p class="muted">点击左侧药品查看。未收录说明书的药品会如实提示「暂无数据」，不会编造。</p>
+  </section>
+</main>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function j(u){const r=await fetch(u);return r.ok?r.json():{error:r.status}}
+let timer=null;
+function load(){
+  clearTimeout(timer);
+  timer=setTimeout(async()=>{
+    const q=encodeURIComponent(document.getElementById("q").value.trim());
+    const d=await j("/api/drugs?q="+q+"&limit=300");
+    if(d.error){document.getElementById("rows").innerHTML=`<tr><td colspan="3" class="muted">加载失败 ${d.error}</td></tr>`;return}
+    const pct=(d.coverage*100).toFixed(0)+"%";
+    document.getElementById("kpi").innerHTML=
+      `<div><b>${d.total}</b><span>药品总数</span></div>
+       <div><b>${d.with_label}</b><span>已收录说明书</span></div>
+       <div><b>${pct}</b><span>说明书覆盖率</span></div>`;
+    document.getElementById("rows").innerHTML=(d.items||[]).map(it=>`<tr onclick="show('${esc(it.name).replace(/'/g,"\\'")}')">
+      <td>${esc(it.name)}</td><td>${it.diseases}</td>
+      <td>${it.has_label?'<span class="tag ok">有</span>':'<span class="tag warn">无</span>'}</td></tr>`).join("")
+      ||`<tr><td colspan="3" class="muted">未找到匹配药品</td></tr>`;
+  },180);
+}
+async function show(name){
+  const box=document.getElementById("detail");
+  box.innerHTML=`<h2>说明书详情</h2><p class="muted">加载中…</p>`;
+  const d=await j("/admin/drug/"+encodeURIComponent(name));
+  if(!d.found){
+    box.innerHTML=`<h2>${esc(name)}</h2><p class="muted">${esc(d.reason||"暂无说明书数据")}</p>`;
+    return;
+  }
+  const f=d.fields||{};
+  box.innerHTML=`<h2>${esc(d.drug)}</h2>`+
+    Object.entries(f).map(([k,v])=>`<div class="field"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")+
+    `<div class="field"><span>来源</span><span>${esc(d.source||"—")}</span></div>
+     <div class="field"><span>来源等级</span><span>${esc(d.source_level||"—")}</span></div>
+     <div class="field"><span>来源链接</span><span>${d.source_url?`<a class="src" href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source_url)}</a>`:"—"}</span></div>
+     <div class="field"><span>收录时间</span><span>${esc(d.retrieved_at||"—")}</span></div>`;
+}
+load();
+</script>
+</body>
+</html>

@@ -111,6 +111,27 @@ def audit_page():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.get("/drugs", response_class=HTMLResponse)
+def drugs_page():
+    """药物库网页版：检索药品、查看说明书与关联疾病。"""
+    page = config.BASE_DIR / "web" / "drugs.html"
+    if not page.exists():
+        return HTMLResponse("<h1>web/drugs.html 缺失</h1>", status_code=500)
+    return HTMLResponse(page.read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/drugs")
+def api_drugs(q: str = "", limit: int = 200):
+    stats = storage.labels_stats()
+    return {
+        "total": stats["drugs_total"],
+        "with_label": stats["drugs_with_label"],
+        "coverage": stats["coverage"],
+        "items": storage.list_drugs(q, limit),
+    }
+
+
 @app.get("/manifest.json")
 def manifest():
     return _serve(config.BASE_DIR / "web" / "manifest.json",

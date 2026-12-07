@@ -359,6 +359,24 @@ def find_disease(name):
     return dict(row) if row else None
 
 
+def list_drugs(q="", limit=200):
+    """药品列表：名称/别名/关联疾病数/是否已有说明书，按关联疾病数降序。"""
+    conn = get_conn()
+    like = f"%{(q or '').strip()}%"
+    rows = conn.execute(
+        """SELECT n.name, n.alias, n.desc,
+                  (SELECT COUNT(*) FROM drug_labels l WHERE l.drug=n.name) AS has_label,
+                  (SELECT COUNT(*) FROM edges e
+                    WHERE e.rel='HAS_DRUG' AND e.dst_label='Drug' AND e.dst_name=n.name) AS diseases
+           FROM nodes n
+           WHERE n.label='Drug' AND n.name LIKE ?
+           ORDER BY diseases DESC, n.name
+           LIMIT ?""",
+        (like, limit),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def disease_meta(name):
     """取某疾病在清洗层登记的来源元信息（来源/来源链接/来源等级）。"""
     conn = get_conn()

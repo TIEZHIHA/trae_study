@@ -375,6 +375,40 @@ def search_entity(label, q, limit=8):
     return [dict(r) for r in rows]
 
 
+def list_entities(label, limit=200):
+    """列出某类节点（名称/别名/描述），供联想与分诊选项使用。"""
+    conn = get_conn()
+    rows = conn.execute(
+        "SELECT name, alias, desc FROM nodes WHERE label=? ORDER BY name LIMIT ?",
+        (label, limit),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def suggest(q, limit=8, labels=None):
+    """跨 Label 名称/别名联想：名称前缀命中优先，其次短名，便于口语落位。"""
+    q = (q or "").strip()
+    if not q:
+        return []
+    labels = labels or ["Disease", "Drug", "Symptom"]
+    out, seen = [], set()
+    for label in labels:
+        for r in search_entity(label, q, limit):
+            key = (label, r["name"])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({
+                "label": label,
+                "name": r["name"],
+                "alias": r.get("alias", ""),
+                "desc": r.get("desc", ""),
+            })
+    out.sort(key=lambda x: (0 if x["name"].startswith(q) else 1,
+                            len(x["name"]), x["name"]))
+    return out[:limit]
+
+
 def list_drugs(q="", limit=200):
     """药品列表：名称/别名/关联疾病数/是否已有说明书，按关联疾病数降序。"""
     conn = get_conn()

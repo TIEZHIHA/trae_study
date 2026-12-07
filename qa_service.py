@@ -21,6 +21,7 @@ from schema import (
     MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_SAFETY, PENDING_CN, PENDING_RULES, REL_CN,
     RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO, SOLUTION_PREVENT,
     TEMPLATES, CAUTION_NOTE,
+    TRIAGE_DEPARTMENTS, TRIAGE_DISCLAIMER, TRIAGE_RED_KEYWORDS,
 )
 from segment import build_dict, pick_disease
 
@@ -211,8 +212,11 @@ def _model_entity(question, model):
     return {"canonical": word[1], "conf": hit["conf"], "surface": hit["surface"]}
 
 
-def ask(question):
-    """主入口。所有分支都会写入 qa_logs，便于错误答案回流。"""
+def ask(question, context=None):
+    """主入口。所有分支都会写入 qa_logs，便于错误答案回流。
+
+    context 为上一轮回答的主实体，仅在追问含指代词且本轮未识别到实体时沿用。
+    """
     t0 = time.perf_counter()
     timings = {}
     trace = []
@@ -257,12 +261,27 @@ def ask(question):
                 entity, ner_conf, ner_source = hits[0][1], min(hits[0][2], 0.8), "vector"
         except Exception:
             pass
+
     timings["ner"] = round((time.perf_counter() - t1) * 1000, 2)
     trace.append({
         "step": "2.ner", "entity": entity, "confidence": ner_conf,
         "source": ner_source,
         "entities": [{"label": e[0], "name": e[1], "surface": e[2]} for e in entities],
     })
+
+    # 多轮指代：本轮没识别到实体/症状时，沿用上一轮实体（仅限「它/这个/那/还」类追问）
+    if not entity and not symptom and context:
+        ref_words = ("它", "这个", "这种", "那", "该病", "这个病", "这病", "还", "继续", "呢")
+        if any(w in q for w in ref_words):
+            ctx = (context or "").strip()
+            if ctx and storage.find_disease(ctx):
+                entity, ner_conf, ner_source = ctx, 0.9, "context"
+            elif ctx:
+                hits = storage.search_entity("Symptom", ctx, 1)
+                if hits and hits[0]["name"] == ctx:
+                    symptom, symptom_conf = ctx, 0.9
+            if entity or symptom:
+                trace.append({"step": "2b.context", "entity": entity or symptom})
 
     # ---- 3. 意图分类（规则优先，模型补充）
     t2 = time.perf_counter()
@@ -495,6 +514,139 @@ def symptom_profile(query):
         "diseases": diseases,
         "caution_note": CAUTION_NOTE,
         "safety": SAFETY_NOTE,
+    }
+
+
+# ---------------------------------------------------------------- 智能分诊
+def _resolve_triage_symptoms(selected, free_text):
+    """把勾选/输入的症状落到图谱规范名；未收录的原样返回，绝不推测。"""
+    matched, unmatched = [], []
+    for raw in selected or []:
+        raw = (raw or "").strip()
+        if not raw:
+            continue
+        hits = storage.search_entity("Symptom", raw, 1)
+        if hits:
+            name = hits[0]["name"]
+        else:
+            unmatched.append(raw)
+            continue
+        if name not in matched:
+            matched.append(name)
+
+    text = (free_text or "").strip()
+    if text:
+        for surface, (label, canonical) in build_dict().items():
+            if label != "Symptom" or len(surface) < 2:
+                continue
+            if surface in text and canonical not in matched:
+                matched.append(canonical)
+    return matched, unmatched
+
+
+def _triage_red_flags(selected, free_text):
+    """红旗症状 = 勾选项 + 自由描述中的高风险说法，去重保序。"""
+    hits = [f for f in (selected or []) if f]
+    for word, flag in TRIAGE_RED_KEYWORDS.items():
+        if word in (free_text or "") and flag not in hits:
+            hits.append(flag)
+    return hits
+
+
+def triage(symptoms=None, population="adult", duration="", free_text="",
+           red_flags=None, chronic=False):
+    """规则分诊：红旗 -> 急诊；人群/病程/多症状 -> 24h 就医；否则观察。"""
+    matched, unmatched = _resolve_triage_symptoms(symptoms, free_text)
+    flags = _triage_red_flags(red_flags, free_text)
+
+    # 症状 -> 可能疾病：按命中症状数与覆盖率排序，只展示图谱已有记录
+    scores = {}
+    for s in matched:
+        for row in storage.diseases_by_symptom(s):
+            scores.setdefault(row["disease"], set()).add(s)
+    ranked = sorted(scores.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    diseases = []
+    for name, hit in ranked[:5]:
+        total = len(_rel_names(name, "HAS_SYMPTOM"))
+        diseases.append({
+            "name": name,
+            "desc": (storage.find_disease(name) or {}).get("desc", ""),
+            "matched": sorted(hit),
+            "matched_count": len(hit),
+            "total_symptoms": total,
+            "coverage": round(len(hit) / total, 2) if total else 0.0,
+        })
+
+    fever = any(s in matched for s in ("发热", "低热", "中度发热", "高热", "发热寒战"))
+    reasons = []
+    level = "green"
+
+    if flags:
+        level = "red"
+        reasons.append("勾选或描述了红旗症状：" + "、".join(flags))
+    elif not matched:
+        level = "unknown"
+    else:
+        if population == "pregnant" and (
+                fever or any(s in matched for s in ("腹痛", "下腹痛", "头痛", "呕吐"))):
+            level = "orange"
+            reasons.append("孕期出现发热、腹痛、头痛或呕吐，建议尽快到产科或急诊评估")
+        if population == "infant" and fever:
+            level = "orange"
+            reasons.append("1 岁以下婴幼儿发热，建议 24 小时内到儿科就诊")
+        elif population == "child" and fever:
+            level = "orange"
+            reasons.append("儿童发热，建议 24 小时内到儿科就诊")
+        if population == "elderly" and fever:
+            level = "orange"
+            reasons.append("65 岁以上发热，建议 24 小时内就医")
+        if chronic and fever:
+            level = "orange"
+            reasons.append("有基础疾病者出现发热，建议 24 小时内就医")
+        if duration == "一周以上":
+            level = "orange"
+            reasons.append("症状持续一周以上，建议就医查明原因")
+        if fever and duration == "4–7 天":
+            level = "orange"
+            reasons.append("发热持续 4 天以上，建议就医")
+        if len(matched) >= 3:
+            level = "orange"
+            reasons.append("同时出现 3 个及以上症状，建议 24 小时内就医评估")
+
+    advice = {
+        "red": "请立即拨打 120 或前往最近的医院急诊科，不要自行观察或等待。",
+        "orange": "建议 24 小时内前往医院就诊；若症状加重或出现红旗表现，立即改为急诊。",
+        "green": "目前没有红旗表现，可先居家观察 24–48 小时、保证休息与饮水；症状加重时及时就医。",
+        "unknown": "没有识别到图谱中的症状，请从常见症状中选择，或在描述里写具体一些（如「发热两天，伴咳嗽」）。",
+    }[level]
+
+    # 参考科室：按症状顺序匹配固定映射组，再补人群相关科室（均标注“参考”）
+    departments = []
+    for s in matched:
+        for dept, group in TRIAGE_DEPARTMENTS:
+            if s in group and dept not in departments:
+                departments.append(dept)
+    if population == "pregnant" and "产科" not in departments:
+        departments.append("产科")
+    if population in ("child", "infant") and "儿科" not in departments:
+        departments.append("儿科")
+    if level == "red":
+        departments.insert(0, "急诊科")
+
+    return {
+        "level": level,
+        "level_cn": {"red": "立即急诊", "orange": "24 小时内就医",
+                     "green": "可先观察", "unknown": "信息不足"}[level],
+        "advice": advice,
+        "reasons": reasons,
+        "red_flags": flags,
+        "symptoms": matched,
+        "unmatched": unmatched,
+        "diseases": diseases,
+        "departments": departments[:3] or ["全科 / 内科"],
+        "population": population,
+        "duration": duration,
+        "disclaimer": TRIAGE_DISCLAIMER,
     }
 
 

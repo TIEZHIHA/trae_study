@@ -108,6 +108,42 @@
   .chip:hover{border-color:var(--brand);color:var(--brand);background:#eef5fd}
   .chip small{color:var(--ink-3);margin-left:5px;font-size:11px}
 
+  /* ---------- 联想下拉 / 历史 ---------- */
+  .ask-field{position:relative;flex:1;display:flex;min-width:0}
+  .suggest{
+    position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;
+    border:1px solid #c9d6e6;border-radius:11px;box-shadow:var(--shadow);overflow:hidden;
+    display:none;
+  }
+  .suggest.show{display:block}
+  .sg{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;
+    border:0;padding:9px 12px;cursor:pointer;font-size:13px;color:var(--ink);
+  }
+  .sg:hover,.sg.hover{background:#eef5fd}
+  .sg .badge{
+    flex:none;font-size:10.5px;color:#0e4d7d;background:#eef5fd;border:1px solid #dbe9f8;
+    border-radius:5px;padding:1px 6px;
+  }
+  .sg .nm{font-weight:600}
+  .sg .ds{color:var(--ink-3);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .history{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .history .h-label{font-size:11.5px;color:var(--ink-3);margin-right:2px}
+  .h-chip{
+    border:1px dashed #d7e2ef;background:#fff;color:var(--ink-2);border-radius:999px;
+    padding:3px 10px;font-size:11.5px;cursor:pointer;max-width:220px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;
+  }
+  .h-chip:hover{border-color:var(--brand);color:var(--brand)}
+  .related{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;
+    border-top:1px dashed var(--line);padding-top:12px}
+  .related .hint{margin-right:2px}
+  .related a{
+    font-size:12px;color:#0e4d7d;background:#f4f8fd;border:1px solid #e2ecf7;
+    border-radius:999px;padding:3px 12px;text-decoration:none;
+  }
+  .related a:hover{border-color:var(--brand);color:var(--brand)}
+
   /* ---------- 答案 ---------- */
   .answer-empty{color:var(--ink-3);font-size:13.5px;padding:14px 2px}
   .pill{
@@ -191,6 +227,7 @@
       </div>
     </div>
     <div class="status">
+      <a href="/triage" style="color:inherit;margin-right:12px;text-decoration:none;font-size:13px">智能分诊</a>
       <a href="/drugs" style="color:inherit;margin-right:12px;text-decoration:none;font-size:13px">药物库</a>
       <a href="/lookup" style="color:inherit;margin-right:12px;text-decoration:none;font-size:13px">疾病/症状</a>
       <a href="/audit" style="color:inherit;margin-right:12px;text-decoration:none;font-size:13px">数据审计</a>
@@ -203,16 +240,25 @@
     <!-- ================= 左：问答 ================= -->
     <section>
       <div class="card">
-        <h2>提问 <span class="hint">回车发送，Shift+回车换行</span></h2>
+        <h2>提问 <span class="hint">输入疾病/药品/症状会给出联想，回车发送</span></h2>
         <div class="ask-row">
-          <textarea id="q" placeholder="例如：风热感冒吃什么药 / 咳嗽怎么办 / 怎么预防失眠"></textarea>
+          <div class="ask-field">
+            <textarea id="q" autocomplete="off" placeholder="例如：风热感冒吃什么药 / 咳嗽怎么办 / 怎么预防失眠"></textarea>
+            <div class="suggest" id="suggest"></div>
+          </div>
           <button class="btn-primary" id="send">提问</button>
         </div>
+        <div class="history" id="history"></div>
         <div class="chips" id="chips"></div>
       </div>
 
       <div class="card" id="answerCard">
-        <h2>答案 <span class="hint" id="answerHint">等待提问</span></h2>
+        <h2>答案
+          <span style="display:inline-flex;align-items:center;gap:10px">
+            <span class="hint" id="answerHint">等待提问</span>
+            <button class="btn-ghost" id="copyBtn" style="display:none">复制答案</button>
+          </span>
+        </h2>
         <div class="answer-empty" id="answerBody">输入问题后，这里会显示答案、命中实体、图谱证据路径与各阶段耗时。</div>
       </div>
     </section>
@@ -319,16 +365,105 @@ async function loadCases(){
   }catch(e){ $("chips").innerHTML = '<span class="hint">演示用例加载失败</span>'; }
 }
 
+/* ---------------- 联想下拉 ---------------- */
+const sgEl = $("suggest");
+const LABEL_CN = { Disease:"疾病", Drug:"药品", Symptom:"症状" };
+let sgTimer = null, sgItems = [], sgIndex = -1;
+
+$("q").addEventListener("input", () => {
+  clearTimeout(sgTimer);
+  sgTimer = setTimeout(fetchSuggest, 180);
+});
+
+async function fetchSuggest(){
+  const q = $("q").value.trim();
+  if (!q){ hideSuggest(); return; }
+  try{
+    const d = await (await fetch(`/api/suggest?q=${encodeURIComponent(q)}&limit=7`)).json();
+    sgItems = d.items || [];
+  }catch(_){ sgItems = []; }
+  sgIndex = -1;
+  renderSuggest();
+}
+
+function renderSuggest(){
+  if (!sgItems.length){ hideSuggest(); return; }
+  sgEl.innerHTML = sgItems.map((it, i) => `
+    <button class="sg" data-i="${i}">
+      <span class="badge">${LABEL_CN[it.label] || it.label}</span>
+      <span class="nm">${esc(it.name)}</span>
+      ${it.desc ? `<span class="ds">${esc(it.desc)}</span>` : ""}
+    </button>`).join("");
+  sgEl.classList.add("show");
+}
+
+function hideSuggest(){ sgEl.classList.remove("show"); sgItems = []; sgIndex = -1; }
+
+sgEl.addEventListener("mousedown", e => {
+  const b = e.target.closest(".sg");
+  if (!b) return;
+  e.preventDefault();
+  pickSuggest(Number(b.dataset.i));
+});
+
+function pickSuggest(i){
+  const it = sgItems[i];
+  if (!it) return;
+  hideSuggest();
+  // 裸实体名直接进档案页；问句式提问仍走问答
+  if (it.label === "Disease"){
+    location.href = `/lookup?mode=disease&q=${encodeURIComponent(it.name)}`;
+  } else if (it.label === "Symptom"){
+    location.href = `/lookup?mode=symptom&q=${encodeURIComponent(it.name)}`;
+  } else if (it.label === "Drug"){
+    location.href = `/drugs?q=${encodeURIComponent(it.name)}`;
+  } else {
+    $("q").value = it.name;
+    ask();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".ask-field")) hideSuggest();
+});
+
+/* ---------------- 历史记录 ---------------- */
+const HIST_KEY = "medqa_history";
+function loadHistory(){
+  try{ return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); }
+  catch(_){ return []; }
+}
+function saveQuestion(q){
+  const list = loadHistory().filter(x => x !== q);
+  list.unshift(q);
+  try{ localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 10))); }catch(_){}
+  renderHistory();
+}
+function renderHistory(){
+  const list = loadHistory();
+  $("history").innerHTML = list.length
+    ? `<span class="h-label">最近提问</span>` + list.map(q =>
+        `<button class="h-chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")
+    : "";
+  $("history").querySelectorAll(".h-chip").forEach(el => {
+    el.addEventListener("click", () => { $("q").value = el.dataset.q; ask(); });
+  });
+}
+
 /* ---------------- 问答 ---------------- */
+let lastEntity = "";
+let lastAnswer = "";
+
 async function ask(){
   const q = $("q").value.trim();
   if (!q){ toast("请先输入问题"); $("q").focus(); return; }
+  hideSuggest();
   const btn = $("send"); btn.disabled = true; btn.textContent = "查询中";
   $("answerHint").textContent = "查询中…";
   try{
     const res = await fetch("/ask", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({question:q}),
+      body: JSON.stringify({question:q, context:lastEntity || null}),
     });
     const raw = await res.text();
     let d = {};
@@ -337,7 +472,11 @@ async function ask(){
       ? "服务返回内容无法解析，请稍后重试"
       : `服务内部错误（HTTP ${res.status}），请稍后重试`); }
     if (!res.ok){ throw new Error(d.error || "请求失败"); }
+    if (d.entity) lastEntity = d.entity;
+    lastAnswer = d.answer || "";
+    $("copyBtn").style.display = lastAnswer ? "inline-block" : "none";
     renderAnswer(d);
+    saveQuestion(q);
     loadLogs();
   }catch(e){
     $("answerHint").textContent = "请求失败";
@@ -364,6 +503,15 @@ function renderAnswer(d){
       ${bar("意图分类", t.intent)}${bar("图谱查询", t.query)}${bar("总计", t.total)}
     </div></div>`;
 
+  const mode = d.intent === "ask_solution" ? "symptom" : "disease";
+  const related = d.entity ? `
+    <div class="related">
+      <span class="hint">继续查看</span>
+      <a href="/lookup?mode=${mode}&q=${encodeURIComponent(d.entity)}">${mode === "symptom" ? "症状" : "疾病"}档案</a>
+      <a href="/triage">智能分诊</a>
+      ${d.intent === "ask_drug" ? `<a href="/drugs?q=${encodeURIComponent(d.entity)}">药物库</a>` : ""}
+    </div>` : "";
+
   $("answerBody").innerHTML = `
     <div>${pill(d.status)} <span class="hint" style="margin-left:8px">${esc(d.reason || "")}</span></div>
     <div class="answer-text">${esc(d.answer || "")}</div>
@@ -374,7 +522,7 @@ function renderAnswer(d){
       <div><div class="k">意图置信度</div><div class="v">${(c.intent ?? 0).toFixed(2)}</div></div>
     </div>
     <div class="evidence"><h3>命中实体</h3><div class="empty-note">${esc(ent)}</div></div>
-    ${evidence}${timing}`;
+    ${evidence}${timing}${related}`;
 }
 function bar(label, v){
   return `<div class="bar"><div class="l">${label}</div><div class="n">${Number(v ?? 0).toFixed(2)}</div></div>`;
@@ -455,7 +603,31 @@ async function syncKb(){
 /* ---------------- 事件绑定 ---------------- */
 $("send").addEventListener("click", ask);
 $("q").addEventListener("keydown", (e) => {
+  if (sgEl.classList.contains("show")){
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault();
+      const dir = e.key === "ArrowDown" ? 1 : -1;
+      sgIndex = (sgIndex + dir + sgItems.length) % sgItems.length;
+      sgEl.querySelectorAll(".sg").forEach((x, i) => x.classList.toggle("hover", i === sgIndex));
+      return;
+    }
+    if (e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      pickSuggest(sgIndex >= 0 ? sgIndex : 0);
+      return;
+    }
+    if (e.key === "Escape"){ hideSuggest(); return; }
+  }
   if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); ask(); }
+});
+$("copyBtn").addEventListener("click", async () => {
+  if (!lastAnswer) return;
+  try{
+    await navigator.clipboard.writeText(lastAnswer);
+    toast("答案已复制");
+  }catch(_){
+    toast("复制失败，请手动选择文本");
+  }
 });
 $("regBtn").addEventListener("click", runRegression);
 $("backupBtn").addEventListener("click", runBackup);
@@ -463,6 +635,7 @@ $("syncBtn").addEventListener("click", syncKb);
 
 /* ---------------- 初始化 ---------------- */
 (async function init(){
+  renderHistory();
   await loadHealth();
   await Promise.all([loadStats(), loadCases(), loadBackupStatus(), loadLogs()]);
   runRegression(true);

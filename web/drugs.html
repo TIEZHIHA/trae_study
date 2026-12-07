@@ -192,6 +192,7 @@
   </div>
   <nav class="topnav">
     <a href="/">智能问答</a>
+    <a href="/triage">智能分诊</a>
     <a href="/lookup">疾病/症状</a>
     <a href="/audit">数据审计</a>
   </nav>
@@ -353,7 +354,12 @@ document.addEventListener("keydown", e => {
   }
 });
 
-load();
+// 支持 /drugs?q=药品名 直达，便于从问答页联想进入
+(function initFromUrl(){
+  const q = (new URLSearchParams(location.search).get("q") || "").trim();
+  if (q) qEl.value = q;
+  load();
+})();
 </script>
 </body>
 </html>

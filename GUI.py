@@ -30,6 +30,7 @@ import audit
 import embed
 import qa_service
 import runtime
+import schema
 import storage
 from backup.backup import last_status, run_backup
 from kb import auto_add
@@ -41,6 +42,16 @@ START_TS = time.time()
 
 class AskBody(BaseModel):
     question: str = ""
+    context: str | None = None
+
+
+class TriageBody(BaseModel):
+    symptoms: list[str] = []
+    population: str = "adult"
+    duration: str = ""
+    free_text: str = ""
+    red_flags: list[str] = []
+    chronic: bool = False
 
 
 class BackupBody(BaseModel):
@@ -142,6 +153,46 @@ def lookup_page():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.get("/triage", response_class=HTMLResponse)
+def triage_page():
+    """智能分诊网页版：人群 + 症状 + 病程 + 红旗症状 -> 就医紧急度与参考科室。"""
+    page = config.BASE_DIR / "web" / "triage.html"
+    if not page.exists():
+        return HTMLResponse("<h1>web/triage.html 缺失</h1>", status_code=500)
+    return HTMLResponse(page.read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/triage/options")
+def triage_options():
+    """分诊页选项：人群、病程、红旗症状、常见症状（按图谱关联疾病数排序）。"""
+    return {
+        "populations": [{"value": v, "label": label} for v, label in schema.TRIAGE_POPULATIONS],
+        "durations": schema.TRIAGE_DURATIONS,
+        "red_flags": schema.TRIAGE_RED_FLAGS,
+        "common_symptoms": storage.symptoms_with_diseases(24),
+        "disclaimer": schema.TRIAGE_DISCLAIMER,
+    }
+
+
+@app.post("/api/triage")
+def api_triage(body: TriageBody):
+    return qa_service.triage(
+        symptoms=body.symptoms, population=body.population,
+        duration=body.duration, free_text=body.free_text,
+        red_flags=body.red_flags, chronic=body.chronic,
+    )
+
+
+@app.get("/api/suggest")
+def api_suggest(q: str = "", limit: int = 8, labels: str = ""):
+    """搜索联想：返回疾病/药品/症状的名称与类型；labels 可限定范围。"""
+    allowed = None
+    if labels:
+        allowed = [x for x in ("Disease", "Drug", "Symptom") if x in labels.split(",")]
+    return {"q": q, "items": storage.suggest(q, limit, allowed)}
+
+
 @app.get("/api/lookup")
 def api_lookup(mode: str = "disease", q: str = ""):
     if mode not in ("disease", "symptom"):
@@ -195,7 +246,7 @@ def health():
 def ask(body: AskBody):
     if not body.question.strip():
         return JSONResponse({"error": "question 不能为空"}, status_code=400)
-    return qa_service.ask(body.question)
+    return qa_service.ask(body.question, context=body.context)
 
 
 @app.get("/demo/cases")

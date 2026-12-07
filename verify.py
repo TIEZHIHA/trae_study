@@ -288,6 +288,45 @@ def va12_iteration():
         (f"文档含权威数据源/指标绑定/上下文三要素" if not missing else f"缺 {missing}")
 
 
+def va13_triage():
+    """分诊规则：红旗->急诊，孕妇发热->24h，单一轻症->观察。"""
+    red = qa_service.triage(["咳嗽"], duration="1–3 天",
+                            red_flags=[schema.TRIAGE_RED_FLAGS[0]])
+    orange = qa_service.triage(["发热", "咳嗽"], population="pregnant", duration="1–3 天")
+    green = qa_service.triage(["咳嗽"], duration="半天以内")
+    ok = (red["level"] == "red" and orange["level"] == "orange"
+          and green["level"] == "green" and bool(green["diseases"]))
+    return ("PASS" if ok else "FAIL"), \
+        f"红旗={red['level']} 孕妇发热={orange['level']} 轻症={green['level']} " \
+        f"相关疾病={len(green['diseases'])}"
+
+
+def va14_suggest():
+    """联想：疾病/药品/症状三类都能按前缀命中。"""
+    cases = [("高血", ["Disease"], "Disease", "高血压"),
+             ("阿司", ["Drug"], "Drug", None),
+             ("发", ["Symptom"], "Symptom", None)]
+    bad = []
+    for q, labels, label, expect in cases:
+        items = storage.suggest(q, 8, labels)
+        hit = any(i["label"] == label and (expect is None or i["name"] == expect)
+                  for i in items)
+        if not hit:
+            bad.append(f"{q}->{label}")
+    return ("PASS" if not bad else "FAIL"), \
+        (f"3 类联想均命中" if not bad else f"未命中 {bad}")
+
+
+def va15_context():
+    """多轮追问：无实体 + 指代词时沿用上一轮实体。"""
+    first = qa_service.ask("风热感冒吃什么药")
+    follow = qa_service.ask("那有哪些症状", context=first["entity"])
+    ok = (first["status"] == "ok" and follow["status"] == "ok"
+          and follow["entity"] == first["entity"])
+    return ("PASS" if ok else "FAIL"), \
+        f"首轮={first['status']} 追问={follow['status']} 沿用实体={follow['entity']}"
+
+
 # ================================================================ 静态 S1–S4
 def s1_sql_injection():
     offenders = []
@@ -357,6 +396,9 @@ def main():
         ("VA10", "图谱错误修复", va10_graph_doctor),
         ("VA11", "运行指标基线", va11_metrics),
         ("VA12", "迭代与上下文", va12_iteration),
+        ("VA13", "智能分诊规则", va13_triage),
+        ("VA14", "搜索联想", va14_suggest),
+        ("VA15", "多轮指代", va15_context),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),
         ("S3", "关系与意图覆盖", s3_coverage),

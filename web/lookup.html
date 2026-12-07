@@ -87,6 +87,20 @@
     font:11px/1 var(--mono);color:#8aa39e;border:1px solid var(--line);border-radius:5px;
     padding:4px 7px;background:#fff;pointer-events:none}
 
+  /* ---------- 联想下拉 ---------- */
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;
+    border:1px solid var(--line-strong);border-radius:10px;box-shadow:var(--shadow);
+    overflow:hidden;display:none}
+  .suggest.show{display:block}
+  .sg{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;
+    border:0;padding:9px 13px;cursor:pointer;font-size:13px;color:var(--ink)}
+  .sg:hover,.sg.hover{background:var(--jade-wash)}
+  .sg .badge{flex:none;font-size:10.5px;color:var(--jade-dark);background:var(--jade-wash);
+    border:1px solid var(--jade-line);border-radius:5px;padding:1px 6px}
+  .sg .nm{font-weight:600}
+  .sg .ds{color:#8aa39e;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+
   /* ---------- 引导 ---------- */
   .guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
   @media(max-width:680px){.guide{grid-template-columns:1fr}}
@@ -213,6 +227,7 @@
   </div>
   <nav class="topnav" aria-label="站点导航">
     <a href="/">智能问答</a>
+    <a href="/triage">智能分诊</a>
     <a href="/drugs">药物库</a>
     <a href="/audit">数据审计</a>
   </nav>
@@ -243,6 +258,7 @@
       <input id="q" type="search" autocomplete="off" aria-label="查询输入"
              placeholder="输入疾病，如 高血压、2型糖尿病" />
       <span class="keyhint">Enter</span>
+      <div class="suggest" id="suggest"></div>
     </div>
   </section>
 
@@ -276,12 +292,63 @@ const qEl = document.getElementById("q");
 const resEl = document.getElementById("result");
 const guideEl = document.getElementById("guide");
 
+/* ---------------- 联想下拉 ---------------- */
+const sgEl = document.getElementById("suggest");
+const LABEL_CN = { Disease:"疾病", Drug:"药品", Symptom:"症状" };
+let sgTimer = null, sgItems = [], sgIndex = -1;
+
+async function fetchSuggest(){
+  const q = qEl.value.trim();
+  if (!q || q.length < 1){ hideSuggest(); return; }
+  const label = mode === "disease" ? "Disease" : "Symptom";
+  try{
+    const d = await (await fetch(
+      `/api/suggest?q=${encodeURIComponent(q)}&labels=${label}&limit=7`)).json();
+    sgItems = d.items || [];
+  }catch(_){ sgItems = []; }
+  sgIndex = -1;
+  renderSuggest();
+}
+
+function renderSuggest(){
+  if (!sgItems.length){ hideSuggest(); return; }
+  sgEl.innerHTML = sgItems.map((it, i) => `
+    <button class="sg" data-i="${i}">
+      <span class="badge">${LABEL_CN[it.label] || it.label}</span>
+      <span class="nm">${esc(it.name)}</span>
+      ${it.desc ? `<span class="ds">${esc(it.desc)}</span>` : ""}
+    </button>`).join("");
+  sgEl.classList.add("show");
+}
+
+function hideSuggest(){ sgEl.classList.remove("show"); sgItems = []; sgIndex = -1; }
+
+function pickSuggest(i){
+  const it = sgItems[i];
+  if (!it) return;
+  qEl.value = it.name;
+  hideSuggest();
+  search();
+}
+
+sgEl.addEventListener("mousedown", e => {
+  const b = e.target.closest(".sg");
+  if (!b) return;
+  e.preventDefault();
+  pickSuggest(Number(b.dataset.i));
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".field")) hideSuggest();
+});
+
 function chipButtons(list, handler){
   return list.map(x => `<li><button class="chip" onclick="${handler}('${esc(x)}')">${esc(x)}</button></li>`).join("");
 }
 
 function setMode(m, keepQuery){
   mode = m;
+  hideSuggest();
   document.getElementById("tabDisease").setAttribute("aria-selected", m === "disease");
   document.getElementById("tabSymptom").setAttribute("aria-selected", m === "symptom");
   qEl.placeholder = m === "disease"
@@ -449,11 +516,25 @@ document.getElementById("exSymptom").innerHTML = chipButtons(EXAMPLES.symptom, "
 qEl.addEventListener("input", () => {
   clearTimeout(timer);
   timer = setTimeout(search, 240);
+  clearTimeout(sgTimer);
+  sgTimer = setTimeout(fetchSuggest, 160);
 });
 qEl.addEventListener("keydown", e => {
+  if (sgEl.classList.contains("show")){
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault();
+      const dir = e.key === "ArrowDown" ? 1 : -1;
+      sgIndex = (sgIndex + dir + sgItems.length) % sgItems.length;
+      sgEl.querySelectorAll(".sg").forEach((x, i) => x.classList.toggle("hover", i === sgIndex));
+      return;
+    }
+    if (e.key === "Enter"){ e.preventDefault(); pickSuggest(sgIndex >= 0 ? sgIndex : 0); return; }
+    if (e.key === "Escape"){ hideSuggest(); return; }
+  }
   if (e.key === "Enter") search();
   if (e.key === "Escape"){ qEl.value = ""; search(); }
 });
+qEl.addEventListener("blur", () => setTimeout(hideSuggest, 120));
 loadStats();
 
 // 支持 ?mode=disease|symptom&q=xxx 直达

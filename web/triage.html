@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>智能分诊 · 医药知识图谱问答</title>
+<style>
+  :root{
+    --ink:#08283a;--ink-2:#0e3a50;--ink-soft:#4a6472;
+    --paper:#f4f7f6;--card:#fff;--line:#dbe6e3;--line-soft:#eaf1ef;--line-strong:#c3d4d0;
+    --jade:#0e7c6b;--jade-dark:#0a5f52;--jade-wash:#e8f3f0;--jade-line:#cfe5df;
+    --red:#b3261e;--red-wash:#fdecea;--red-line:#f3c2bd;
+    --orange:#a55a00;--orange-wash:#fdf4e6;--orange-line:#f0d6ac;
+    --muted:#7d968f;
+    --mono:"Consolas","SFMono-Regular",monospace;
+    --shadow:0 10px 30px rgba(8,40,58,.10),0 2px 6px rgba(8,40,58,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:14px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-text-size-adjust:100%}
+  a{color:var(--jade-dark)}
+  button{font:inherit}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{background:var(--ink);color:#eaf3f1;padding:13px 26px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .seal{width:38px;height:38px;flex:none;border-radius:11px;background:var(--jade);
+    color:#fff;display:grid;place-items:center;font:600 20px/1 "Songti SC","SimSun",serif;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .brand h1{margin:0;font-size:16.5px;font-weight:600;letter-spacing:.4px;white-space:nowrap}
+  .brand p{margin:1px 0 0;font-size:11.5px;color:#9dbab4;letter-spacing:.3px;white-space:nowrap}
+  .topnav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;min-width:0}
+  .topnav a{color:#d8e7e3;text-decoration:none;font-size:12.5px;padding:5px 11px;
+    border-radius:99px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+  .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+  .topnav a.on{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+
+  /* ---------- 首屏 ---------- */
+  .hero{background:
+      radial-gradient(1200px 320px at 12% -30%,rgba(14,124,107,.38),transparent 62%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
+      linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
+    color:#fff;padding:30px 24px 56px}
+  .hero-in{max-width:1000px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;font-size:10.5px;letter-spacing:.22em;font-weight:600;
+    text-transform:uppercase;color:#84bfb3}
+  .hero h1{margin:0;font:600 30px/1.25 "Songti SC","SimSun",serif;letter-spacing:1px}
+  .hero h1 em{font-style:normal;color:#9ad8ca}
+  .lede{margin:8px 0 0;max-width:660px;font-size:13.5px;color:#b9d0cb;line-height:1.7;
+    text-wrap:pretty}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin:20px 0 0}
+  .stat{padding:0 22px;border-left:1px solid rgba(255,255,255,.16)}
+  .stat:first-child{padding-left:0;border-left:0}
+  .stat b{display:block;font:600 20px/1.2 var(--mono);letter-spacing:.5px}
+  .stat span{font-size:11.5px;color:#9dbab4;letter-spacing:.06em}
+  @media(max-width:560px){
+    .hero{padding:24px 16px 48px}
+    .hero h1{font-size:24px}
+    .stat{padding:0 14px}
+    .stat b{font-size:17px}
+  }
+
+  /* ---------- 表单卡 ---------- */
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 56px}
+  .form-card{position:relative;z-index:2;margin-top:-32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:20px 24px 18px;
+    box-shadow:var(--shadow)}
+  .block{padding:14px 0;border-bottom:1px dashed var(--line-soft)}
+  .block:first-child{padding-top:2px}
+  .block:last-of-type{border-bottom:0}
+  .block h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .block h3 i{width:18px;height:18px;flex:none;border-radius:50%;background:var(--jade-wash);
+    color:var(--jade-dark);font:600 11px/18px var(--mono);text-align:center;font-style:normal}
+  .block h3 span{font-size:11.5px;color:var(--muted);font-weight:400}
+  .block.danger h3 i{background:var(--red-wash);color:var(--red)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:#f4f9f7;border:1px solid var(--jade-line);color:#22564c;
+    font-size:12.5px;padding:5px 12px;border-radius:99px;cursor:pointer;transition:.12s;
+    line-height:1.5}
+  .chip:hover{background:var(--jade-wash);border-color:#a9d3c8}
+  .chip[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff;
+    font-weight:600;box-shadow:0 2px 6px rgba(14,124,107,.24)}
+  .chip.flag{background:#fdf7f6;border-color:#edd2ce;color:#7c3a33}
+  .chip.flag:hover{border-color:#d9a8a1}
+  .chip.flag[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;
+    box-shadow:0 2px 6px rgba(179,38,30,.24)}
+  .check{display:inline-flex;align-items:center;gap:7px;margin-left:8px;font-size:12.5px;
+    color:var(--ink-soft);cursor:pointer;user-select:none}
+  .check input{accent-color:var(--jade);width:15px;height:15px}
+
+  .field{position:relative;margin-top:10px}
+  .field input{width:100%;padding:11px 14px;border:1.5px solid var(--line-strong);
+    border-radius:10px;font:inherit;font-size:13.5px;color:var(--ink);background:#fbfdfc;
+    transition:border-color .15s,box-shadow .15s,background .15s}
+  .field input::placeholder{color:#93a8a3}
+  .field input:focus{outline:none;border-color:var(--jade);background:#fff;
+    box-shadow:0 0 0 4px rgba(14,124,107,.12)}
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;
+    border:1px solid var(--line-strong);border-radius:10px;box-shadow:var(--shadow);
+    overflow:hidden;display:none}
+  .suggest.show{display:block}
+  .sg{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;
+    border:0;padding:9px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+  .sg:hover,.sg.hover{background:var(--jade-wash)}
+  .sg .badge{flex:none;font-size:10.5px;color:var(--jade-dark);background:var(--jade-wash);
+    border:1px solid var(--jade-line);border-radius:5px;padding:1px 6px}
+  .sg .nm{font-weight:600}
+  .sg .ds{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap}
+
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:16px}
+  .btn-primary{background:var(--jade);border:1px solid var(--jade);color:#fff;font-weight:600;
+    padding:9px 26px;border-radius:99px;font-size:14px;cursor:pointer}
+  .btn-primary:hover{background:var(--jade-dark)}
+  .btn-primary:disabled{opacity:.55;cursor:not-allowed}
+  .btn{border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+    border-radius:99px;padding:8px 18px;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--jade);color:var(--jade-dark)}
+  .form-note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- 结果 ---------- */
+  .result{margin-top:20px;display:none;animation:rise .22s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .level-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);background:var(--card)}
+  .level-head{padding:18px 22px 16px;color:#fff;display:flex;align-items:center;gap:14px;
+    flex-wrap:wrap}
+  .level-card.red .level-head{background:linear-gradient(135deg,#7d1712,#b3261e)}
+  .level-card.orange .level-head{background:linear-gradient(135deg,#7a4300,#b56500)}
+  .level-card.green .level-head{background:linear-gradient(135deg,#0a5349,#0e7c6b)}
+  .level-card.unknown .level-head{background:linear-gradient(135deg,#2d3d4a,#4a6472)}
+  .level-badge{font:600 20px/1.2 "Songti SC","SimSun",serif;letter-spacing:1px}
+  .level-sub{font-size:12px;color:rgba(255,255,255,.82)}
+  .level-body{padding:16px 22px 18px}
+  .advice{margin:0;font-size:14.5px;line-height:1.75}
+  .reasons{margin:12px 0 0;padding:0;list-style:none}
+  .reasons li{position:relative;padding:6px 0 6px 18px;font-size:12.5px;color:var(--ink-soft);
+    border-bottom:1px dashed var(--line-soft)}
+  .reasons li:last-child{border-bottom:0}
+  .reasons li::before{content:"›";position:absolute;left:2px;color:var(--jade);font-weight:700}
+  .level-card.red .reasons li::before{color:var(--red)}
+
+  .panels{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:760px){.panels{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px}
+  .panel h3{margin:0 0 10px;font-size:12.5px;color:var(--ink-soft);font-weight:600;
+    letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+  .panel h3::after{content:"";height:1px;flex:1;background:var(--line-soft)}
+  .panel h3 + h3{margin-top:18px}
+
+  .dis{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line-soft);
+    border-radius:10px;padding:11px 13px;margin-bottom:9px;transition:.13s;background:#fcfefd}
+  .dis:hover{border-color:#b9d8d0;box-shadow:0 4px 14px rgba(8,40,58,.06)}
+  .dis .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .dis .nm{font-size:14.5px;font-weight:600}
+  .dis .ct{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .dis .ct b{color:var(--jade-dark);font-family:var(--mono)}
+  .dis .desc{display:block;margin:2px 0 7px;font-size:12px;color:var(--ink-soft);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dis .hit{display:flex;flex-wrap:wrap;gap:5px}
+  .dis .hit span{font-size:11px;color:#22564c;background:var(--jade-wash);
+    border:1px solid var(--jade-line);border-radius:99px;padding:1px 8px}
+  .go-hint{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+
+  .dept{display:flex;flex-wrap:wrap;gap:7px}
+  .dept span{font-size:13px;font-weight:600;color:var(--jade-dark);background:var(--jade-wash);
+    border:1px solid var(--jade-line);border-radius:99px;padding:4px 14px}
+  .none{font-size:12.5px;color:var(--muted);margin:0}
+  .tiny{font-size:11px;color:var(--muted);margin:8px 0 0}
+
+  .disclaimer{margin:18px 0 0;font-size:12px;color:var(--ink-soft);
+    border-left:3px solid var(--jade);padding:9px 13px;background:#fff;
+    border-radius:0 8px 8px 0;line-height:1.75}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+    background:#0f1b2d;color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:86vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:760px){
+    .topbar{padding:12px 14px;gap:10px}
+    .brand{flex-basis:100%}
+    .topnav{margin-left:0;width:100%}
+    .wrap{padding:0 14px 42px}
+    .form-card{padding:16px 16px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true">诊</div>
+    <div>
+      <h1>智能分诊</h1>
+      <p>先判断紧急程度，再决定去哪一科</p>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="站点导航">
+    <a href="/">智能问答</a>
+    <a href="/lookup">疾病/症状</a>
+    <a href="/drugs">药物库</a>
+    <a href="/audit">数据审计</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">Triage / 就医前分诊</p>
+    <h1>先看红旗，<em>再选科室</em></h1>
+    <p class="lede">选择人群、症状与病程，系统按固定规则判断就医紧急程度，并给出参考科室与图谱中可能相关的疾病。红旗症状优先于一切。</p>
+    <div class="stats">
+      <div class="stat"><b id="statFlags">—</b><span>红旗症状</span></div>
+      <div class="stat"><b id="statSyms">—</b><span>常见症状</span></div>
+      <div class="stat"><b id="statDept">—</b><span>参考科室</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="form-card" aria-label="分诊信息">
+    <div class="block">
+      <h3><i>1</i>人群 <span>影响就医紧急度</span></h3>
+      <div class="chips" id="populations"></div>
+      <label class="check"><input type="checkbox" id="chronic" /> 有基础疾病（糖尿病 / 高血压 / 心脏病 / 肾病等）</label>
+    </div>
+
+    <div class="block">
+      <h3><i>2</i>症状 <span>可多选；也可用一句话补充描述</span></h3>
+      <div class="chips" id="symptoms"></div>
+      <div class="field">
+        <input id="freeText" autocomplete="off" placeholder="补充描述，如：发热两天，伴咳嗽和乏力" />
+        <div class="suggest" id="freeSuggest"></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3><i>3</i>病程 <span>症状持续了多久</span></h3>
+      <div class="chips" id="durations"></div>
+    </div>
+
+    <div class="block danger">
+      <h3><i>4</i>红旗症状 <span>如有任一情况，请直接勾选</span></h3>
+      <div class="chips" id="redFlags"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="run">开始分诊</button>
+      <button class="btn" id="reset">重置</button>
+      <span class="form-note">分诊结果仅供参考，不构成诊断。</span>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABEL_CN = { Disease:"疾病", Drug:"药品", Symptom:"症状" };
+const POP_CN = { adult:"成人", child:"儿童", infant:"婴幼儿", pregnant:"孕妇 / 哺乳期", elderly:"65 岁以上" };
+
+const state = {
+  population: "adult",
+  duration: "1–3 天",
+  symptoms: new Set(),
+  redFlags: new Set(),
+};
+let options = null;
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------------- 选项加载与渲染 ---------------- */
+async function loadOptions(){
+  try{
+    const r = await fetch("/api/triage/options");
+    options = await r.json();
+  }catch(_){
+    toast("分诊选项加载失败，请刷新重试");
+    return;
+  }
+  $("statFlags").textContent = options.red_flags.length;
+  $("statSyms").textContent = options.common_symptoms.length;
+  $("statDept").textContent = "12";
+
+  $("populations").innerHTML = options.populations.map(p =>
+    `<button class="chip" data-pop="${esc(p.value)}" aria-pressed="${p.value === state.population}">${esc(p.label)}</button>`
+  ).join("");
+
+  $("symptoms").innerHTML = options.common_symptoms
+    .map(s => `<button class="chip" data-sym="${esc(s)}" aria-pressed="false">${esc(s)}</button>`)
+    .join("");
+
+  $("durations").innerHTML = options.durations.map(d =>
+    `<button class="chip" data-dur="${esc(d)}" aria-pressed="${d === state.duration}">${esc(d)}</button>`
+  ).join("");
+
+  $("redFlags").innerHTML = options.red_flags.map(f =>
+    `<button class="chip flag" data-flag="${esc(f)}" aria-pressed="false">${esc(f)}</button>`
+  ).join("");
+}
+
+/* ---------------- 交互 ---------------- */
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  if (chip.dataset.pop){
+    state.population = chip.dataset.pop;
+    document.querySelectorAll("[data-pop]").forEach(x =>
+      x.setAttribute("aria-pressed", x.dataset.pop === state.population));
+  } else if (chip.dataset.dur){
+    state.duration = chip.dataset.dur;
+    document.querySelectorAll("[data-dur]").forEach(x =>
+      x.setAttribute("aria-pressed", x.dataset.dur === state.duration));
+  } else if (chip.dataset.sym){
+    const s = chip.dataset.sym;
+    if (state.symptoms.has(s)) state.symptoms.delete(s); else state.symptoms.add(s);
+    chip.setAttribute("aria-pressed", state.symptoms.has(s));
+  } else if (chip.dataset.flag){
+    const f = chip.dataset.flag;
+    if (state.redFlags.has(f)) state.redFlags.delete(f); else state.redFlags.add(f);
+    chip.setAttribute("aria-pressed", state.redFlags.has(f));
+  }
+});
+
+$("reset").addEventListener("click", () => {
+  state.population = "adult";
+  state.duration = "1–3 天";
+  state.symptoms.clear();
+  state.redFlags.clear();
+  $("chronic").checked = false;
+  $("freeText").value = "";
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false"));
+  document.querySelectorAll("[data-pop]").forEach(x =>
+    x.setAttribute("aria-pressed", x.dataset.pop === "adult"));
+  document.querySelectorAll("[data-dur]").forEach(x =>
+    x.setAttribute("aria-pressed", x.dataset.dur === state.duration));
+  $("result").style.display = "none";
+});
+
+/* ---------------- 描述联想 ---------------- */
+let sgTimer = null, sgHover = -1, sgItems = [];
+const ftEl = $("freeText"), sgEl = $("freeSuggest");
+
+ftEl.addEventListener("input", () => {
+  clearTimeout(sgTimer);
+  sgTimer = setTimeout(fetchSuggest, 180);
+});
+
+async function fetchSuggest(){
+  const q = ftEl.value.trim();
+  if (!q){ hideSuggest(); return; }
+  try{
+    const r = await fetch(`/api/suggest?q=${encodeURIComponent(q)}&labels=Symptom&limit=6`);
+    const d = await r.json();
+    sgItems = d.items || [];
+  }catch(_){ sgItems = []; }
+  sgHover = -1;
+  renderSuggest();
+}
+
+function renderSuggest(){
+  if (!sgItems.length){ hideSuggest(); return; }
+  sgEl.innerHTML = sgItems.map((it, i) => `
+    <button class="sg" data-i="${i}">
+      <span class="badge">${LABEL_CN[it.label] || it.label}</span>
+      <span class="nm">${esc(it.name)}</span>
+      ${it.desc ? `<span class="ds">${esc(it.desc)}</span>` : ""}
+    </button>`).join("");
+  sgEl.classList.add("show");
+}
+
+function hideSuggest(){
+  sgEl.classList.remove("show"); sgItems = []; sgHover = -1;
+}
+
+sgEl.addEventListener("mousedown", e => {
+  const b = e.target.closest(".sg");
+  if (!b) return;
+  e.preventDefault();
+  pickSuggest(Number(b.dataset.i));
+});
+
+function pickSuggest(i){
+  const it = sgItems[i];
+  if (!it) return;
+  state.symptoms.add(it.name);
+  const chip = document.querySelector(`[data-sym="${CSS.escape(it.name)}"]`);
+  if (chip) chip.setAttribute("aria-pressed", "true");
+  else {
+    const b = document.createElement("button");
+    b.className = "chip"; b.dataset.sym = it.name;
+    b.setAttribute("aria-pressed", "true"); b.textContent = it.name;
+    $("symptoms").appendChild(b);
+  }
+  ftEl.value = "";
+  hideSuggest();
+  ftEl.focus();
+}
+
+ftEl.addEventListener("keydown", e => {
+  if (!sgEl.classList.contains("show")){
+    if (e.key === "Enter") run();
+    return;
+  }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    const dir = e.key === "ArrowDown" ? 1 : -1;
+    sgHover = (sgHover + dir + sgItems.length) % sgItems.length;
+    sgEl.querySelectorAll(".sg").forEach((x, i) => x.classList.toggle("hover", i === sgHover));
+  } else if (e.key === "Enter"){
+    e.preventDefault();
+    pickSuggest(sgHover >= 0 ? sgHover : 0);
+  } else if (e.key === "Escape"){
+    hideSuggest();
+  }
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".field")) hideSuggest();
+});
+
+/* ---------------- 提交 ---------------- */
+$("run").addEventListener("click", run);
+
+async function run(){
+  const freeText = ftEl.value.trim();
+  if (!state.symptoms.size && !state.redFlags.size && !freeText){
+    toast("请至少选择一个症状，或勾选红旗症状");
+    return;
+  }
+  const btn = $("run");
+  btn.disabled = true; btn.textContent = "分诊中…";
+  try{
+    const res = await fetch("/api/triage", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        symptoms: [...state.symptoms],
+        population: state.population,
+        duration: state.duration,
+        free_text: freeText,
+        red_flags: [...state.redFlags],
+        chronic: $("chronic").checked,
+      }),
+    });
+    const raw = await res.text();
+    let d = {};
+    try { d = JSON.parse(raw); }
+    catch(_){ throw new Error(`服务返回异常（HTTP ${res.status}）`); }
+    if (!res.ok) throw new Error(d.error || "分诊请求失败");
+    render(d);
+  }catch(err){
+    toast(err.message || "分诊失败，请稍后重试");
+  }finally{
+    btn.disabled = false; btn.textContent = "开始分诊";
+  }
+}
+
+function render(d){
+  const diseases = (d.diseases || []).map(x => `
+    <a class="dis" href="/lookup?mode=disease&q=${encodeURIComponent(x.name)}">
+      <span class="top">
+        <span class="nm">${esc(x.name)}</span>
+        <span class="ct">命中 <b>${x.matched_count}</b> / 共记录 ${x.total_symptoms} 个症状</span>
+      </span>
+      ${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ""}
+      <span class="hit">${(x.matched || []).map(s => `<span>${esc(s)}</span>`).join("")}</span>
+    </a>`).join("");
+
+  const reasons = (d.reasons || []).length
+    ? `<ul class="reasons">${d.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+    : `<ul class="reasons"><li>未命中红旗症状与升级条件，按低风险处理。</li></ul>`;
+
+  const depts = (d.departments || []).map(x => `<span>${esc(x)}</span>`).join("");
+  const unmatched = (d.unmatched || []).length
+    ? `<h3>未收录的症状</h3>
+       <p class="none">${d.unmatched.map(esc).join("、")}（图谱中没有这些词，不会为它们推测疾病）</p>`
+    : "";
+  const hits = (d.symptoms || []).length
+    ? `<h3>已识别症状</h3>
+       <p class="none">${d.symptoms.map(esc).join("、")}</p>`
+    : `<h3>已识别症状</h3><p class="none">未识别到图谱中的症状。</p>`;
+
+  $("result").innerHTML = `
+    <div class="level-card ${d.level}">
+      <div class="level-head">
+        <span class="level-badge">${esc(d.level_cn)}</span>
+        <span class="level-sub">${esc(POP_CN[d.population] || d.population || "")}${d.duration ? " · 病程 " + esc(d.duration) : ""}</span>
+      </div>
+      <div class="level-body">
+        <p class="advice">${esc(d.advice)}</p>
+        ${reasons}
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h3>可能相关的疾病</h3>
+        ${diseases || `<p class="none">图谱暂未匹配到相关疾病；分诊结论仅依据红旗与人群规则。</p>`}
+        <p class="go-hint">按命中症状数排序，点击查看该病的用药与注意事项。</p>
+      </div>
+      <div class="panel">
+        <h3>参考就诊科室</h3>
+        <div class="dept">${depts}</div>
+        <p class="tiny">科室按症状组固定映射，仅供参考；以医院分诊台判断为准。</p>
+        ${hits}
+        ${unmatched}
+      </div>
+    </div>
+    <p class="disclaimer">${esc(d.disclaimer || "")}</p>`;
+
+  $("result").style.display = "block";
+  $("result").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+loadOptions();
+</script>
+</body>
+</html>

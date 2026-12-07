@@ -3,108 +3,200 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
 <title>疾病 / 症状查询 · 医药知识图谱问答</title>
 <style>
   :root{
-    --ink:#0b2a3d;--ink-soft:#4a6472;--paper:#f5f8f7;--card:#fff;
-    --line:#dbe6e3;--line-strong:#c3d4d0;
-    --jade:#0e7c6b;--jade-dark:#0a5f52;--jade-wash:#e8f3f0;
-    --clay:#b45309;--clay-wash:#fdf3e6;--mono:"Consolas","SFMono-Regular",monospace;
+    --ink:#08283a;--ink-2:#0e3a50;--ink-soft:#4a6472;
+    --paper:#f4f7f6;--card:#fff;--line:#dbe6e3;--line-soft:#eaf1ef;--line-strong:#c3d4d0;
+    --jade:#0e7c6b;--jade-dark:#0a5f52;--jade-wash:#e8f3f0;--jade-line:#cfe5df;
+    --clay:#a54d05;--clay-wash:#fdf3e6;
+    --mono:"Consolas","SFMono-Regular",monospace;
+    --shadow:0 10px 30px rgba(8,40,58,.10),0 2px 6px rgba(8,40,58,.05);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);
-    font:14px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+    font:14px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-text-size-adjust:100%}
   a{color:var(--jade-dark)}
+  button{font:inherit}
 
-  .topbar{background:var(--ink);color:#eaf3f1;padding:14px 28px;
+  /* ---------- 顶栏 ---------- */
+  .topbar{background:var(--ink);color:#eaf3f1;padding:13px 26px;
     display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .seal{width:38px;height:38px;flex:none;border-radius:10px;background:var(--jade);
-    color:#fff;display:grid;place-items:center;font:600 20px/1 "Songti SC","SimSun",serif}
-  .brand h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.5px}
-  .brand p{margin:1px 0 0;font-size:12px;color:#a8c3bd;letter-spacing:.3px}
-  .topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-  .topnav a{color:#d8e7e3;text-decoration:none;font-size:13px;padding:5px 11px;
-    border-radius:99px;border:1px solid rgba(255,255,255,.22)}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .seal{width:38px;height:38px;flex:none;border-radius:11px;background:var(--jade);
+    color:#fff;display:grid;place-items:center;font:600 20px/1 "Songti SC","SimSun",serif;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .brand h1{margin:0;font-size:16.5px;font-weight:600;letter-spacing:.4px;white-space:nowrap}
+  .brand p{margin:1px 0 0;font-size:11.5px;color:#9dbab4;letter-spacing:.3px;white-space:nowrap}
+  .topnav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;min-width:0}
+  .topnav a{color:#d8e7e3;text-decoration:none;font-size:12.5px;padding:5px 11px;
+    border-radius:99px;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
   .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.1);outline:none}
-  .topnav a.on{background:var(--jade);border-color:var(--jade);color:#fff}
+  .topnav a.on{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
 
-  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 52px}
-  .search-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px 16px}
-  .tabs{display:flex;gap:6px;margin-bottom:14px}
-  .tab{border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);
-    font:inherit;font-size:13px;padding:6px 16px;border-radius:99px;cursor:pointer}
-  .tab[aria-selected="true"]{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
-  .tab:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+  /* ---------- 首屏 ---------- */
+  .hero{background:
+      radial-gradient(1200px 320px at 12% -30%,rgba(14,124,107,.38),transparent 62%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
+      linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
+    color:#fff;padding:30px 24px 56px}
+  .hero-in{max-width:1000px;margin:0 auto}
+  .eyebrow{margin:0 0 6px;font-size:10.5px;letter-spacing:.22em;font-weight:600;
+    text-transform:uppercase;color:#84bfb3}
+  .hero h1{margin:0;font:600 30px/1.25 "Songti SC","SimSun",serif;letter-spacing:1px}
+  .hero h1 em{font-style:normal;color:#9ad8ca}
+  .lede{margin:8px 0 0;max-width:640px;font-size:13.5px;color:#b9d0cb;line-height:1.7;
+    text-wrap:pretty}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin:20px 0 0}
+  .stat{padding:0 22px;border-left:1px solid rgba(255,255,255,.16)}
+  .stat:first-child{padding-left:0;border-left:0}
+  .stat b{display:block;font:600 20px/1.2 var(--mono);letter-spacing:.5px}
+  .stat span{font-size:11.5px;color:#9dbab4;letter-spacing:.06em}
+  @media(max-width:560px){
+    .hero{padding:24px 16px 48px}
+    .hero h1{font-size:24px}
+    .stat{padding:0 14px}
+    .stat b{font-size:17px}
+  }
+
+  /* ---------- 查询卡 ---------- */
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 56px}
+  .search-card{position:relative;z-index:2;margin-top:-32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;
+    box-shadow:var(--shadow)}
+  .tabs{display:inline-flex;background:#f1f6f4;border:1px solid var(--line);
+    border-radius:99px;padding:3px;margin-bottom:12px;gap:2px}
+  .tab{border:0;background:transparent;color:var(--ink-soft);font-size:13px;
+    padding:6px 18px;border-radius:99px;cursor:pointer;transition:.15s}
+  .tab[aria-selected="true"]{background:var(--jade);color:#fff;font-weight:600;
+    box-shadow:0 2px 6px rgba(14,124,107,.28)}
+  .tab:focus-visible{outline:2px solid var(--jade-dark);outline-offset:2px}
   .field{position:relative}
-  .field input{width:100%;padding:12px 14px;border:1.5px solid var(--line-strong);
-    border-radius:9px;font:inherit;color:var(--ink);background:#fbfdfc;transition:.15s}
-  .field input:focus{outline:none;border-color:var(--jade);
-    box-shadow:0 0 0 3px rgba(14,124,107,.13);background:#fff}
-  .examples{margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)}
-  .examples button{border:0;background:var(--jade-wash);color:var(--jade-dark);
-    font:inherit;font-size:12.5px;padding:3px 10px;border-radius:99px;margin:0 6px 4px 0;cursor:pointer}
-  .examples button:hover{background:#d9ece7}
+  .field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:17px;height:17px;stroke:#7d968f;fill:none;stroke-width:2;pointer-events:none}
+  .field input{width:100%;padding:13px 90px 13px 42px;border:1.5px solid var(--line-strong);
+    border-radius:10px;font:inherit;font-size:14.5px;color:var(--ink);background:#fbfdfc;
+    transition:border-color .15s,box-shadow .15s,background .15s}
+  .field input::placeholder{color:#93a8a3}
+  .field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .field input:focus{outline:none;border-color:var(--jade);background:#fff;
+    box-shadow:0 0 0 4px rgba(14,124,107,.12)}
+  .keyhint{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    font:11px/1 var(--mono);color:#8aa39e;border:1px solid var(--line);border-radius:5px;
+    padding:4px 7px;background:#fff;pointer-events:none}
 
-  .hint-card{margin-top:16px;background:var(--card);border:1px dashed var(--line-strong);
-    border-radius:12px;padding:28px 24px;color:var(--ink-soft);font-size:13.5px;text-align:center}
+  /* ---------- 引导 ---------- */
+  .guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  @media(max-width:680px){.guide{grid-template-columns:1fr}}
+  .guide-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px}
+  .guide-card h3{margin:0 0 2px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .guide-card h3 i{width:6px;height:6px;border-radius:50%;background:var(--jade);display:inline-block}
+  .guide-card p{margin:0 0 10px;font-size:12px;color:var(--ink-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+  .chip{background:#eef5f3;border:1px solid var(--jade-line);color:#22564c;
+    font-size:12.5px;padding:3px 11px;border-radius:99px;line-height:1.6}
+  button.chip{cursor:pointer;transition:.12s}
+  button.chip:hover{background:var(--jade-wash);border-color:#a9d3c8;transform:translateY(-1px)}
+  .guide-foot{margin:14px 0 0;font-size:11.5px;color:#7d968f}
 
-  .result{margin-top:18px;display:none}
-  .head-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    overflow:hidden}
-  .head-top{background:var(--ink);color:#fff;padding:18px 22px;position:relative;
+  /* ---------- 结果通用 ---------- */
+  .result{margin-top:18px;display:none;animation:rise .22s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .head-card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 1px 0 rgba(8,40,58,.03)}
+  .head-top{background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 100%);
+    color:#fff;padding:20px 24px 17px;position:relative;
     display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
   .head-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
     background:radial-gradient(circle at 6px -1px,transparent 6px,var(--card) 6.8px) 0 0/14px 8px repeat-x}
-  .eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.18em;color:#8fc4b9;font-weight:600;text-transform:uppercase}
-  .head-top h2{margin:0;font:600 23px/1.3 "Songti SC","SimSun",serif;letter-spacing:.6px}
-  .head-top .sub{margin:5px 0 0;font-size:12.5px;color:#a8c3bd;max-width:640px}
+  .head-top h2{margin:0;font:600 24px/1.3 "Songti SC","SimSun",serif;letter-spacing:.7px}
+  .head-top .sub{margin:6px 0 0;font-size:12.5px;color:#a8c3bd;max-width:660px;line-height:1.65;
+    text-wrap:pretty}
   .stamp{flex:none;transform:rotate(7deg);border:1.5px solid #7fc0b2;color:#b8e2d7;
     border-radius:7px;padding:5px 9px;text-align:center;line-height:1.2;
-    font:600 12px/1.2 "Songti SC","SimSun",serif;letter-spacing:.1em;animation:stampIn .24s ease-out both}
+    font:600 12px/1.2 "Songti SC","SimSun",serif;letter-spacing:.1em;
+    animation:stampIn .24s ease-out both}
   .stamp span{display:block;font:9px/1.4 var(--mono);letter-spacing:.08em;color:#8fc4b9}
   @keyframes stampIn{from{transform:rotate(14deg) scale(1.18);opacity:0}
     to{transform:rotate(7deg) scale(1);opacity:.95}}
-  .head-body{padding:16px 22px 18px}
-  .meta-line{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin:0}
+  .head-body{padding:15px 24px 18px}
+  .meta-line{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin:0}
   .meta-line b{color:var(--ink);font-family:var(--mono)}
+  .section{margin-top:18px}
+  .section:first-child{margin-top:0}
+  .section h3{margin:0 0 9px;font-size:12.5px;color:var(--ink-soft);font-weight:600;
+    letter-spacing:.09em;display:flex;align-items:center;gap:8px}
+  .section h3::after{content:"";height:1px;flex:1;background:var(--line-soft)}
 
-  .section{margin-top:16px}
-  .section h3{margin:0 0 8px;font-size:13px;color:var(--ink-soft);font-weight:600;letter-spacing:.06em}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
-  .chip{background:#eef5f3;border:1px solid #d7e7e2;color:#22564c;
-    font-size:12.5px;padding:3px 11px;border-radius:99px}
-
-  .drug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-  .drug-card{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:#fcfefd}
-  .drug-card h4{margin:0 0 8px;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
-  .drug-card h4 a{font-size:11.5px;font-weight:400;text-decoration:none;white-space:nowrap}
-  .kv{margin:0;display:grid;grid-template-columns:58px minmax(0,1fr);gap:3px 10px;font-size:12.5px}
+  /* ---------- 疾病：药物卡 ---------- */
+  .drug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .drug-card{border:1px solid var(--line);border-radius:11px;padding:14px 15px 12px;
+    background:#fcfefd;transition:border-color .15s,box-shadow .15s}
+  .drug-card:hover{border-color:#b9d8d0;box-shadow:0 4px 14px rgba(8,40,58,.06)}
+  .drug-card h4{margin:0 0 9px;font-size:14.5px;font-weight:600;
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .drug-card h4 a{font-size:11.5px;font-weight:400;text-decoration:none;white-space:nowrap;
+    color:var(--jade-dark);border-bottom:1px dashed var(--jade-line)}
+  .kv{margin:0;display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 10px;font-size:12.5px}
   .kv dt{color:#8aa39e}
-  .kv dd{margin:0;line-height:1.6;word-break:break-word}
+  .kv dd{margin:0;line-height:1.65;word-break:break-word}
   .kv dd.mono{font-family:var(--mono);font-size:11.5px}
-  .caution{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);
-    font-size:12px;color:var(--clay);background:none}
-  .caution.muted{color:var(--ink-soft)}
-  .none{font-size:12.5px;color:var(--ink-soft)}
+  .caution{margin:10px 0 0;padding:7px 10px;border-left:3px solid #e0b07c;
+    background:var(--clay-wash);color:var(--clay);font-size:12px;border-radius:0 6px 6px 0}
+  .caution.muted{border-left-color:#c9d8d4;background:#f5f9f8;color:var(--ink-soft)}
+  .none{font-size:12.5px;color:var(--ink-soft);margin:0}
+  .pending{color:var(--clay);border:1px solid #ecd3b3;background:var(--clay-wash);
+    border-radius:99px;padding:0 8px;font-size:11px}
+  .meta-line .pending{margin-left:auto}
+  .section-note{margin:10px 0 0;font-size:11.5px;color:#7d968f}
+  .sub-drugs{margin-top:14px}
+  .sub-drugs h4{margin:0 0 7px;font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.06em}
+  .sub-drugs .chip{background:#f3f7f6;border-color:var(--line);color:var(--ink-soft)}
 
+  /* ---------- 症状：疾病行 ---------- */
+  .dis-list{padding:4px 0 2px}
   .dis-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;
-    width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eef4f2;
-    padding:14px 4px;font:inherit;color:var(--ink);cursor:pointer}
+    width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);
+    padding:14px 8px;color:var(--ink);cursor:pointer;border-radius:8px;transition:.12s}
   .dis-row:last-child{border-bottom:0}
-  .dis-row:hover,.dis-row:focus-visible{background:#f5faf8;outline:none}
-  .dis-row .name{font-size:14.5px;font-weight:600}
-  .dis-row .desc{display:block;font-size:12.5px;color:var(--ink-soft);margin:2px 0 6px}
-  .dis-row .go{flex:none;font-size:12px;color:var(--jade-dark);white-space:nowrap;padding-top:2px}
+  .dis-row:hover,.dis-row:focus-visible{background:#f3f9f7;outline:none}
+  .dis-row .name{font-size:15px;font-weight:600;letter-spacing:.2px}
+  .dis-row .desc{display:block;font-size:12.5px;color:var(--ink-soft);margin:2px 0 7px}
+  .dis-row .go{flex:none;font-size:12px;color:var(--jade-dark);white-space:nowrap;padding-top:3px}
+  .dis-row .go::after{content:" →"}
+  .accompany{font-size:11.5px;color:#8aa39e;margin-right:6px}
+
+  /* ---------- 空状态 ---------- */
+  .notfound{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 24px;text-align:center}
+  .notfound .mark{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;
+    background:var(--clay-wash);color:var(--clay);display:grid;place-items:center;
+    font:600 22px/1 "Songti SC","SimSun",serif}
+  .notfound h3{margin:0 0 6px;font-size:16px}
+  .notfound p{margin:0 auto 14px;max-width:520px;font-size:13px;color:var(--ink-soft)}
+  .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+  .btn{border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+    border-radius:99px;padding:6px 16px;font-size:12.5px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--jade);color:var(--jade-dark)}
+  .btn.primary{background:var(--jade);border-color:var(--jade);color:#fff}
+  .btn.primary:hover{background:var(--jade-dark);color:#fff}
+  .notfound .chips{justify-content:center}
 
   .safety{margin:18px 0 0;font-size:12px;color:var(--ink-soft);
-    border-left:3px solid var(--jade);padding:8px 12px;background:#fff;border-radius:0 8px 8px 0}
+    border-left:3px solid var(--jade);padding:9px 13px;background:#fff;border-radius:0 8px 8px 0;
+    line-height:1.75}
 
-  @media(max-width:640px){
-    .wrap{padding:16px 14px 40px}
+  @media(max-width:760px){
+    .topbar{padding:12px 14px;gap:10px}
+    .brand{flex-basis:100%}
+    .topnav{margin-left:0;width:100%}
+    .wrap{padding:0 14px 42px}
     .drug-grid{grid-template-columns:1fr}
-    .topbar{padding:12px 16px}
+    .head-top{padding:17px 18px 15px}
+    .head-body{padding:14px 18px 16px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -119,29 +211,53 @@
       <p>疾病看用药与注意 · 症状看可能疾病</p>
     </div>
   </div>
-  <nav class="topnav">
+  <nav class="topnav" aria-label="站点导航">
     <a href="/">智能问答</a>
     <a href="/drugs">药物库</a>
     <a href="/audit">数据审计</a>
   </nav>
 </header>
 
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">Look Up / 快速查询</p>
+    <h1>先查病，<em>再识症</em></h1>
+    <p class="lede">输入疾病，查看常用药物、规格用量与使用注意；输入症状，反查可能疾病与伴随症状。</p>
+    <div class="stats">
+      <div class="stat"><b id="statDisease">—</b><span>疾病</span></div>
+      <div class="stat"><b id="statSymptom">—</b><span>症状</span></div>
+      <div class="stat"><b id="statDrug">—</b><span>药品</span></div>
+      <div class="stat"><b id="statEdge">—</b><span>图谱关系</span></div>
+    </div>
+  </div>
+</section>
+
 <main class="wrap">
-  <section class="search-panel" aria-label="查询">
-    <div class="tabs" role="tablist">
+  <section class="search-card" aria-label="查询">
+    <div class="tabs" role="tablist" aria-label="查询方式">
       <button class="tab" id="tabDisease" role="tab" aria-selected="true" onclick="setMode('disease')">按疾病查</button>
       <button class="tab" id="tabSymptom" role="tab" aria-selected="false" onclick="setMode('symptom')">按症状查</button>
     </div>
     <div class="field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
       <input id="q" type="search" autocomplete="off" aria-label="查询输入"
-             placeholder="输入疾病，如 高血压；或输入症状，如 头晕" />
+             placeholder="输入疾病，如 高血压、2型糖尿病" />
+      <span class="keyhint">Enter</span>
     </div>
-    <p class="examples" id="examples"></p>
   </section>
 
-  <div class="hint-card" id="hint">
-    输入一个疾病，系统会给出该病的常见症状、常用药物与使用注意；<br>
-    输入一个症状，系统会列出可能对应的疾病，以及这些疾病还会出现的症状。
+  <div class="guide" id="guide">
+    <div class="guide-card">
+      <h3><i></i>按疾病查</h3>
+      <p>得到常见症状、常用药物、使用注意、检查与预防。</p>
+      <ul class="chips" id="exDisease"></ul>
+    </div>
+    <div class="guide-card">
+      <h3><i></i>按症状查</h3>
+      <p>得到可能疾病，以及每种疾病还会出现的症状。</p>
+      <ul class="chips" id="exSymptom"></ul>
+    </div>
+    <p class="guide-foot">数据来自已核验的医药语料与药监局说明书；未收录的内容会明确提示，不会编造。</p>
   </div>
 
   <section class="result" id="result" aria-live="polite"></section>
@@ -152,79 +268,114 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EXAMPLES = {
   disease: ["高血压", "2型糖尿病", "胃食管反流病", "偏头痛"],
-  symptom: ["头晕", "发热", "咳嗽", "腹痛"]
+  symptom: ["发热", "头晕", "咳嗽", "腹痛"]
 };
 let mode = "disease";
 let timer = null;
 const qEl = document.getElementById("q");
 const resEl = document.getElementById("result");
-const hintEl = document.getElementById("hint");
+const guideEl = document.getElementById("guide");
 
-function setMode(m){
+function chipButtons(list, handler){
+  return list.map(x => `<li><button class="chip" onclick="${handler}('${esc(x)}')">${esc(x)}</button></li>`).join("");
+}
+
+function setMode(m, keepQuery){
   mode = m;
   document.getElementById("tabDisease").setAttribute("aria-selected", m === "disease");
   document.getElementById("tabSymptom").setAttribute("aria-selected", m === "symptom");
   qEl.placeholder = m === "disease"
     ? "输入疾病，如 高血压、2型糖尿病"
     : "输入症状，如 头晕、发热、咳嗽";
-  renderExamples();
-  resEl.style.display = "none";
-  hintEl.style.display = "block";
-  qEl.focus();
+  if (keepQuery && qEl.value.trim()) search();
+  else if (!keepQuery){
+    resEl.style.display = "none"; guideEl.style.display = "grid";
+    qEl.focus();
+  }
 }
 
-function renderExamples(){
-  document.getElementById("examples").innerHTML =
-    "试试：" + EXAMPLES[mode].map(x =>
-      `<button onclick="quick('${esc(x)}')">${esc(x)}</button>`).join("");
+function quick(x){ qEl.value = x; search(); }
+function toDisease(name){ mode = "disease";
+  document.getElementById("tabDisease").setAttribute("aria-selected", "true");
+  document.getElementById("tabSymptom").setAttribute("aria-selected", "false");
+  qEl.value = name; search();
 }
 
-function quick(x){
-  qEl.value = x;
-  search();
+async function loadStats(){
+  try{
+    const h = await (await fetch("/health")).json();
+    const b = (h.components && h.components.graph && h.components.graph.by_label) || {};
+    const e = (h.components && h.components.graph && h.components.graph.edges) || 0;
+    document.getElementById("statDisease").textContent = b.Disease ?? "—";
+    document.getElementById("statSymptom").textContent = b.Symptom ?? "—";
+    document.getElementById("statDrug").textContent = b.Drug ?? "—";
+    document.getElementById("statEdge").textContent = e;
+  }catch(_){}
 }
 
 async function search(){
   const q = qEl.value.trim();
-  if (!q){
-    resEl.style.display = "none"; hintEl.style.display = "block"; return;
-  }
-  const r = await fetch(`/api/lookup?mode=${mode}&q=${encodeURIComponent(q)}`);
-  const d = await r.json();
-  hintEl.style.display = "none";
+  if (!q){ resEl.style.display = "none"; guideEl.style.display = "grid"; syncUrl(""); return; }
+  syncUrl(q);
+  let d, ok = true;
+  try{
+    const r = await fetch(`/api/lookup?mode=${mode}&q=${encodeURIComponent(q)}`);
+    d = await r.json(); ok = r.ok && d.found;
+  }catch(_){ ok = false; d = { reason: "网络异常，请稍后重试" }; }
+  guideEl.style.display = "none";
   resEl.style.display = "block";
-  if (!r.ok || !d.found){
-    resEl.innerHTML = `<div class="hint-card">${esc(d.reason || "没有找到相关记录")}。<br>
-      换个说法试试，或者先到 <a href="/drugs">药物库</a> 看看已收录的实体。</div>`;
-    return;
-  }
-  resEl.innerHTML = mode === "disease" ? diseaseView(d) : symptomView(d);
+  resEl.innerHTML = ok
+    ? (mode === "disease" ? diseaseView(d) : symptomView(d))
+    : notFoundView(d.reason || "没有找到相关记录");
 }
 
-function chips(list){
+function notFoundView(reason){
+  const other = mode === "disease" ? "symptom" : "disease";
+  const otherCn = other === "disease" ? "按疾病查" : "按症状查";
+  return `<div class="notfound">
+    <div class="mark" aria-hidden="true">空</div>
+    <h3>图谱里还没有这条记录</h3>
+    <p>${esc(reason)}。<br>换个更常见的说法，或先用下方入口查已收录的内容。</p>
+    <div class="actions">
+      <button class="btn primary" onclick="setMode('${other}',true)">${otherCn}</button>
+      <a class="btn" href="/drugs">去药物库</a>
+      <button class="btn" onclick="qEl.value='';setMode(mode)">重新输入</button>
+    </div>
+    <ul class="chips">${chipButtons(EXAMPLES[mode], "quick")}</ul>
+  </div>`;
+}
+
+function chips(list, emptyText){
   return (list && list.length)
     ? `<ul class="chips">${list.map(x => `<li class="chip">${esc(x)}</li>`).join("")}</ul>`
-    : `<p class="none">图谱暂未记录。</p>`;
+    : `<p class="none">${esc(emptyText || "图谱暂未记录。")}</p>`;
 }
 
 function diseaseView(d){
-  const drugs = (d.drugs || []).map(x => {
+  const labeled = (d.drugs || []).filter(x => x.has_label);
+  const plain = (d.drugs || []).filter(x => !x.has_label);
+  const drugs = labeled.map(x => {
     const rows = [];
     if (x.spec) rows.push(`<dt>规格</dt><dd class="mono">${esc(x.spec)}</dd>`);
     if (x.dosage) rows.push(`<dt>用法用量</dt><dd>${esc(x.dosage)}</dd>`);
     if (x.indication) rows.push(`<dt>适应症</dt><dd>${esc(x.indication)}</dd>`);
     const caution = x.caution
-      ? `<p class="caution">注意：${esc(x.caution)}</p>`
-      : `<p class="caution muted">说明书未收录注意事项，请点原文链接核对或遵医嘱。</p>`;
+      ? `<p class="caution">注意：${esc(x.caution)}</p>` : "";
     const link = x.source_url
       ? `<a href="${esc(x.source_url)}" target="_blank" rel="noopener">说明书原文</a>`
       : `<a href="/drugs">药物库</a>`;
     return `<article class="drug-card">
-      <h4>${esc(x.name)}${link}</h4>
+      <h4><span>${esc(x.name)}</span>${link}</h4>
       ${rows.length ? `<dl class="kv">${rows.join("")}</dl>` : `<p class="none">暂无说明书字段</p>`}
       ${caution}
     </article>`;
   }).join("");
+
+  const plainChips = plain.length
+    ? `<div class="sub-drugs">
+         <h4>其余关联药物 · 说明书待收录（${plain.length}）</h4>
+         <ul class="chips">${plain.map(x => `<li class="chip">${esc(x.name)}</li>`).join("")}</ul>
+       </div>` : "";
 
   const level = (d.source_level || "").toUpperCase();
   return `
@@ -242,19 +393,21 @@ function diseaseView(d){
           <span>药物 <b>${(d.drugs || []).length}</b></span>
           <span>症状 <b>${(d.symptoms || []).length}</b></span>
           <span>检查 <b>${(d.checks || []).length}</b></span>
-          ${d.source ? `<span>来源 ${esc(d.source)}</span>` : ""}
+          ${d.source ? `<span>来源 ${esc(d.source)}</span>` : `<span class="pending">来源待补</span>`}
           ${d.source_url ? `<a href="${esc(d.source_url)}" target="_blank" rel="noopener">来源链接</a>` : ""}
         </p>
         <div class="section"><h3>常见症状</h3>${chips(d.symptoms)}</div>
       </div>
     </div>
 
-    <div class="section"><h3>常用药物与使用注意（说明书原文）</h3>
-      <div class="drug-grid">${drugs || `<p class="none">图谱暂未记录药物。</p>`}</div>
+    <div class="section"><h3>常用药物与使用注意</h3>
+      <div class="drug-grid">${drugs || `<p class="none">该病暂无已收录说明书的药物，可到 <a href="/drugs">药物库</a> 检索。</p>`}</div>
+      <p class="section-note">说明书字段来自国家药监局公开说明书；剂量与禁忌以原文为准，处方药须遵医嘱。</p>
+      ${plainChips}
     </div>
 
-    <div class="section"><h3>需要做的检查</h3>${chips(d.checks)}</div>
-    <div class="section"><h3>预防与日常管理</h3>${chips(d.prevents)}</div>
+    <div class="section"><h3>需要做的检查</h3>${chips(d.checks, "图谱暂未记录检查项。")}</div>
+    <div class="section"><h3>预防与日常管理</h3>${chips(d.prevents, "图谱暂未记录预防建议。")}</div>
     <p class="safety">${esc(d.caution_note || "")}<br>${esc(d.safety || "")}</p>`;
 }
 
@@ -264,10 +417,9 @@ function symptomView(d){
       <span>
         <span class="name">${esc(x.name)}</span>
         ${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ""}
-        <span class="none">该病还会出现：</span>
-        ${chips(x.symptoms)}
+        ${chips(x.symptoms, "暂无其他症状记录")}
       </span>
-      <span class="go">查看用药 →</span>
+      <span class="go">查看用药</span>
     </button>`).join("");
   return `
     <div class="head-card">
@@ -275,29 +427,42 @@ function symptomView(d){
         <div>
           <p class="eyebrow">Symptom Profile / 症状档案</p>
           <h2>${esc(d.name)}</h2>
-          <p class="sub">出现「${esc(d.name)}」可能与以下 ${(d.diseases || []).length} 种疾病有关。点击疾病查看用药与注意事项。</p>
+          <p class="sub">出现「${esc(d.name)}」可能与 ${(d.diseases || []).length} 种疾病有关。下方是每种疾病还会出现的症状，点击可查看它的用药与注意事项。</p>
         </div>
       </div>
-      <div class="head-body">
+      <div class="head-body"><div class="dis-list">
         ${rows || `<p class="none">图谱暂未记录与该症状相关的疾病。</p>`}
-      </div>
+      </div></div>
     </div>
     <p class="safety">${esc(d.caution_note || "")}<br>${esc(d.safety || "")}</p>`;
 }
 
-function toDisease(name){
-  setMode("disease");
-  qEl.value = name;
-  search();
+function syncUrl(q){
+  const u = new URL(location.href);
+  if (q){ u.searchParams.set("mode", mode); u.searchParams.set("q", q); }
+  else { u.searchParams.delete("mode"); u.searchParams.delete("q"); }
+  history.replaceState(null, "", u);
 }
 
+document.getElementById("exDisease").innerHTML = chipButtons(EXAMPLES.disease, "quick");
+document.getElementById("exSymptom").innerHTML = chipButtons(EXAMPLES.symptom, "quick");
 qEl.addEventListener("input", () => {
   clearTimeout(timer);
-  timer = setTimeout(search, 220);
+  timer = setTimeout(search, 240);
 });
-qEl.addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+qEl.addEventListener("keydown", e => {
+  if (e.key === "Enter") search();
+  if (e.key === "Escape"){ qEl.value = ""; search(); }
+});
+loadStats();
 
-renderExamples();
+// 支持 ?mode=disease|symptom&q=xxx 直达
+(function initFromUrl(){
+  const params = new URLSearchParams(location.search);
+  const initQ = (params.get("q") || "").trim();
+  if (params.get("mode") === "symptom") setMode("symptom");
+  if (initQ){ qEl.value = initQ; search(); }
+})();
 </script>
 </body>
 </html>

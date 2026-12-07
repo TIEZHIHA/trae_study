@@ -359,6 +359,16 @@ def find_disease(name):
     return dict(row) if row else None
 
 
+def disease_meta(name):
+    """取某疾病在清洗层登记的来源元信息（来源/来源链接/来源等级）。"""
+    conn = get_conn()
+    for row in conn.execute("SELECT record FROM clean_kb").fetchall():
+        rec = json.loads(row["record"])
+        if rec.get("name") == name:
+            return rec.get("meta") or {}
+    return {}
+
+
 def graph_stats():
     conn = get_conn()
     nodes = conn.execute("SELECT COUNT(*) c FROM nodes").fetchone()["c"]

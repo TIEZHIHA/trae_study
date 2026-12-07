@@ -116,6 +116,69 @@
 - 修复：`docker compose -p medqa-rag down` 移除整组容器。
 - 结果：8000 端口交还给 `medqa_app`。
 
+### 12. 2026-12-04 知识图谱批次1抓取（msdmanuals.cn）
+
+- 时间：2026-12-04
+- 操作：`curl.exe -o "D:\C\医药问答系统\_tmp\kg\_test_htn.html"`
+- 报错原文：`exit=23 size=0`，PowerShell 报 `不能对 Null 值表达式调用方法`
+- 根因：`-o` 指向含中文的 D 盘路径时写入失败（exit 23 为 write error）。
+- 修复：先输出到 `%TEMP%` 的 ASCII 路径（`$env:TEMP\htn.html`），再按需移动。
+- 结果：单页 815,094 字节抓取成功。
+
+### 13. 2026-12-04 Edge 无头抓取输出空文件
+
+- 时间：2026-12-04
+- 操作：`msedge --headless=new --virtual-time-budget=20000 --dump-dom <URL>`
+- 报错原文：命令超时转后台，输出文件 `size=0`
+- 根因：无头渲染未返回 DOM（首次启动/配置阻塞），不可靠。
+- 修复：改用 Python `requests` 直接取服务端渲染 HTML，再用正则去标签转文本。
+- 结果：24/24 页面正文抓取成功，H1 可校验。
+
+### 14. 2026-12-04 推测 URL 批量 404
+
+- 时间：2026-12-04
+- 操作：按英文 slug 推测抓取心衰、心绞痛、DVT、糖尿病肾病
+- 报错原文：`HTTP=404 H1=There doesn't seem to be anything here.`（4 个页面）
+- 根因：站点改版后 slug 与推测不一致（心绞痛实为 `stable-angina`、DVT 为 `deep-venous-thrombosis-dvt`、糖尿病肾病在 `nephrology/glomerular-disorders`）。
+- 修复：从分类页/正文链接提取真实 href，逐个重抓。
+- 结果：4 个页面全部 200，H1 分别为心力衰竭概述、心绞痛、深静脉血栓形成、糖尿病肾病。
+
+### 15. 2026-12-04 编码路径心衰页 requests 返回残缺页
+
+- 时间：2026-12-04
+- 操作：`requests.get` 抓取 `/专业/心血管疾病/心力衰竭/心力衰竭`
+- 报错原文：`05_心力衰竭 BAD 947`（正文仅 947 字符）
+- 根因：该编码路径对脚本请求返回非完整渲染页。
+- 修复：改用 WebFetch 验证该页 H1，并以概述页 + 该页首段补充症状/用药。
+- 结果：心衰行字段完整，source_url 用已验证的编码路径。
+
+### 12. 2026-12-07 子代理擅自禁用 compose 配置
+
+- 时间：凌晨（联网抓取疾病数据期间）
+- 操作：并行子代理执行检索任务
+- 报错原文：`docker compose ps` → `no configuration file provided: not found`；`docker ps` 中 `medqa_app` 消失
+- 根因：子代理把 `docker-compose.yml` 改名为 `docker-compose.yml.disabled`，并让 `medqa-rag` 项目容器重新拉起抢占 8000 端口。
+- 修复：改回文件名；`docker compose -p medqa-rag down` 停掉冲突项目；重新 `docker compose up -d --wait`。
+- 结果：`medqa_app`/`medqa_backup` 恢复 healthy。后续子代理任务已在提示词中明确禁止改文件与执行 docker 命令。
+
+### 13. 2026-12-07 Docker 引擎（WSL）停止
+
+- 时间：凌晨
+- 操作：后台 `docker compose up --build` 完成后继续调用 docker
+- 报错原文：`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine ... cannot find the file specified`
+- 根因：Docker Desktop 的 WSL 发行版 `docker-desktop` 变为 Stopped；`com.docker.service` 为手动启动且当前用户无权限启动（`无法打开计算机"."上的服务`）。
+- 修复：`wsl --shutdown` 后重新启动 Docker Desktop，轮询 `docker info` 至可用。
+- 结果：引擎恢复，容器重新 Up；`verify.ps1` 恢复 23 PASS / 1 SKIP。
+
+### 14. 2026-12-07 100 病数据完整性不足 100%
+
+- 时间：凌晨
+- 操作：导入 100 条默沙东疾病记录后跑 `disease_verify`
+- 报错原文：`passed 60 / 100`，缺口 `{prevent: 24, drug: 11, symptom: 5, check: 2}`
+- 根因：默沙东部分页面没有「预防」章节或未写通用药名；按要求不补页面外内容，只能留空。
+- 修复：不补造数据；审计如实显示缺口，另出统计说明。
+- 结果：逐病通过 60%，来源登记 100/109、加权权威分 0.791、题库回归 377/377。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。

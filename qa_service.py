@@ -102,17 +102,46 @@ def query_facts(entity, intent):
 
 
 def build_evidence(entity, intent, facts):
-    """证据路径：疾病 -[关系]-> 目标实体，附来源文件，保证可追溯。"""
+    """证据路径：疾病 -[关系]-> 目标实体，附来源文件与权威来源链接，保证可追溯。"""
     rel = INTENT_RELATION.get(intent)
     if not rel or not facts:
         return []
+    meta = storage.disease_meta(entity)
     return [
         {
             "path": f"({entity}:Disease)-[:{rel}]->({f['dst_name']}:{f['dst_label']})",
             "source": f.get("source", ""),
+            "source_url": meta.get("来源链接", ""),
+            "source_level": meta.get("来源等级", ""),
         }
         for f in facts
     ]
+
+
+def _label_brief(items, limit=5):
+    """说明书摘要：只展示库内已登记的原文规格/用法用量，不生成个体化剂量建议。"""
+    lines, evidence = [], []
+    for name in items[:limit]:
+        lab = storage.get_drug_label(name)
+        if not lab:
+            continue
+        f = lab.get("fields") or {}
+        seg = []
+        if f.get("规格"):
+            seg.append("规格 " + f["规格"])
+        if f.get("用法用量"):
+            seg.append("用法用量 " + f["用法用量"])
+        if not seg:
+            continue
+        lines.append("· " + name + "：" + "；".join(seg))
+        if lab.get("source_url"):
+            evidence.append({
+                "path": f"drug_labels({name}) 说明书",
+                "source": lab.get("source") or "国家药监局药品说明书",
+                "source_url": lab["source_url"],
+                "source_level": lab.get("source_level", ""),
+            })
+    return lines, evidence
 
 
 def _answer_solution(question, symptom, ner_conf, intent_conf, timings, t0, trace, meta):
@@ -153,11 +182,15 @@ def _answer_solution(question, symptom, ner_conf, intent_conf, timings, t0, trac
         parts.append(SOLUTION_PREVENT.format(items="、".join(prevents[:6])))
     answer = "".join(parts) + SAFETY_NOTE
 
-    evidence = [
-        {"path": f"({r['disease']}:Disease)-[:HAS_SYMPTOM]->({symptom}:Symptom)",
-         "source": r.get("source", "")}
-        for r in rows
-    ]
+    evidence = []
+    for r in rows:
+        m = storage.disease_meta(r["disease"])
+        evidence.append({
+            "path": f"({r['disease']}:Disease)-[:HAS_SYMPTOM]->({symptom}:Symptom)",
+            "source": r.get("source", ""),
+            "source_url": m.get("来源链接", ""),
+            "source_level": m.get("来源等级", ""),
+        })
     trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
     return _finish(question, symptom, INTENT_ASK_SOLUTION, "ok", answer,
                    ner_conf, intent_conf, timings, "命中", t0,
@@ -324,11 +357,16 @@ def ask(question):
             confidence_meta={"ner_source": ner_source, "intent_source": intent_source},
         )
 
-    # ---- 9. 正常：模板拼装 + 安全提示
+    # ---- 9. 正常：模板拼装 + 说明书摘要 + 安全提示
     items = [f["dst_name"] for f in facts]
     answer = TEMPLATES[intent].format(entity=entity, items="、".join(items))
-    answer = answer + SAFETY_NOTE
     evidence = build_evidence(entity, intent, facts)
+    if intent == INTENT_ASK_DRUG:
+        label_lines, label_ev = _label_brief(items)
+        if label_lines:
+            answer += "\n【说明书摘要】\n" + "\n".join(label_lines) + "\n"
+            evidence += label_ev
+    answer = answer + SAFETY_NOTE
     trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
 
     if m_entity and ner_source != "model":

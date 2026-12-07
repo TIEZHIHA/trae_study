@@ -12,7 +12,7 @@ $dst = [System.IO.Path]::GetFullPath($dst)
 if (Test-Path $dst) { Remove-Item -Recurse -Force $dst }
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 
-$skipDirs = @("__pycache__", ".git", "backups", "exports", "dist", ".pytest_cache")
+$skipDirs = @("__pycache__", ".git", "backups", "exports", "dist", ".pytest_cache", "_tmp")
 $skipExt = @(".pt", ".db", ".db-wal", ".db-shm", ".pyc", ".zip", ".tar", ".gz")
 $skipFiles = @(".env", ".env.local", ".server.pid", "medqa.db")
 

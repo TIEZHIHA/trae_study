@@ -206,6 +206,32 @@
 - 修复：恢复 Ollama 后 `build_index(force=True)` 重建。
 - 结果：`indexed=1276`，语义检索恢复正常（`头晕眼花 -> 头晕 0.757`）。
 
+### 18. 2026-12-07 短问句触发 500（TextCNN 卷积核越界）
+
+- 时间：11:20
+- 操作：问答页输入「咳嗽」「肾虚」
+- 报错原文：`RuntimeError: Calculated padded input size per channel: (2). Kernel size: (3). Kernel size can't be greater than actual input size`
+- 根因：TextCNN 卷积核为 2/3/4，短问句长度 <4 时 Conv1d 直接报错；前端把 `Internal Server Error` 当 JSON 解析，显示 `Unexpected token 'I'`。
+- 修复：`TextCNN.forward` 对长度 <4 的输入补零；前端先 `res.text()` 再尝试 `JSON.parse`，失败时显示友好错误。
+- 结果：短问句不再 500。
+
+### 19. 2026-12-07 NameError: INTENT_ASK_SYMPTOM
+
+- 时间：11:35
+- 操作：修复裸症状路由后重启
+- 报错原文：`NameError: name 'INTENT_ASK_SYMPTOM' is not defined`（qa_service.py:281）
+- 根因：新增分支使用该常量，但 `from schema import (...)` 未导入。
+- 修复：导入 `INTENT_ASK_SYMPTOM`。
+- 结果：服务恢复，裸症状不再 500。
+
+### 20. 2026-12-07 裸症状仍走澄清
+
+- 时间：11:40
+- 现象：「咳嗽」「发热」返回 clarify，未给出可能疾病。
+- 根因：模型以 0.20~0.24 的低置信度给出 ask_check/ask_prevent，症状重定向只接受 None/用药/方案/症状意图。
+- 修复：症状重定向条件加入「意图置信度 < 0.75」；低置信度意图本就会走澄清，改走症状更有效。
+- 结果：咳嗽/发热/头晕均返回 ok 的可能疾病列表；`咳嗽需要做什么检查` 仍按检查意图处理。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。

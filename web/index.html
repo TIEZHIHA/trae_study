@@ -330,7 +330,12 @@ async function ask(){
       method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({question:q}),
     });
-    const d = await res.json();
+    const raw = await res.text();
+    let d = {};
+    try { d = JSON.parse(raw); }
+    catch(_){ throw new Error(res.ok
+      ? "服务返回内容无法解析，请稍后重试"
+      : `服务内部错误（HTTP ${res.status}），请稍后重试`); }
     if (!res.ok){ throw new Error(d.error || "请求失败"); }
     renderAnswer(d);
     loadLogs();

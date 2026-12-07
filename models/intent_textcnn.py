@@ -17,6 +17,9 @@ class TextCNN(nn.Module):
 
     def forward(self, x):
         # x: [B, T] -> logits [B, C]
+        # 卷积核最大为 4，短问句（如「咳嗽」）先补零避免核宽越界
+        if x.size(1) < 4:
+            x = F.pad(x, (0, 4 - x.size(1)), value=0)
         emb = self.embedding(x).transpose(1, 2)          # [B, E, T]
         feats = []
         for conv in self.convs:

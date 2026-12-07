@@ -16,7 +16,7 @@ import time
 import config
 import storage
 from schema import (
-    INTENT_ASK_DRUG, INTENT_ASK_PREVENT, INTENT_ASK_SOLUTION,
+    INTENT_ASK_DRUG, INTENT_ASK_PREVENT, INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM,
     INTENT_CN, INTENT_PENDING, INTENT_RELATION, INTENT_RULES, MSG_CLARIFY, MSG_EMPTY,
     MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_SAFETY, PENDING_CN, PENDING_RULES, REL_CN,
     RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO, SOLUTION_PREVENT,
@@ -276,8 +276,11 @@ def ask(question):
         "source": intent_source,
     })
 
-    # 症状驱动：只有症状、没有疾病，且意图为空/用药 -> 改走症状应对
-    if symptom and not entity and intent in (None, INTENT_ASK_DRUG, INTENT_ASK_SOLUTION):
+    # 症状驱动：只有症状、没有疾病时，改走症状应对（含裸症状与低置信度意图）
+    if symptom and not entity and (
+        intent is None or intent_conf < 0.75 or
+        intent in (INTENT_ASK_DRUG, INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM)
+    ):
         entity, ner_conf, ner_source = symptom, symptom_conf, "rule-symptom"
         intent, intent_conf, intent_source = INTENT_ASK_SOLUTION, 0.96, "rule-symptom"
         trace.append({"step": "3b.redirect", "intent": intent, "entity": entity,

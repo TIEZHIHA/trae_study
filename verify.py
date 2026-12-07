@@ -327,6 +327,27 @@ def va15_context():
         f"首轮={first['status']} 追问={follow['status']} 沿用实体={follow['entity']}"
 
 
+def va16_feedback():
+    """答案反馈回流：写入、帮助率与高频「没帮助」问题统计。"""
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    old = storage._CONN
+    storage._CONN = conn
+    try:
+        storage.init_db()
+        storage.save_feedback("测试问题", "测试实体", "ok", 0, "答案不全")
+        storage.save_feedback("测试问题", "测试实体", "ok", 0, "")
+        storage.save_feedback("另一个问题", "", "clarify", 1, "")
+        s = storage.feedback_stats(5)
+        ok = (s["total"] == 3 and s["unhelpful"] == 2 and s["helpful"] == 1
+              and s["top_unhelpful"][0]["question"] == "测试问题")
+    finally:
+        storage._CONN = old
+        conn.close()
+    return ("PASS" if ok else "FAIL"), \
+        f"反馈={s['total']} 没帮助={s['unhelpful']} 缺口首位={s['top_unhelpful'][0]['question']}"
+
+
 # ================================================================ 静态 S1–S4
 def s1_sql_injection():
     offenders = []
@@ -399,6 +420,7 @@ def main():
         ("VA13", "智能分诊规则", va13_triage),
         ("VA14", "搜索联想", va14_suggest),
         ("VA15", "多轮指代", va15_context),
+        ("VA16", "答案反馈回流", va16_feedback),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),
         ("S3", "关系与意图覆盖", s3_coverage),

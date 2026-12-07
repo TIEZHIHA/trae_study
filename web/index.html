@@ -144,6 +144,23 @@
   }
   .related a:hover{border-color:var(--brand);color:var(--brand)}
 
+  /* ---------- 答案反馈 ---------- */
+  .feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;
+    border-top:1px dashed var(--line);padding-top:12px}
+  .fb{
+    border:1px solid #d7e2ef;background:#f7fafd;color:var(--ink-2);border-radius:999px;
+    padding:4px 13px;font-size:12px;cursor:pointer;transition:.14s;
+  }
+  .fb:hover{border-color:var(--brand);color:var(--brand);background:#eef5fd}
+  .fb.done{opacity:.45;pointer-events:none}
+  .fb-note{display:none;gap:8px;margin-top:8px}
+  .fb-note.show{display:flex}
+  .fb-note input{
+    flex:1;min-width:0;padding:8px 11px;border:1px solid #c9d6e6;border-radius:9px;
+    font:inherit;font-size:13px;outline:none;
+  }
+  .fb-note input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+
   /* ---------- 答案 ---------- */
   .answer-empty{color:var(--ink-3);font-size:13.5px;padding:14px 2px}
   .pill{
@@ -288,6 +305,11 @@
       <div class="card">
         <h2>自动备份 <button class="btn-ghost" id="backupBtn">立即备份</button></h2>
         <div id="backupBox"><div class="empty-note">默认仅本地打包（dry run），推送需显式开启。</div></div>
+      </div>
+
+      <div class="card">
+        <h2>反馈与知识缺口 <span class="hint">qa_feedback</span></h2>
+        <div id="fbStats"><div class="empty-note">暂无反馈。答案下方的“有帮助/没帮助”会汇总到这里。</div></div>
       </div>
 
       <div class="card">
@@ -512,6 +534,17 @@ function renderAnswer(d){
       ${d.intent === "ask_drug" ? `<a href="/drugs?q=${encodeURIComponent(d.entity)}">药物库</a>` : ""}
     </div>` : "";
 
+  const feedback = `
+    <div class="feedback" data-q="${esc(d.question)}" data-ent="${esc(d.entity || "")}" data-st="${esc(d.status)}">
+      <span class="hint">这条回答有帮助吗？</span>
+      <button class="fb" data-fb="1">有帮助</button>
+      <button class="fb" data-fb="0">没帮助</button>
+    </div>
+    <div class="fb-note" id="fbNote">
+      <input id="fbInput" maxlength="200" placeholder="可选：哪里不对，或希望补充什么" />
+      <button class="btn-ghost" id="fbSend">提交</button>
+    </div>`;
+
   $("answerBody").innerHTML = `
     <div>${pill(d.status)} <span class="hint" style="margin-left:8px">${esc(d.reason || "")}</span></div>
     <div class="answer-text">${esc(d.answer || "")}</div>
@@ -522,7 +555,7 @@ function renderAnswer(d){
       <div><div class="k">意图置信度</div><div class="v">${(c.intent ?? 0).toFixed(2)}</div></div>
     </div>
     <div class="evidence"><h3>命中实体</h3><div class="empty-note">${esc(ent)}</div></div>
-    ${evidence}${timing}${related}`;
+    ${evidence}${timing}${related}${feedback}`;
 }
 function bar(label, v){
   return `<div class="bar"><div class="l">${label}</div><div class="n">${Number(v ?? 0).toFixed(2)}</div></div>`;
@@ -629,6 +662,64 @@ $("copyBtn").addEventListener("click", async () => {
     toast("复制失败，请手动选择文本");
   }
 });
+
+/* ---------------- 答案反馈 ---------------- */
+let fbTarget = null;
+
+async function loadFeedbackStats(){
+  try{
+    const d = await (await fetch("/admin/feedback/stats?limit=6")).json();
+    if (!d.total){
+      $("fbStats").innerHTML = '<div class="empty-note">暂无反馈。答案下方的“有帮助/没帮助”会汇总到这里。</div>';
+      return;
+    }
+    const rate = Math.round((d.helpful_rate || 0) * 100);
+    const top = (d.top_unhelpful || []).map(x =>
+      `<div class="kv"><span class="k">${esc(x.question)}</span><span class="v">${x.c} 次</span></div>`).join("");
+    const notes = (d.recent_notes || []).slice(0, 3).map(x =>
+      `<div class="kv"><span class="k">${esc(x.question)}</span><span class="v">${esc(x.note)}</span></div>`).join("");
+    $("fbStats").innerHTML = `
+      <div class="rate">
+        <div class="big${rate < 60 ? " bad" : ""}">${rate}%</div>
+        <div class="sub">有帮助 ${d.helpful}/${d.total}</div>
+      </div>
+      ${top ? `<div class="hint" style="margin:6px 0 2px">高频「没帮助」</div>${top}` : ""}
+      ${notes ? `<div class="hint" style="margin:10px 0 2px">最近纠错说明</div>${notes}` : ""}`;
+  }catch(_){}
+}
+
+async function sendFeedback(helpful, note){
+  if (!fbTarget) return;
+  try{
+    await fetch("/api/feedback", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({...fbTarget, helpful, note}),
+    });
+    toast(helpful ? "感谢反馈" : "已记录，会用于补充知识库");
+    loadFeedbackStats();
+  }catch(_){ toast("反馈提交失败"); }
+}
+
+$("answerBody").addEventListener("click", e => {
+  const btn = e.target.closest("[data-fb]");
+  if (btn){
+    const row = btn.closest(".feedback");
+    fbTarget = {question: row.dataset.q, entity: row.dataset.ent, status: row.dataset.st};
+    const helpful = btn.dataset.fb === "1";
+    row.querySelectorAll(".fb").forEach(x => x.classList.add("done"));
+    if (helpful) sendFeedback(true, "");
+    else $("fbNote").classList.add("show");
+    return;
+  }
+  if (e.target.closest("#fbSend")){
+    if (!fbTarget) return;
+    const input = $("fbInput");
+    sendFeedback(false, input ? input.value.trim() : "");
+    const note = $("fbNote");
+    if (note) note.classList.remove("show");
+    if (input) input.value = "";
+  }
+});
 $("regBtn").addEventListener("click", runRegression);
 $("backupBtn").addEventListener("click", runBackup);
 $("syncBtn").addEventListener("click", syncKb);
@@ -637,7 +728,7 @@ $("syncBtn").addEventListener("click", syncKb);
 (async function init(){
   renderHistory();
   await loadHealth();
-  await Promise.all([loadStats(), loadCases(), loadBackupStatus(), loadLogs()]);
+  await Promise.all([loadStats(), loadCases(), loadBackupStatus(), loadLogs(), loadFeedbackStats()]);
   runRegression(true);
   // 支持 /?q=问句 直接演示，便于截图与分享
   const preset = new URLSearchParams(location.search).get("q");

@@ -45,6 +45,14 @@ class AskBody(BaseModel):
     context: str | None = None
 
 
+class FeedbackBody(BaseModel):
+    question: str = ""
+    entity: str = ""
+    status: str = ""
+    helpful: bool = True
+    note: str = ""
+
+
 class TriageBody(BaseModel):
     symptoms: list[str] = []
     population: str = "adult"
@@ -355,6 +363,21 @@ def scheduler_status():
 @app.get("/admin/logs")
 def logs(limit: int = 20):
     return {"logs": storage.recent_logs(limit)}
+
+
+@app.post("/api/feedback")
+def api_feedback(body: FeedbackBody):
+    """答案反馈：有帮助/没帮助 + 可选纠错说明，进入知识缺口统计。"""
+    if not body.question.strip():
+        return JSONResponse({"ok": False, "reason": "question 不能为空"}, status_code=400)
+    storage.save_feedback(body.question, body.entity, body.status,
+                          body.helpful, body.note)
+    return {"ok": True}
+
+
+@app.get("/admin/feedback/stats")
+def feedback_stats(limit: int = 8):
+    return storage.feedback_stats(limit)
 
 
 if __name__ == "__main__":

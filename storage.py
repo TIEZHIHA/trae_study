@@ -96,6 +96,17 @@ def init_db():
             created_at TEXT
         );
 
+        -- 答案反馈：帮助 / 没帮助 + 可选纠错说明，用于汇总知识缺口
+        CREATE TABLE IF NOT EXISTS qa_feedback (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            question   TEXT,
+            entity     TEXT,
+            status     TEXT,
+            helpful    INTEGER,
+            note       TEXT,
+            created_at TEXT
+        );
+
         -- 已处理文档登记表，等价于方案里的 kb.mark(doc_id)
         CREATE TABLE IF NOT EXISTS doc_registry (
             doc_id     TEXT PRIMARY KEY,
@@ -123,6 +134,7 @@ def init_db():
 
         CREATE INDEX IF NOT EXISTS idx_edges_src ON edges(src_label, src_name, rel);
         CREATE INDEX IF NOT EXISTS idx_nodes_name ON nodes(name);
+        CREATE INDEX IF NOT EXISTS idx_feedback_helpful ON qa_feedback(helpful);
         """
     )
     conn.commit()
@@ -494,6 +506,46 @@ def recent_logs(limit=20):
         (limit,),
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+# ---------------------------------------------------------------- 答案反馈
+def save_feedback(question, entity, status, helpful, note=""):
+    """记录一条答案反馈；note 截断避免超长文本进库。"""
+    conn = get_conn()
+    conn.execute(
+        """INSERT INTO qa_feedback(question, entity, status, helpful, note, created_at)
+           VALUES(?,?,?,?,?,?)""",
+        ((question or "").strip(), entity or "", status or "",
+         1 if helpful else 0, (note or "").strip()[:500], now()),
+    )
+    conn.commit()
+
+
+def feedback_stats(limit=8):
+    """反馈汇总：有帮助率 + 高频「没帮助」问题 + 最近纠错说明。"""
+    conn = get_conn()
+    total = conn.execute("SELECT COUNT(*) c FROM qa_feedback").fetchone()["c"]
+    helpful = conn.execute(
+        "SELECT COUNT(*) c FROM qa_feedback WHERE helpful=1").fetchone()["c"]
+    unhelpful = total - helpful
+    top = conn.execute(
+        """SELECT question, COUNT(*) c, MAX(created_at) t FROM qa_feedback
+           WHERE helpful=0 GROUP BY question ORDER BY c DESC, t DESC LIMIT ?""",
+        (limit,),
+    ).fetchall()
+    notes = conn.execute(
+        """SELECT question, entity, note, created_at FROM qa_feedback
+           WHERE note<>'' ORDER BY id DESC LIMIT ?""",
+        (limit,),
+    ).fetchall()
+    return {
+        "total": total,
+        "helpful": helpful,
+        "unhelpful": unhelpful,
+        "helpful_rate": round(helpful / total, 3) if total else 0.0,
+        "top_unhelpful": [dict(r) for r in top],
+        "recent_notes": [dict(r) for r in notes],
+    }
 
 
 def reset_db():

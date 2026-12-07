@@ -132,6 +132,28 @@ def api_drugs(q: str = "", limit: int = 200):
     }
 
 
+@app.get("/lookup", response_class=HTMLResponse)
+def lookup_page():
+    """疾病 / 症状查询网页版：疾病看用药与注意，症状看可能疾病。"""
+    page = config.BASE_DIR / "web" / "lookup.html"
+    if not page.exists():
+        return HTMLResponse("<h1>web/lookup.html 缺失</h1>", status_code=500)
+    return HTMLResponse(page.read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/lookup")
+def api_lookup(mode: str = "disease", q: str = ""):
+    if mode not in ("disease", "symptom"):
+        return JSONResponse({"found": False, "reason": "mode 只能是 disease 或 symptom"},
+                            status_code=400)
+    profile = (qa_service.disease_profile(q) if mode == "disease"
+               else qa_service.symptom_profile(q))
+    if not profile.get("found"):
+        return JSONResponse(profile, status_code=404)
+    return profile
+
+
 @app.get("/manifest.json")
 def manifest():
     return _serve(config.BASE_DIR / "web" / "manifest.json",

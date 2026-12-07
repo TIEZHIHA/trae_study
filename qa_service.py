@@ -20,7 +20,7 @@ from schema import (
     INTENT_CN, INTENT_PENDING, INTENT_RELATION, INTENT_RULES, MSG_CLARIFY, MSG_EMPTY,
     MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_SAFETY, PENDING_CN, PENDING_RULES, REL_CN,
     RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO, SOLUTION_PREVENT,
-    TEMPLATES,
+    TEMPLATES, CAUTION_NOTE,
 )
 from segment import build_dict, pick_disease
 
@@ -366,6 +366,7 @@ def ask(question):
         if label_lines:
             answer += "\n【说明书摘要】\n" + "\n".join(label_lines) + "\n"
             evidence += label_ev
+        answer += "\n【使用注意】" + CAUTION_NOTE + "\n"
     answer = answer + SAFETY_NOTE
     trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
 
@@ -405,6 +406,92 @@ def _finish(q, entity, intent, status, answer, ner_conf, intent_conf, timings,
         "entities": entities or [],
         "trace": trace or [],
         "query": query or {},
+    }
+
+
+def _rel_names(disease, rel):
+    return [f["dst_name"] for f in storage.query_facts(disease, rel)]
+
+
+def disease_profile(query):
+    """疾病档案：症状、药物（含说明书字段与使用注意）、检查、预防、来源。"""
+    query = (query or "").strip()
+    if not query:
+        return {"found": False, "type": "disease", "reason": "请输入疾病名称"}
+    d = storage.find_disease(query)
+    if not d:
+        hits = storage.search_entity("Disease", query, 1)
+        if not hits:
+            return {"found": False, "type": "disease",
+                    "reason": f"知识图谱中没有找到「{query}」这个疾病"}
+        d = storage.find_disease(hits[0]["name"]) or hits[0]
+    name = d["name"]
+    meta = storage.disease_meta(name)
+
+    drugs = []
+    for drug in _rel_names(name, "HAS_DRUG"):
+        lab = storage.get_drug_label(drug) or {}
+        f = lab.get("fields") or {}
+        caution = f.get("注意事项") or f.get("禁忌") or ""
+        drugs.append({
+            "name": drug,
+            "spec": f.get("规格", ""),
+            "dosage": f.get("用法用量", ""),
+            "indication": f.get("适应症", ""),
+            "caution": caution,
+            "has_label": bool(f),
+            "source_url": lab.get("source_url", ""),
+            "source_level": lab.get("source_level", ""),
+        })
+
+    return {
+        "found": True,
+        "type": "disease",
+        "name": name,
+        "desc": d.get("desc", ""),
+        "source": meta.get("来源", ""),
+        "source_url": meta.get("来源链接", ""),
+        "source_level": meta.get("来源等级", ""),
+        "symptoms": _rel_names(name, "HAS_SYMPTOM"),
+        "checks": _rel_names(name, "NEED_CHECK"),
+        "prevents": _rel_names(name, "PREVENTS"),
+        "drugs": drugs,
+        "caution_note": CAUTION_NOTE,
+        "safety": SAFETY_NOTE,
+    }
+
+
+def symptom_profile(query):
+    """症状档案：这个症状可能对应哪些疾病，以及这些疾病各自的症状与用药数量。"""
+    query = (query or "").strip()
+    if not query:
+        return {"found": False, "type": "symptom", "reason": "请输入症状名称"}
+    hits = storage.search_entity("Symptom", query, 1)
+    if not hits:
+        return {"found": False, "type": "symptom",
+                "reason": f"知识图谱中没有找到「{query}」这个症状"}
+    name = hits[0]["name"]
+
+    diseases = []
+    for row in storage.diseases_by_symptom(name):
+        dname = row["disease"]
+        d = storage.find_disease(dname) or {}
+        diseases.append({
+            "name": dname,
+            "desc": d.get("desc", ""),
+            "symptoms": _rel_names(dname, "HAS_SYMPTOM")[:8],
+            "drug_count": len(_rel_names(dname, "HAS_DRUG")),
+            "check_count": len(_rel_names(dname, "NEED_CHECK")),
+        })
+    diseases.sort(key=lambda x: (-len(x["symptoms"]), x["name"]))
+    return {
+        "found": True,
+        "type": "symptom",
+        "name": name,
+        "alias": hits[0].get("alias", ""),
+        "diseases": diseases,
+        "caution_note": CAUTION_NOTE,
+        "safety": SAFETY_NOTE,
     }
 
 

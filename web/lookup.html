@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>疾病 / 症状查询 · 医药知识图谱问答</title>
+<style>
+  :root{
+    --ink:#0b2a3d;--ink-soft:#4a6472;--paper:#f5f8f7;--card:#fff;
+    --line:#dbe6e3;--line-strong:#c3d4d0;
+    --jade:#0e7c6b;--jade-dark:#0a5f52;--jade-wash:#e8f3f0;
+    --clay:#b45309;--clay-wash:#fdf3e6;--mono:"Consolas","SFMono-Regular",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:14px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+  a{color:var(--jade-dark)}
+
+  .topbar{background:var(--ink);color:#eaf3f1;padding:14px 28px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .seal{width:38px;height:38px;flex:none;border-radius:10px;background:var(--jade);
+    color:#fff;display:grid;place-items:center;font:600 20px/1 "Songti SC","SimSun",serif}
+  .brand h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.5px}
+  .brand p{margin:1px 0 0;font-size:12px;color:#a8c3bd;letter-spacing:.3px}
+  .topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .topnav a{color:#d8e7e3;text-decoration:none;font-size:13px;padding:5px 11px;
+    border-radius:99px;border:1px solid rgba(255,255,255,.22)}
+  .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+  .topnav a.on{background:var(--jade);border-color:var(--jade);color:#fff}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 52px}
+  .search-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px 16px}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);
+    font:inherit;font-size:13px;padding:6px 16px;border-radius:99px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+  .tab:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+  .field{position:relative}
+  .field input{width:100%;padding:12px 14px;border:1.5px solid var(--line-strong);
+    border-radius:9px;font:inherit;color:var(--ink);background:#fbfdfc;transition:.15s}
+  .field input:focus{outline:none;border-color:var(--jade);
+    box-shadow:0 0 0 3px rgba(14,124,107,.13);background:#fff}
+  .examples{margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)}
+  .examples button{border:0;background:var(--jade-wash);color:var(--jade-dark);
+    font:inherit;font-size:12.5px;padding:3px 10px;border-radius:99px;margin:0 6px 4px 0;cursor:pointer}
+  .examples button:hover{background:#d9ece7}
+
+  .hint-card{margin-top:16px;background:var(--card);border:1px dashed var(--line-strong);
+    border-radius:12px;padding:28px 24px;color:var(--ink-soft);font-size:13.5px;text-align:center}
+
+  .result{margin-top:18px;display:none}
+  .head-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden}
+  .head-top{background:var(--ink);color:#fff;padding:18px 22px;position:relative;
+    display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  .head-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
+    background:radial-gradient(circle at 6px -1px,transparent 6px,var(--card) 6.8px) 0 0/14px 8px repeat-x}
+  .eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.18em;color:#8fc4b9;font-weight:600;text-transform:uppercase}
+  .head-top h2{margin:0;font:600 23px/1.3 "Songti SC","SimSun",serif;letter-spacing:.6px}
+  .head-top .sub{margin:5px 0 0;font-size:12.5px;color:#a8c3bd;max-width:640px}
+  .stamp{flex:none;transform:rotate(7deg);border:1.5px solid #7fc0b2;color:#b8e2d7;
+    border-radius:7px;padding:5px 9px;text-align:center;line-height:1.2;
+    font:600 12px/1.2 "Songti SC","SimSun",serif;letter-spacing:.1em;animation:stampIn .24s ease-out both}
+  .stamp span{display:block;font:9px/1.4 var(--mono);letter-spacing:.08em;color:#8fc4b9}
+  @keyframes stampIn{from{transform:rotate(14deg) scale(1.18);opacity:0}
+    to{transform:rotate(7deg) scale(1);opacity:.95}}
+  .head-body{padding:16px 22px 18px}
+  .meta-line{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin:0}
+  .meta-line b{color:var(--ink);font-family:var(--mono)}
+
+  .section{margin-top:16px}
+  .section h3{margin:0 0 8px;font-size:13px;color:var(--ink-soft);font-weight:600;letter-spacing:.06em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+  .chip{background:#eef5f3;border:1px solid #d7e7e2;color:#22564c;
+    font-size:12.5px;padding:3px 11px;border-radius:99px}
+
+  .drug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .drug-card{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:#fcfefd}
+  .drug-card h4{margin:0 0 8px;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+  .drug-card h4 a{font-size:11.5px;font-weight:400;text-decoration:none;white-space:nowrap}
+  .kv{margin:0;display:grid;grid-template-columns:58px minmax(0,1fr);gap:3px 10px;font-size:12.5px}
+  .kv dt{color:#8aa39e}
+  .kv dd{margin:0;line-height:1.6;word-break:break-word}
+  .kv dd.mono{font-family:var(--mono);font-size:11.5px}
+  .caution{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--clay);background:none}
+  .caution.muted{color:var(--ink-soft)}
+  .none{font-size:12.5px;color:var(--ink-soft)}
+
+  .dis-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;
+    width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eef4f2;
+    padding:14px 4px;font:inherit;color:var(--ink);cursor:pointer}
+  .dis-row:last-child{border-bottom:0}
+  .dis-row:hover,.dis-row:focus-visible{background:#f5faf8;outline:none}
+  .dis-row .name{font-size:14.5px;font-weight:600}
+  .dis-row .desc{display:block;font-size:12.5px;color:var(--ink-soft);margin:2px 0 6px}
+  .dis-row .go{flex:none;font-size:12px;color:var(--jade-dark);white-space:nowrap;padding-top:2px}
+
+  .safety{margin:18px 0 0;font-size:12px;color:var(--ink-soft);
+    border-left:3px solid var(--jade);padding:8px 12px;background:#fff;border-radius:0 8px 8px 0}
+
+  @media(max-width:640px){
+    .wrap{padding:16px 14px 40px}
+    .drug-grid{grid-template-columns:1fr}
+    .topbar{padding:12px 16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true">询</div>
+    <div>
+      <h1>疾病 / 症状查询</h1>
+      <p>疾病看用药与注意 · 症状看可能疾病</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="/">智能问答</a>
+    <a href="/drugs">药物库</a>
+    <a href="/audit">数据审计</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="search-panel" aria-label="查询">
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabDisease" role="tab" aria-selected="true" onclick="setMode('disease')">按疾病查</button>
+      <button class="tab" id="tabSymptom" role="tab" aria-selected="false" onclick="setMode('symptom')">按症状查</button>
+    </div>
+    <div class="field">
+      <input id="q" type="search" autocomplete="off" aria-label="查询输入"
+             placeholder="输入疾病，如 高血压；或输入症状，如 头晕" />
+    </div>
+    <p class="examples" id="examples"></p>
+  </section>
+
+  <div class="hint-card" id="hint">
+    输入一个疾病，系统会给出该病的常见症状、常用药物与使用注意；<br>
+    输入一个症状，系统会列出可能对应的疾病，以及这些疾病还会出现的症状。
+  </div>
+
+  <section class="result" id="result" aria-live="polite"></section>
+</main>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EXAMPLES = {
+  disease: ["高血压", "2型糖尿病", "胃食管反流病", "偏头痛"],
+  symptom: ["头晕", "发热", "咳嗽", "腹痛"]
+};
+let mode = "disease";
+let timer = null;
+const qEl = document.getElementById("q");
+const resEl = document.getElementById("result");
+const hintEl = document.getElementById("hint");
+
+function setMode(m){
+  mode = m;
+  document.getElementById("tabDisease").setAttribute("aria-selected", m === "disease");
+  document.getElementById("tabSymptom").setAttribute("aria-selected", m === "symptom");
+  qEl.placeholder = m === "disease"
+    ? "输入疾病，如 高血压、2型糖尿病"
+    : "输入症状，如 头晕、发热、咳嗽";
+  renderExamples();
+  resEl.style.display = "none";
+  hintEl.style.display = "block";
+  qEl.focus();
+}
+
+function renderExamples(){
+  document.getElementById("examples").innerHTML =
+    "试试：" + EXAMPLES[mode].map(x =>
+      `<button onclick="quick('${esc(x)}')">${esc(x)}</button>`).join("");
+}
+
+function quick(x){
+  qEl.value = x;
+  search();
+}
+
+async function search(){
+  const q = qEl.value.trim();
+  if (!q){
+    resEl.style.display = "none"; hintEl.style.display = "block"; return;
+  }
+  const r = await fetch(`/api/lookup?mode=${mode}&q=${encodeURIComponent(q)}`);
+  const d = await r.json();
+  hintEl.style.display = "none";
+  resEl.style.display = "block";
+  if (!r.ok || !d.found){
+    resEl.innerHTML = `<div class="hint-card">${esc(d.reason || "没有找到相关记录")}。<br>
+      换个说法试试，或者先到 <a href="/drugs">药物库</a> 看看已收录的实体。</div>`;
+    return;
+  }
+  resEl.innerHTML = mode === "disease" ? diseaseView(d) : symptomView(d);
+}
+
+function chips(list){
+  return (list && list.length)
+    ? `<ul class="chips">${list.map(x => `<li class="chip">${esc(x)}</li>`).join("")}</ul>`
+    : `<p class="none">图谱暂未记录。</p>`;
+}
+
+function diseaseView(d){
+  const drugs = (d.drugs || []).map(x => {
+    const rows = [];
+    if (x.spec) rows.push(`<dt>规格</dt><dd class="mono">${esc(x.spec)}</dd>`);
+    if (x.dosage) rows.push(`<dt>用法用量</dt><dd>${esc(x.dosage)}</dd>`);
+    if (x.indication) rows.push(`<dt>适应症</dt><dd>${esc(x.indication)}</dd>`);
+    const caution = x.caution
+      ? `<p class="caution">注意：${esc(x.caution)}</p>`
+      : `<p class="caution muted">说明书未收录注意事项，请点原文链接核对或遵医嘱。</p>`;
+    const link = x.source_url
+      ? `<a href="${esc(x.source_url)}" target="_blank" rel="noopener">说明书原文</a>`
+      : `<a href="/drugs">药物库</a>`;
+    return `<article class="drug-card">
+      <h4>${esc(x.name)}${link}</h4>
+      ${rows.length ? `<dl class="kv">${rows.join("")}</dl>` : `<p class="none">暂无说明书字段</p>`}
+      ${caution}
+    </article>`;
+  }).join("");
+
+  const level = (d.source_level || "").toUpperCase();
+  return `
+    <div class="head-card">
+      <div class="head-top">
+        <div>
+          <p class="eyebrow">Disease Profile / 疾病档案</p>
+          <h2>${esc(d.name)}</h2>
+          ${d.desc ? `<p class="sub">${esc(d.desc)}</p>` : ""}
+        </div>
+        ${level ? `<div class="stamp">${esc(level)} 级<span>SOURCE</span></div>` : ""}
+      </div>
+      <div class="head-body">
+        <p class="meta-line">
+          <span>药物 <b>${(d.drugs || []).length}</b></span>
+          <span>症状 <b>${(d.symptoms || []).length}</b></span>
+          <span>检查 <b>${(d.checks || []).length}</b></span>
+          ${d.source ? `<span>来源 ${esc(d.source)}</span>` : ""}
+          ${d.source_url ? `<a href="${esc(d.source_url)}" target="_blank" rel="noopener">来源链接</a>` : ""}
+        </p>
+        <div class="section"><h3>常见症状</h3>${chips(d.symptoms)}</div>
+      </div>
+    </div>
+
+    <div class="section"><h3>常用药物与使用注意（说明书原文）</h3>
+      <div class="drug-grid">${drugs || `<p class="none">图谱暂未记录药物。</p>`}</div>
+    </div>
+
+    <div class="section"><h3>需要做的检查</h3>${chips(d.checks)}</div>
+    <div class="section"><h3>预防与日常管理</h3>${chips(d.prevents)}</div>
+    <p class="safety">${esc(d.caution_note || "")}<br>${esc(d.safety || "")}</p>`;
+}
+
+function symptomView(d){
+  const rows = (d.diseases || []).map(x => `
+    <button class="dis-row" onclick="toDisease('${esc(x.name)}')">
+      <span>
+        <span class="name">${esc(x.name)}</span>
+        ${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ""}
+        <span class="none">该病还会出现：</span>
+        ${chips(x.symptoms)}
+      </span>
+      <span class="go">查看用药 →</span>
+    </button>`).join("");
+  return `
+    <div class="head-card">
+      <div class="head-top">
+        <div>
+          <p class="eyebrow">Symptom Profile / 症状档案</p>
+          <h2>${esc(d.name)}</h2>
+          <p class="sub">出现「${esc(d.name)}」可能与以下 ${(d.diseases || []).length} 种疾病有关。点击疾病查看用药与注意事项。</p>
+        </div>
+      </div>
+      <div class="head-body">
+        ${rows || `<p class="none">图谱暂未记录与该症状相关的疾病。</p>`}
+      </div>
+    </div>
+    <p class="safety">${esc(d.caution_note || "")}<br>${esc(d.safety || "")}</p>`;
+}
+
+function toDisease(name){
+  setMode("disease");
+  qEl.value = name;
+  search();
+}
+
+qEl.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(search, 220);
+});
+qEl.addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+
+renderExamples();
+</script>
+</body>
+</html>

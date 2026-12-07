@@ -359,6 +359,22 @@ def find_disease(name):
     return dict(row) if row else None
 
 
+def search_entity(label, q, limit=8):
+    """按名称或别名模糊匹配某类实体，短名优先，便于把口语说法落到规范名。"""
+    q = (q or "").strip()
+    if not q:
+        return []
+    conn = get_conn()
+    like = "%" + q + "%"
+    rows = conn.execute(
+        """SELECT name, alias, desc FROM nodes
+           WHERE label=? AND (name LIKE ? OR alias LIKE ?)
+           ORDER BY length(name), name LIMIT ?""",
+        (label, like, like, limit),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def list_drugs(q="", limit=200):
     """药品列表：名称/别名/关联疾病数/是否已有说明书，按关联疾病数降序。"""
     conn = get_conn()

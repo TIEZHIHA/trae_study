@@ -598,5 +598,5025 @@
  "流感高发季戴口罩": {
   "label": "Prevent",
   "canonical": "流感高发季戴口罩"
+ },
+ "利尿剂": {
+  "label": "Drug",
+  "canonical": "利尿剂"
+ },
+ "ACE抑制剂": {
+  "label": "Drug",
+  "canonical": "ACE抑制剂"
+ },
+ "血管紧张素II受体阻滞剂": {
+  "label": "Drug",
+  "canonical": "血管紧张素II受体阻滞剂"
+ },
+ "钙通道阻滞剂": {
+  "label": "Drug",
+  "canonical": "钙通道阻滞剂"
+ },
+ "视网膜小动脉狭窄": {
+  "label": "Symptom",
+  "canonical": "视网膜小动脉狭窄"
+ },
+ "视网膜出血或渗出": {
+  "label": "Symptom",
+  "canonical": "视网膜出血或渗出"
+ },
+ "视乳头水肿": {
+  "label": "Symptom",
+  "canonical": "视乳头水肿"
+ },
+ "尿液分析": {
+  "label": "Check",
+  "canonical": "尿液分析"
+ },
+ "尿白蛋白/肌酐比值": {
+  "label": "Check",
+  "canonical": "尿白蛋白/肌酐比值"
+ },
+ "血液检查": {
+  "label": "Check",
+  "canonical": "血液检查"
+ },
+ "减重": {
+  "label": "Prevent",
+  "canonical": "减重"
+ },
+ "限盐": {
+  "label": "Prevent",
+  "canonical": "限盐"
+ },
+ "戒烟": {
+  "label": "Prevent",
+  "canonical": "戒烟"
+ },
+ "胰岛素": {
+  "label": "Drug",
+  "canonical": "胰岛素"
+ },
+ "利拉鲁肽": {
+  "label": "Drug",
+  "canonical": "利拉鲁肽"
+ },
+ "司美格鲁肽": {
+  "label": "Drug",
+  "canonical": "司美格鲁肽"
+ },
+ "中等强度运动": {
+  "label": "Prevent",
+  "canonical": "中等强度运动"
+ },
+ "健康饮食": {
+  "label": "Prevent",
+  "canonical": "健康饮食"
+ },
+ "1型糖尿病": {
+  "label": "Disease",
+  "canonical": "1型糖尿病"
+ },
+ "胰岛素依赖型糖尿病": {
+  "label": "Disease",
+  "canonical": "1型糖尿病"
+ },
+ "血管紧张素转换酶抑制剂": {
+  "label": "Drug",
+  "canonical": "血管紧张素转换酶抑制剂"
+ },
+ "他汀类": {
+  "label": "Drug",
+  "canonical": "他汀类"
+ },
+ "恶心呕吐": {
+  "label": "Symptom",
+  "canonical": "恶心呕吐"
+ },
+ "胰岛自身抗体": {
+  "label": "Check",
+  "canonical": "胰岛自身抗体"
+ },
+ "C肽": {
+  "label": "Check",
+  "canonical": "C肽"
+ },
+ "特普利珠单抗延缓进展": {
+  "label": "Prevent",
+  "canonical": "特普利珠单抗延缓进展"
+ },
+ "冠心病": {
+  "label": "Disease",
+  "canonical": "冠心病"
+ },
+ "冠状动脉疾病": {
+  "label": "Disease",
+  "canonical": "冠心病"
+ },
+ "抗血小板药物": {
+  "label": "Drug",
+  "canonical": "抗血小板药物"
+ },
+ "β受体阻滞剂": {
+  "label": "Drug",
+  "canonical": "β受体阻滞剂"
+ },
+ "硝酸酯类": {
+  "label": "Drug",
+  "canonical": "硝酸酯类"
+ },
+ "负荷试验": {
+  "label": "Check",
+  "canonical": "负荷试验"
+ },
+ "冠状动脉造影": {
+  "label": "Check",
+  "canonical": "冠状动脉造影"
+ },
+ "控制血压": {
+  "label": "Prevent",
+  "canonical": "控制血压"
+ },
+ "调脂治疗": {
+  "label": "Prevent",
+  "canonical": "调脂治疗"
+ },
+ "控制糖尿病": {
+  "label": "Prevent",
+  "canonical": "控制糖尿病"
+ },
+ "心力衰竭": {
+  "label": "Disease",
+  "canonical": "心力衰竭"
+ },
+ "充血性心力衰竭": {
+  "label": "Disease",
+  "canonical": "心力衰竭"
+ },
+ "醛固酮拮抗剂": {
+  "label": "Drug",
+  "canonical": "醛固酮拮抗剂"
+ },
+ "气短": {
+  "label": "Symptom",
+  "canonical": "气短"
+ },
+ "外周水肿": {
+  "label": "Symptom",
+  "canonical": "外周水肿"
+ },
+ "腹腔积液": {
+  "label": "Symptom",
+  "canonical": "腹腔积液"
+ },
+ "胸部X线": {
+  "label": "Check",
+  "canonical": "胸部X线"
+ },
+ "血浆利钠肽": {
+  "label": "Check",
+  "canonical": "血浆利钠肽"
+ },
+ "心房颤动": {
+  "label": "Disease",
+  "canonical": "心房颤动"
+ },
+ "房颤": {
+  "label": "Disease",
+  "canonical": "心房颤动"
+ },
+ "艾司洛尔": {
+  "label": "Drug",
+  "canonical": "艾司洛尔"
+ },
+ "维拉帕米": {
+  "label": "Drug",
+  "canonical": "维拉帕米"
+ },
+ "地尔硫䓬": {
+  "label": "Drug",
+  "canonical": "地尔硫䓬"
+ },
+ "胺碘酮": {
+  "label": "Drug",
+  "canonical": "胺碘酮"
+ },
+ "劳力不耐受": {
+  "label": "Symptom",
+  "canonical": "劳力不耐受"
+ },
+ "呼吸困难": {
+  "label": "Symptom",
+  "canonical": "呼吸困难"
+ },
+ "晕厥先兆": {
+  "label": "Symptom",
+  "canonical": "晕厥先兆"
+ },
+ "甲状腺功能检查": {
+  "label": "Check",
+  "canonical": "甲状腺功能检查"
+ },
+ "抗凝预防血栓栓塞": {
+  "label": "Prevent",
+  "canonical": "抗凝预防血栓栓塞"
+ },
+ "控制心室率": {
+  "label": "Prevent",
+  "canonical": "控制心室率"
+ },
+ "高脂血症": {
+  "label": "Disease",
+  "canonical": "高脂血症"
+ },
+ "血脂异常": {
+  "label": "Disease",
+  "canonical": "高脂血症"
+ },
+ "依折麦布": {
+  "label": "Drug",
+  "canonical": "依折麦布"
+ },
+ "PCSK9抑制剂": {
+  "label": "Drug",
+  "canonical": "PCSK9抑制剂"
+ },
+ "黄色瘤": {
+  "label": "Symptom",
+  "canonical": "黄色瘤"
+ },
+ "角膜弧": {
+  "label": "Symptom",
+  "canonical": "角膜弧"
+ },
+ "视网膜脂血症": {
+  "label": "Symptom",
+  "canonical": "视网膜脂血症"
+ },
+ "胰腺炎": {
+  "label": "Symptom",
+  "canonical": "胰腺炎"
+ },
+ "血脂谱": {
+  "label": "Check",
+  "canonical": "血脂谱"
+ },
+ "总胆固醇": {
+  "label": "Check",
+  "canonical": "总胆固醇"
+ },
+ "甘油三酯": {
+  "label": "Check",
+  "canonical": "甘油三酯"
+ },
+ "HDL-C": {
+  "label": "Check",
+  "canonical": "HDL-C"
+ },
+ "LDL-C": {
+  "label": "Check",
+  "canonical": "LDL-C"
+ },
+ "生活方式改变": {
+  "label": "Prevent",
+  "canonical": "生活方式改变"
+ },
+ "运动": {
+  "label": "Prevent",
+  "canonical": "运动"
+ },
+ "动脉粥样硬化": {
+  "label": "Disease",
+  "canonical": "动脉粥样硬化"
+ },
+ "动脉硬化": {
+  "label": "Disease",
+  "canonical": "动脉粥样硬化"
+ },
+ "阿司匹林": {
+  "label": "Drug",
+  "canonical": "阿司匹林"
+ },
+ "早期无症状": {
+  "label": "Symptom",
+  "canonical": "早期无症状"
+ },
+ "心绞痛": {
+  "label": "Symptom",
+  "canonical": "心绞痛"
+ },
+ "间歇性跛行": {
+  "label": "Symptom",
+  "canonical": "间歇性跛行"
+ },
+ "卒中": {
+  "label": "Symptom",
+  "canonical": "卒中"
+ },
+ "踝臂指数": {
+  "label": "Check",
+  "canonical": "踝臂指数"
+ },
+ "血管超声": {
+  "label": "Check",
+  "canonical": "血管超声"
+ },
+ "CT血管造影": {
+  "label": "Check",
+  "canonical": "CT血管造影"
+ },
+ "磁共振血管造影": {
+  "label": "Check",
+  "canonical": "磁共振血管造影"
+ },
+ "心肌梗死": {
+  "label": "Disease",
+  "canonical": "心肌梗死"
+ },
+ "急性心肌梗死": {
+  "label": "Disease",
+  "canonical": "心肌梗死"
+ },
+ "心脏病发作": {
+  "label": "Disease",
+  "canonical": "心肌梗死"
+ },
+ "胸部不适": {
+  "label": "Symptom",
+  "canonical": "胸部不适"
+ },
+ "胸骨后压榨性疼痛": {
+  "label": "Symptom",
+  "canonical": "胸骨后压榨性疼痛"
+ },
+ "冷汗": {
+  "label": "Symptom",
+  "canonical": "冷汗"
+ },
+ "晕厥": {
+  "label": "Symptom",
+  "canonical": "晕厥"
+ },
+ "系列心电图": {
+  "label": "Check",
+  "canonical": "系列心电图"
+ },
+ "心脏标志物": {
+  "label": "Check",
+  "canonical": "心脏标志物"
+ },
+ "控制高血压": {
+  "label": "Prevent",
+  "canonical": "控制高血压"
+ },
+ "稳定型心绞痛": {
+  "label": "Disease",
+  "canonical": "心绞痛"
+ },
+ "氯吡格雷": {
+  "label": "Drug",
+  "canonical": "氯吡格雷"
+ },
+ "硝酸甘油": {
+  "label": "Drug",
+  "canonical": "硝酸甘油"
+ },
+ "胸骨后压榨感": {
+  "label": "Symptom",
+  "canonical": "胸骨后压榨感"
+ },
+ "向左肩及左臂内侧放射": {
+  "label": "Symptom",
+  "canonical": "向左肩及左臂内侧放射"
+ },
+ "上腹不适": {
+  "label": "Symptom",
+  "canonical": "上腹不适"
+ },
+ "下颌或牙齿放射痛": {
+  "label": "Symptom",
+  "canonical": "下颌或牙齿放射痛"
+ },
+ "脑卒中": {
+  "label": "Disease",
+  "canonical": "脑卒中"
+ },
+ "中风": {
+  "label": "Disease",
+  "canonical": "脑卒中"
+ },
+ "脑血管意外": {
+  "label": "Disease",
+  "canonical": "脑卒中"
+ },
+ "肢体麻木": {
+  "label": "Symptom",
+  "canonical": "肢体麻木"
+ },
+ "面部麻木": {
+  "label": "Symptom",
+  "canonical": "面部麻木"
+ },
+ "肢体无力": {
+  "label": "Symptom",
+  "canonical": "肢体无力"
+ },
+ "失语": {
+  "label": "Symptom",
+  "canonical": "失语"
+ },
+ "意识混乱": {
+  "label": "Symptom",
+  "canonical": "意识混乱"
+ },
+ "视力障碍": {
+  "label": "Symptom",
+  "canonical": "视力障碍"
+ },
+ "血糖": {
+  "label": "Check",
+  "canonical": "血糖"
+ },
+ "头颅MRI": {
+  "label": "Check",
+  "canonical": "头颅MRI"
+ },
+ "CTA或MRA": {
+  "label": "Check",
+  "canonical": "CTA或MRA"
+ },
+ "控制血脂异常": {
+  "label": "Prevent",
+  "canonical": "控制血脂异常"
+ },
+ "短暂性脑缺血发作": {
+  "label": "Disease",
+  "canonical": "短暂性脑缺血发作"
+ },
+ "TIA": {
+  "label": "Disease",
+  "canonical": "短暂性脑缺血发作"
+ },
+ "他汀类药物": {
+  "label": "Drug",
+  "canonical": "他汀类药物"
+ },
+ "抗凝药物": {
+  "label": "Drug",
+  "canonical": "抗凝药物"
+ },
+ "一过性单眼盲": {
+  "label": "Symptom",
+  "canonical": "一过性单眼盲"
+ },
+ "局灶性神经功能缺损": {
+  "label": "Symptom",
+  "canonical": "局灶性神经功能缺损"
+ },
+ "言语障碍": {
+  "label": "Symptom",
+  "canonical": "言语障碍"
+ },
+ "神经影像学检查": {
+  "label": "Check",
+  "canonical": "神经影像学检查"
+ },
+ "弥散加权MRI": {
+  "label": "Check",
+  "canonical": "弥散加权MRI"
+ },
+ "抗血小板治疗": {
+  "label": "Prevent",
+  "canonical": "抗血小板治疗"
+ },
+ "他汀治疗": {
+  "label": "Prevent",
+  "canonical": "他汀治疗"
+ },
+ "控制卒中危险因素": {
+  "label": "Prevent",
+  "canonical": "控制卒中危险因素"
+ },
+ "颈动脉内膜切除术": {
+  "label": "Prevent",
+  "canonical": "颈动脉内膜切除术"
+ },
+ "深静脉血栓": {
+  "label": "Disease",
+  "canonical": "深静脉血栓"
+ },
+ "下肢深静脉血栓": {
+  "label": "Disease",
+  "canonical": "深静脉血栓"
+ },
+ "肝素": {
+  "label": "Drug",
+  "canonical": "肝素"
+ },
+ "低分子肝素": {
+  "label": "Drug",
+  "canonical": "低分子肝素"
+ },
+ "华法林": {
+  "label": "Drug",
+  "canonical": "华法林"
+ },
+ "利伐沙班": {
+  "label": "Drug",
+  "canonical": "利伐沙班"
+ },
+ "阿哌沙班": {
+  "label": "Drug",
+  "canonical": "阿哌沙班"
+ },
+ "肢体疼痛": {
+  "label": "Symptom",
+  "canonical": "肢体疼痛"
+ },
+ "肿胀": {
+  "label": "Symptom",
+  "canonical": "肿胀"
+ },
+ "压痛": {
+  "label": "Symptom",
+  "canonical": "压痛"
+ },
+ "红斑": {
+  "label": "Symptom",
+  "canonical": "红斑"
+ },
+ "低热": {
+  "label": "Symptom",
+  "canonical": "低热"
+ },
+ "超声多普勒": {
+  "label": "Check",
+  "canonical": "超声多普勒"
+ },
+ "D-二聚体": {
+  "label": "Check",
+  "canonical": "D-二聚体"
+ },
+ "Wells评分": {
+  "label": "Check",
+  "canonical": "Wells评分"
+ },
+ "预防性抗凝": {
+  "label": "Prevent",
+  "canonical": "预防性抗凝"
+ },
+ "早期活动": {
+  "label": "Prevent",
+  "canonical": "早期活动"
+ },
+ "肺栓塞": {
+  "label": "Disease",
+  "canonical": "肺栓塞"
+ },
+ "PE": {
+  "label": "Disease",
+  "canonical": "肺栓塞"
+ },
+ "达比加群": {
+  "label": "Drug",
+  "canonical": "达比加群"
+ },
+ "胸膜炎性胸痛": {
+  "label": "Symptom",
+  "canonical": "胸膜炎性胸痛"
+ },
+ "咯血": {
+  "label": "Symptom",
+  "canonical": "咯血"
+ },
+ "心动过速": {
+  "label": "Symptom",
+  "canonical": "心动过速"
+ },
+ "脉搏血氧测定": {
+  "label": "Check",
+  "canonical": "脉搏血氧测定"
+ },
+ "动脉血气": {
+  "label": "Check",
+  "canonical": "动脉血气"
+ },
+ "抗凝剂": {
+  "label": "Prevent",
+  "canonical": "抗凝剂"
+ },
+ "机械加压装置": {
+  "label": "Prevent",
+  "canonical": "机械加压装置"
+ },
+ "甲状腺功能亢进": {
+  "label": "Disease",
+  "canonical": "甲状腺功能亢进"
+ },
+ "甲亢": {
+  "label": "Disease",
+  "canonical": "甲状腺功能亢进"
+ },
+ "Graves病": {
+  "label": "Disease",
+  "canonical": "甲状腺功能亢进"
+ },
+ "甲巯咪唑": {
+  "label": "Drug",
+  "canonical": "甲巯咪唑"
+ },
+ "丙硫氧嘧啶": {
+  "label": "Drug",
+  "canonical": "丙硫氧嘧啶"
+ },
+ "碘剂": {
+  "label": "Drug",
+  "canonical": "碘剂"
+ },
+ "怕热多汗": {
+  "label": "Symptom",
+  "canonical": "怕热多汗"
+ },
+ "焦虑": {
+  "label": "Symptom",
+  "canonical": "焦虑"
+ },
+ "手震颤": {
+  "label": "Symptom",
+  "canonical": "手震颤"
+ },
+ "疲乏": {
+  "label": "Symptom",
+  "canonical": "疲乏"
+ },
+ "血清TSH": {
+  "label": "Check",
+  "canonical": "血清TSH"
+ },
+ "游离T4": {
+  "label": "Check",
+  "canonical": "游离T4"
+ },
+ "游离T3": {
+  "label": "Check",
+  "canonical": "游离T3"
+ },
+ "甲状腺摄碘率": {
+  "label": "Check",
+  "canonical": "甲状腺摄碘率"
+ },
+ "甲状腺功能减退": {
+  "label": "Disease",
+  "canonical": "甲状腺功能减退"
+ },
+ "甲减": {
+  "label": "Disease",
+  "canonical": "甲状腺功能减退"
+ },
+ "黏液性水肿": {
+  "label": "Disease",
+  "canonical": "甲状腺功能减退"
+ },
+ "左旋甲状腺素": {
+  "label": "Drug",
+  "canonical": "左旋甲状腺素"
+ },
+ "碘塞罗宁": {
+  "label": "Drug",
+  "canonical": "碘塞罗宁"
+ },
+ "怕冷": {
+  "label": "Symptom",
+  "canonical": "怕冷"
+ },
+ "体重增加": {
+  "label": "Symptom",
+  "canonical": "体重增加"
+ },
+ "便秘": {
+  "label": "Symptom",
+  "canonical": "便秘"
+ },
+ "皮肤干燥": {
+  "label": "Symptom",
+  "canonical": "皮肤干燥"
+ },
+ "声音嘶哑": {
+  "label": "Symptom",
+  "canonical": "声音嘶哑"
+ },
+ "游离甲状腺素": {
+  "label": "Check",
+  "canonical": "游离甲状腺素"
+ },
+ "血清胆固醇": {
+  "label": "Check",
+  "canonical": "血清胆固醇"
+ },
+ "新生儿TSH筛查": {
+  "label": "Prevent",
+  "canonical": "新生儿TSH筛查"
+ },
+ "高危老年人TSH筛查": {
+  "label": "Prevent",
+  "canonical": "高危老年人TSH筛查"
+ },
+ "甲状腺结节": {
+  "label": "Disease",
+  "canonical": "甲状腺结节"
+ },
+ "甲状腺肿物": {
+  "label": "Disease",
+  "canonical": "甲状腺结节"
+ },
+ "甲状腺素": {
+  "label": "Drug",
+  "canonical": "甲状腺素"
+ },
+ "放射性碘": {
+  "label": "Drug",
+  "canonical": "放射性碘"
+ },
+ "甲状腺超声": {
+  "label": "Check",
+  "canonical": "甲状腺超声"
+ },
+ "细针抽吸活检": {
+  "label": "Check",
+  "canonical": "细针抽吸活检"
+ },
+ "骨质疏松": {
+  "label": "Disease",
+  "canonical": "骨质疏松"
+ },
+ "骨质疏松症": {
+  "label": "Disease",
+  "canonical": "骨质疏松"
+ },
+ "双膦酸盐": {
+  "label": "Drug",
+  "canonical": "双膦酸盐"
+ },
+ "地舒单抗": {
+  "label": "Drug",
+  "canonical": "地舒单抗"
+ },
+ "特立帕肽": {
+  "label": "Drug",
+  "canonical": "特立帕肽"
+ },
+ "阿巴帕肽": {
+  "label": "Drug",
+  "canonical": "阿巴帕肽"
+ },
+ "罗莫佐单抗": {
+  "label": "Drug",
+  "canonical": "罗莫佐单抗"
+ },
+ "常无症状": {
+  "label": "Symptom",
+  "canonical": "常无症状"
+ },
+ "腰背痛": {
+  "label": "Symptom",
+  "canonical": "腰背痛"
+ },
+ "身高变矮": {
+  "label": "Symptom",
+  "canonical": "身高变矮"
+ },
+ "驼背": {
+  "label": "Symptom",
+  "canonical": "驼背"
+ },
+ "呼吸短促": {
+  "label": "Symptom",
+  "canonical": "呼吸短促"
+ },
+ "双能X线骨密度仪": {
+  "label": "Check",
+  "canonical": "双能X线骨密度仪"
+ },
+ "脆性骨折确认": {
+  "label": "Check",
+  "canonical": "脆性骨折确认"
+ },
+ "定量CT": {
+  "label": "Check",
+  "canonical": "定量CT"
+ },
+ "补充钙": {
+  "label": "Prevent",
+  "canonical": "补充钙"
+ },
+ "补充维生素D": {
+  "label": "Prevent",
+  "canonical": "补充维生素D"
+ },
+ "负重锻炼": {
+  "label": "Prevent",
+  "canonical": "负重锻炼"
+ },
+ "防跌倒": {
+  "label": "Prevent",
+  "canonical": "防跌倒"
+ },
+ "痛风": {
+  "label": "Disease",
+  "canonical": "痛风"
+ },
+ "痛风性关节炎": {
+  "label": "Disease",
+  "canonical": "痛风"
+ },
+ "秋水仙碱": {
+  "label": "Drug",
+  "canonical": "秋水仙碱"
+ },
+ "非甾体抗炎药": {
+  "label": "Drug",
+  "canonical": "非甾体抗炎药"
+ },
+ "糖皮质激素": {
+  "label": "Drug",
+  "canonical": "糖皮质激素"
+ },
+ "别嘌呤醇": {
+  "label": "Drug",
+  "canonical": "别嘌呤醇"
+ },
+ "非布司他": {
+  "label": "Drug",
+  "canonical": "非布司他"
+ },
+ "第一跖趾关节剧痛": {
+  "label": "Symptom",
+  "canonical": "第一跖趾关节剧痛"
+ },
+ "红肿": {
+  "label": "Symptom",
+  "canonical": "红肿"
+ },
+ "痛风石": {
+  "label": "Symptom",
+  "canonical": "痛风石"
+ },
+ "滑液分析": {
+  "label": "Check",
+  "canonical": "滑液分析"
+ },
+ "血清尿酸": {
+  "label": "Check",
+  "canonical": "血清尿酸"
+ },
+ "双能CT": {
+  "label": "Check",
+  "canonical": "双能CT"
+ },
+ "超声": {
+  "label": "Check",
+  "canonical": "超声"
+ },
+ "降尿酸治疗": {
+  "label": "Prevent",
+  "canonical": "降尿酸治疗"
+ },
+ "限制高嘌呤饮食": {
+  "label": "Prevent",
+  "canonical": "限制高嘌呤饮食"
+ },
+ "高尿酸血症": {
+  "label": "Disease",
+  "canonical": "高尿酸血症"
+ },
+ "无症状性高尿酸血症": {
+  "label": "Disease",
+  "canonical": "高尿酸血症"
+ },
+ "通常无需治疗": {
+  "label": "Prevent",
+  "canonical": "通常无需治疗"
+ },
+ "充分水化": {
+  "label": "Prevent",
+  "canonical": "充分水化"
+ },
+ "碱化尿液": {
+  "label": "Prevent",
+  "canonical": "碱化尿液"
+ },
+ "肥胖症": {
+  "label": "Disease",
+  "canonical": "肥胖症"
+ },
+ "肥胖": {
+  "label": "Disease",
+  "canonical": "肥胖症"
+ },
+ "奥利司他": {
+  "label": "Drug",
+  "canonical": "奥利司他"
+ },
+ "芬特明": {
+  "label": "Drug",
+  "canonical": "芬特明"
+ },
+ "替尔泊肽": {
+  "label": "Drug",
+  "canonical": "替尔泊肽"
+ },
+ "体质指数（BMI）": {
+  "label": "Check",
+  "canonical": "体质指数（BMI）"
+ },
+ "腰围测量": {
+  "label": "Check",
+  "canonical": "腰围测量"
+ },
+ "身体成分分析": {
+  "label": "Check",
+  "canonical": "身体成分分析"
+ },
+ "规律体育锻炼": {
+  "label": "Prevent",
+  "canonical": "规律体育锻炼"
+ },
+ "充足睡眠": {
+  "label": "Prevent",
+  "canonical": "充足睡眠"
+ },
+ "控制饮酒": {
+  "label": "Prevent",
+  "canonical": "控制饮酒"
+ },
+ "代谢综合征": {
+  "label": "Disease",
+  "canonical": "代谢综合征"
+ },
+ "X综合征": {
+  "label": "Disease",
+  "canonical": "代谢综合征"
+ },
+ "胰岛素抵抗综合征": {
+  "label": "Disease",
+  "canonical": "代谢综合征"
+ },
+ "罗格列酮": {
+  "label": "Drug",
+  "canonical": "罗格列酮"
+ },
+ "吡格列酮": {
+  "label": "Drug",
+  "canonical": "吡格列酮"
+ },
+ "腰围": {
+  "label": "Check",
+  "canonical": "腰围"
+ },
+ "血压": {
+  "label": "Check",
+  "canonical": "血压"
+ },
+ "心脏健康饮食": {
+  "label": "Prevent",
+  "canonical": "心脏健康饮食"
+ },
+ "压力管理": {
+  "label": "Prevent",
+  "canonical": "压力管理"
+ },
+ "低血糖": {
+  "label": "Disease",
+  "canonical": "低血糖"
+ },
+ "低血糖症": {
+  "label": "Disease",
+  "canonical": "低血糖"
+ },
+ "葡萄糖": {
+  "label": "Drug",
+  "canonical": "葡萄糖"
+ },
+ "胰高血糖素": {
+  "label": "Drug",
+  "canonical": "胰高血糖素"
+ },
+ "出汗": {
+  "label": "Symptom",
+  "canonical": "出汗"
+ },
+ "颤抖": {
+  "label": "Symptom",
+  "canonical": "颤抖"
+ },
+ "饥饿": {
+  "label": "Symptom",
+  "canonical": "饥饿"
+ },
+ "血糖水平测量": {
+  "label": "Check",
+  "canonical": "血糖水平测量"
+ },
+ "血清胰岛素": {
+  "label": "Check",
+  "canonical": "血清胰岛素"
+ },
+ "糖尿病肾病": {
+  "label": "Disease",
+  "canonical": "糖尿病肾病"
+ },
+ "糖尿病性肾病": {
+  "label": "Disease",
+  "canonical": "糖尿病肾病"
+ },
+ "微量白蛋白尿": {
+  "label": "Symptom",
+  "canonical": "微量白蛋白尿"
+ },
+ "水肿": {
+  "label": "Symptom",
+  "canonical": "水肿"
+ },
+ "肾活检": {
+  "label": "Check",
+  "canonical": "肾活检"
+ },
+ "严格控糖": {
+  "label": "Prevent",
+  "canonical": "严格控糖"
+ },
+ "控制血脂": {
+  "label": "Prevent",
+  "canonical": "控制血脂"
+ },
+ "每年尿白蛋白筛查": {
+  "label": "Prevent",
+  "canonical": "每年尿白蛋白筛查"
+ },
+ "高血压危象": {
+  "label": "Disease",
+  "canonical": "高血压危象"
+ },
+ "高血压急症": {
+  "label": "Disease",
+  "canonical": "高血压危象"
+ },
+ "拉贝洛尔": {
+  "label": "Drug",
+  "canonical": "拉贝洛尔"
+ },
+ "氯维地平": {
+  "label": "Drug",
+  "canonical": "氯维地平"
+ },
+ "硝普钠": {
+  "label": "Drug",
+  "canonical": "硝普钠"
+ },
+ "尼卡地平": {
+  "label": "Drug",
+  "canonical": "尼卡地平"
+ },
+ "意识错乱": {
+  "label": "Symptom",
+  "canonical": "意识错乱"
+ },
+ "胸痛": {
+  "label": "Symptom",
+  "canonical": "胸痛"
+ },
+ "癫痫": {
+  "label": "Symptom",
+  "canonical": "癫痫"
+ },
+ "血清肌酐": {
+  "label": "Check",
+  "canonical": "血清肌酐"
+ },
+ "曲普坦类": {
+  "label": "Drug",
+  "canonical": "曲普坦类"
+ },
+ "双氢麦角胺": {
+  "label": "Drug",
+  "canonical": "双氢麦角胺"
+ },
+ "托吡酯": {
+  "label": "Drug",
+  "canonical": "托吡酯"
+ },
+ "阿米替林": {
+  "label": "Drug",
+  "canonical": "阿米替林"
+ },
+ "视觉先兆": {
+  "label": "Symptom",
+  "canonical": "视觉先兆"
+ },
+ "病史和体格检查": {
+  "label": "Check",
+  "canonical": "病史和体格检查"
+ },
+ "神经系统检查": {
+  "label": "Check",
+  "canonical": "神经系统检查"
+ },
+ "MRI": {
+  "label": "Check",
+  "canonical": "MRI"
+ },
+ "腰椎穿刺": {
+  "label": "Check",
+  "canonical": "腰椎穿刺"
+ },
+ "避免明确诱因": {
+  "label": "Prevent",
+  "canonical": "避免明确诱因"
+ },
+ "预防性用药": {
+  "label": "Prevent",
+  "canonical": "预防性用药"
+ },
+ "放松训练": {
+  "label": "Prevent",
+  "canonical": "放松训练"
+ },
+ "紧张型头痛": {
+  "label": "Disease",
+  "canonical": "紧张型头痛"
+ },
+ "紧张性头痛": {
+  "label": "Disease",
+  "canonical": "紧张型头痛"
+ },
+ "双侧紧箍样头痛": {
+  "label": "Symptom",
+  "canonical": "双侧紧箍样头痛"
+ },
+ "枕部或额部疼痛": {
+  "label": "Symptom",
+  "canonical": "枕部或额部疼痛"
+ },
+ "全头疼痛": {
+  "label": "Symptom",
+  "canonical": "全头疼痛"
+ },
+ "日常活动不加重": {
+  "label": "Symptom",
+  "canonical": "日常活动不加重"
+ },
+ "神经科检查": {
+  "label": "Check",
+  "canonical": "神经科检查"
+ },
+ "应激处理": {
+  "label": "Prevent",
+  "canonical": "应激处理"
+ },
+ "心理干预": {
+  "label": "Prevent",
+  "canonical": "心理干预"
+ },
+ "丛集性头痛": {
+  "label": "Disease",
+  "canonical": "丛集性头痛"
+ },
+ "集群性头痛": {
+  "label": "Disease",
+  "canonical": "丛集性头痛"
+ },
+ "泼尼松": {
+  "label": "Drug",
+  "canonical": "泼尼松"
+ },
+ "单侧眶周剧痛": {
+  "label": "Symptom",
+  "canonical": "单侧眶周剧痛"
+ },
+ "流泪": {
+  "label": "Symptom",
+  "canonical": "流泪"
+ },
+ "流涕": {
+  "label": "Symptom",
+  "canonical": "流涕"
+ },
+ "鼻塞": {
+  "label": "Symptom",
+  "canonical": "鼻塞"
+ },
+ "上睑下垂": {
+  "label": "Symptom",
+  "canonical": "上睑下垂"
+ },
+ "躁动不安": {
+  "label": "Symptom",
+  "canonical": "躁动不安"
+ },
+ "影像学排除颅内病变": {
+  "label": "Check",
+  "canonical": "影像学排除颅内病变"
+ },
+ "锂剂": {
+  "label": "Prevent",
+  "canonical": "锂剂"
+ },
+ "避免饮酒诱发": {
+  "label": "Prevent",
+  "canonical": "避免饮酒诱发"
+ },
+ "癫痫症": {
+  "label": "Disease",
+  "canonical": "癫痫"
+ },
+ "左乙拉西坦": {
+  "label": "Drug",
+  "canonical": "左乙拉西坦"
+ },
+ "丙戊酸盐": {
+  "label": "Drug",
+  "canonical": "丙戊酸盐"
+ },
+ "苯妥英": {
+  "label": "Drug",
+  "canonical": "苯妥英"
+ },
+ "苯巴比妥": {
+  "label": "Drug",
+  "canonical": "苯巴比妥"
+ },
+ "先兆": {
+  "label": "Symptom",
+  "canonical": "先兆"
+ },
+ "意识丧失": {
+  "label": "Symptom",
+  "canonical": "意识丧失"
+ },
+ "肢体抽搐": {
+  "label": "Symptom",
+  "canonical": "肢体抽搐"
+ },
+ "发作后意识模糊": {
+  "label": "Symptom",
+  "canonical": "发作后意识模糊"
+ },
+ "口部自动症": {
+  "label": "Symptom",
+  "canonical": "口部自动症"
+ },
+ "神经影像学": {
+  "label": "Check",
+  "canonical": "神经影像学"
+ },
+ "实验室检查": {
+  "label": "Check",
+  "canonical": "实验室检查"
+ },
+ "脑电图": {
+  "label": "Check",
+  "canonical": "脑电图"
+ },
+ "抗癫痫药物血药浓度": {
+  "label": "Check",
+  "canonical": "抗癫痫药物血药浓度"
+ },
+ "避免睡眠剥夺": {
+  "label": "Prevent",
+  "canonical": "避免睡眠剥夺"
+ },
+ "避免酒精戒断": {
+  "label": "Prevent",
+  "canonical": "避免酒精戒断"
+ },
+ "规律服用抗癫痫药": {
+  "label": "Prevent",
+  "canonical": "规律服用抗癫痫药"
+ },
+ "帕金森病": {
+  "label": "Disease",
+  "canonical": "帕金森病"
+ },
+ "震颤麻痹": {
+  "label": "Disease",
+  "canonical": "帕金森病"
+ },
+ "卡比多巴/左旋多巴": {
+  "label": "Drug",
+  "canonical": "卡比多巴/左旋多巴"
+ },
+ "金刚烷胺": {
+  "label": "Drug",
+  "canonical": "金刚烷胺"
+ },
+ "普拉克索": {
+  "label": "Drug",
+  "canonical": "普拉克索"
+ },
+ "罗匹尼罗": {
+  "label": "Drug",
+  "canonical": "罗匹尼罗"
+ },
+ "司来吉兰": {
+  "label": "Drug",
+  "canonical": "司来吉兰"
+ },
+ "静止性震颤": {
+  "label": "Symptom",
+  "canonical": "静止性震颤"
+ },
+ "肌强直": {
+  "label": "Symptom",
+  "canonical": "肌强直"
+ },
+ "运动迟缓": {
+  "label": "Symptom",
+  "canonical": "运动迟缓"
+ },
+ "姿势不稳": {
+  "label": "Symptom",
+  "canonical": "姿势不稳"
+ },
+ "面具脸": {
+  "label": "Symptom",
+  "canonical": "面具脸"
+ },
+ "左旋多巴反应试验": {
+  "label": "Check",
+  "canonical": "左旋多巴反应试验"
+ },
+ "多巴胺配体显像": {
+  "label": "Check",
+  "canonical": "多巴胺配体显像"
+ },
+ "规律体力活动": {
+  "label": "Prevent",
+  "canonical": "规律体力活动"
+ },
+ "避免杀虫剂暴露": {
+  "label": "Prevent",
+  "canonical": "避免杀虫剂暴露"
+ },
+ "避免一氧化碳接触": {
+  "label": "Prevent",
+  "canonical": "避免一氧化碳接触"
+ },
+ "阿尔茨海默病": {
+  "label": "Disease",
+  "canonical": "阿尔茨海默病"
+ },
+ "老年痴呆": {
+  "label": "Disease",
+  "canonical": "阿尔茨海默病"
+ },
+ "多奈哌齐": {
+  "label": "Drug",
+  "canonical": "多奈哌齐"
+ },
+ "卡巴拉汀": {
+  "label": "Drug",
+  "canonical": "卡巴拉汀"
+ },
+ "加兰他敏": {
+  "label": "Drug",
+  "canonical": "加兰他敏"
+ },
+ "美金刚": {
+  "label": "Drug",
+  "canonical": "美金刚"
+ },
+ "短期记忆丧失": {
+  "label": "Symptom",
+  "canonical": "短期记忆丧失"
+ },
+ "推理能力受损": {
+  "label": "Symptom",
+  "canonical": "推理能力受损"
+ },
+ "语言功能障碍": {
+  "label": "Symptom",
+  "canonical": "语言功能障碍"
+ },
+ "视空间障碍": {
+  "label": "Symptom",
+  "canonical": "视空间障碍"
+ },
+ "行为异常": {
+  "label": "Symptom",
+  "canonical": "行为异常"
+ },
+ "精神状态检查": {
+  "label": "Check",
+  "canonical": "精神状态检查"
+ },
+ "PET成像": {
+  "label": "Check",
+  "canonical": "PET成像"
+ },
+ "坚持脑力活动": {
+  "label": "Prevent",
+  "canonical": "坚持脑力活动"
+ },
+ "规律锻炼": {
+  "label": "Prevent",
+  "canonical": "规律锻炼"
+ },
+ "降低胆固醇": {
+  "label": "Prevent",
+  "canonical": "降低胆固醇"
+ },
+ "抑郁症": {
+  "label": "Disease",
+  "canonical": "抑郁症"
+ },
+ "抑郁障碍": {
+  "label": "Disease",
+  "canonical": "抑郁症"
+ },
+ "情绪低落": {
+  "label": "Symptom",
+  "canonical": "情绪低落"
+ },
+ "兴趣丧失": {
+  "label": "Symptom",
+  "canonical": "兴趣丧失"
+ },
+ "睡眠障碍": {
+  "label": "Symptom",
+  "canonical": "睡眠障碍"
+ },
+ "自杀念头": {
+  "label": "Symptom",
+  "canonical": "自杀念头"
+ },
+ "精神评估": {
+  "label": "Check",
+  "canonical": "精神评估"
+ },
+ "全血细胞计数": {
+  "label": "Check",
+  "canonical": "全血细胞计数"
+ },
+ "电解质": {
+  "label": "Check",
+  "canonical": "电解质"
+ },
+ "促甲状腺激素": {
+  "label": "Check",
+  "canonical": "促甲状腺激素"
+ },
+ "维生素B12": {
+  "label": "Check",
+  "canonical": "维生素B12"
+ },
+ "长期维持治疗": {
+  "label": "Prevent",
+  "canonical": "长期维持治疗"
+ },
+ "心理治疗": {
+  "label": "Prevent",
+  "canonical": "心理治疗"
+ },
+ "焦虑障碍": {
+  "label": "Disease",
+  "canonical": "焦虑障碍"
+ },
+ "焦虑症": {
+  "label": "Disease",
+  "canonical": "焦虑障碍"
+ },
+ "丁螺环酮": {
+  "label": "Drug",
+  "canonical": "丁螺环酮"
+ },
+ "SSRIs": {
+  "label": "Drug",
+  "canonical": "SSRIs"
+ },
+ "苯二氮䓬类": {
+  "label": "Drug",
+  "canonical": "苯二氮䓬类"
+ },
+ "肌肉紧张": {
+  "label": "Symptom",
+  "canonical": "肌肉紧张"
+ },
+ "DSM-5-TR诊断标准": {
+  "label": "Check",
+  "canonical": "DSM-5-TR诊断标准"
+ },
+ "病史": {
+  "label": "Check",
+  "canonical": "病史"
+ },
+ "保证充足睡眠": {
+  "label": "Prevent",
+  "canonical": "保证充足睡眠"
+ },
+ "限制咖啡因": {
+  "label": "Prevent",
+  "canonical": "限制咖啡因"
+ },
+ "西酞普兰": {
+  "label": "Drug",
+  "canonical": "西酞普兰"
+ },
+ "帕罗西汀": {
+  "label": "Drug",
+  "canonical": "帕罗西汀"
+ },
+ "米氮平": {
+  "label": "Drug",
+  "canonical": "米氮平"
+ },
+ "睡眠维持困难": {
+  "label": "Symptom",
+  "canonical": "睡眠维持困难"
+ },
+ "日间过度嗜睡": {
+  "label": "Symptom",
+  "canonical": "日间过度嗜睡"
+ },
+ "睡眠卫生": {
+  "label": "Prevent",
+  "canonical": "睡眠卫生"
+ },
+ "固定起床时间": {
+  "label": "Prevent",
+  "canonical": "固定起床时间"
+ },
+ "限制卧床时间": {
+  "label": "Prevent",
+  "canonical": "限制卧床时间"
+ },
+ "避免咖啡因": {
+  "label": "Prevent",
+  "canonical": "避免咖啡因"
+ },
+ "精神分裂症": {
+  "label": "Disease",
+  "canonical": "精神分裂症"
+ },
+ "精神分裂": {
+  "label": "Disease",
+  "canonical": "精神分裂症"
+ },
+ "氯氮平": {
+  "label": "Drug",
+  "canonical": "氯氮平"
+ },
+ "利培酮": {
+  "label": "Drug",
+  "canonical": "利培酮"
+ },
+ "奥氮平": {
+  "label": "Drug",
+  "canonical": "奥氮平"
+ },
+ "喹硫平": {
+  "label": "Drug",
+  "canonical": "喹硫平"
+ },
+ "氟哌啶醇": {
+  "label": "Drug",
+  "canonical": "氟哌啶醇"
+ },
+ "幻觉": {
+  "label": "Symptom",
+  "canonical": "幻觉"
+ },
+ "妄想": {
+  "label": "Symptom",
+  "canonical": "妄想"
+ },
+ "言语混乱": {
+  "label": "Symptom",
+  "canonical": "言语混乱"
+ },
+ "行为紊乱": {
+  "label": "Symptom",
+  "canonical": "行为紊乱"
+ },
+ "情感平淡": {
+  "label": "Symptom",
+  "canonical": "情感平淡"
+ },
+ "DSM-5-TR标准": {
+  "label": "Check",
+  "canonical": "DSM-5-TR标准"
+ },
+ "长期抗精神病药维持": {
+  "label": "Prevent",
+  "canonical": "长期抗精神病药维持"
+ },
+ "心理教育": {
+  "label": "Prevent",
+  "canonical": "心理教育"
+ },
+ "社区康复": {
+  "label": "Prevent",
+  "canonical": "社区康复"
+ },
+ "双相情感障碍": {
+  "label": "Disease",
+  "canonical": "双相情感障碍"
+ },
+ "双相障碍": {
+  "label": "Disease",
+  "canonical": "双相情感障碍"
+ },
+ "锂": {
+  "label": "Drug",
+  "canonical": "锂"
+ },
+ "卡马西平": {
+  "label": "Drug",
+  "canonical": "卡马西平"
+ },
+ "拉莫三嗪": {
+  "label": "Drug",
+  "canonical": "拉莫三嗪"
+ },
+ "情绪高涨": {
+  "label": "Symptom",
+  "canonical": "情绪高涨"
+ },
+ "活动增多": {
+  "label": "Symptom",
+  "canonical": "活动增多"
+ },
+ "睡眠需求减少": {
+  "label": "Symptom",
+  "canonical": "睡眠需求减少"
+ },
+ "思维奔逸": {
+  "label": "Symptom",
+  "canonical": "思维奔逸"
+ },
+ "抑郁发作": {
+  "label": "Symptom",
+  "canonical": "抑郁发作"
+ },
+ "甲状腺素和促甲状腺激素": {
+  "label": "Check",
+  "canonical": "甲状腺素和促甲状腺激素"
+ },
+ "毒理学筛查": {
+  "label": "Check",
+  "canonical": "毒理学筛查"
+ },
+ "基本代谢检查": {
+  "label": "Check",
+  "canonical": "基本代谢检查"
+ },
+ "维持药物治疗预防复发": {
+  "label": "Prevent",
+  "canonical": "维持药物治疗预防复发"
+ },
+ "强迫症": {
+  "label": "Disease",
+  "canonical": "强迫症"
+ },
+ "强迫性障碍": {
+  "label": "Disease",
+  "canonical": "强迫症"
+ },
+ "氯米帕明": {
+  "label": "Drug",
+  "canonical": "氯米帕明"
+ },
+ "反复洗涤": {
+  "label": "Symptom",
+  "canonical": "反复洗涤"
+ },
+ "反复检查": {
+  "label": "Symptom",
+  "canonical": "反复检查"
+ },
+ "计数": {
+  "label": "Symptom",
+  "canonical": "计数"
+ },
+ "排序": {
+  "label": "Symptom",
+  "canonical": "排序"
+ },
+ "侵入性强迫观念": {
+  "label": "Symptom",
+  "canonical": "侵入性强迫观念"
+ },
+ "一般医学评估": {
+  "label": "Check",
+  "canonical": "一般医学评估"
+ },
+ "哮喘": {
+  "label": "Disease",
+  "canonical": "哮喘"
+ },
+ "支气管哮喘": {
+  "label": "Disease",
+  "canonical": "哮喘"
+ },
+ "福莫特罗": {
+  "label": "Drug",
+  "canonical": "福莫特罗"
+ },
+ "沙丁胺醇": {
+  "label": "Drug",
+  "canonical": "沙丁胺醇"
+ },
+ "沙美特罗": {
+  "label": "Drug",
+  "canonical": "沙美特罗"
+ },
+ "胸闷": {
+  "label": "Symptom",
+  "canonical": "胸闷"
+ },
+ "哮鸣": {
+  "label": "Symptom",
+  "canonical": "哮鸣"
+ },
+ "夜间加重": {
+  "label": "Symptom",
+  "canonical": "夜间加重"
+ },
+ "肺功能检查": {
+  "label": "Check",
+  "canonical": "肺功能检查"
+ },
+ "支气管舒张试验": {
+  "label": "Check",
+  "canonical": "支气管舒张试验"
+ },
+ "呼出气一氧化氮": {
+  "label": "Check",
+  "canonical": "呼出气一氧化氮"
+ },
+ "血嗜酸性粒细胞": {
+  "label": "Check",
+  "canonical": "血嗜酸性粒细胞"
+ },
+ "避免诱发因素": {
+  "label": "Prevent",
+  "canonical": "避免诱发因素"
+ },
+ "规范吸入糖皮质激素": {
+  "label": "Prevent",
+  "canonical": "规范吸入糖皮质激素"
+ },
+ "慢性阻塞性肺疾病": {
+  "label": "Disease",
+  "canonical": "慢性阻塞性肺疾病"
+ },
+ "慢阻肺": {
+  "label": "Disease",
+  "canonical": "慢性阻塞性肺疾病"
+ },
+ "慢性咳嗽": {
+  "label": "Symptom",
+  "canonical": "慢性咳嗽"
+ },
+ "咳痰": {
+  "label": "Symptom",
+  "canonical": "咳痰"
+ },
+ "活动后呼吸困难": {
+  "label": "Symptom",
+  "canonical": "活动后呼吸困难"
+ },
+ "哮鸣音": {
+  "label": "Symptom",
+  "canonical": "哮鸣音"
+ },
+ "桶状胸": {
+  "label": "Symptom",
+  "canonical": "桶状胸"
+ },
+ "接种流感疫苗": {
+  "label": "Prevent",
+  "canonical": "接种流感疫苗"
+ },
+ "接种肺炎球菌疫苗": {
+  "label": "Prevent",
+  "canonical": "接种肺炎球菌疫苗"
+ },
+ "避免职业粉尘暴露": {
+  "label": "Prevent",
+  "canonical": "避免职业粉尘暴露"
+ },
+ "社区获得性肺炎": {
+  "label": "Disease",
+  "canonical": "社区获得性肺炎"
+ },
+ "社区肺炎": {
+  "label": "Disease",
+  "canonical": "社区获得性肺炎"
+ },
+ "阿莫西林": {
+  "label": "Drug",
+  "canonical": "阿莫西林"
+ },
+ "阿奇霉素": {
+  "label": "Drug",
+  "canonical": "阿奇霉素"
+ },
+ "多西环素": {
+  "label": "Drug",
+  "canonical": "多西环素"
+ },
+ "头孢曲松": {
+  "label": "Drug",
+  "canonical": "头孢曲松"
+ },
+ "左氧氟沙星": {
+  "label": "Drug",
+  "canonical": "左氧氟沙星"
+ },
+ "CT": {
+  "label": "Check",
+  "canonical": "CT"
+ },
+ "氧饱和度": {
+  "label": "Check",
+  "canonical": "氧饱和度"
+ },
+ "代谢检查": {
+  "label": "Check",
+  "canonical": "代谢检查"
+ },
+ "接种Hib疫苗": {
+  "label": "Prevent",
+  "canonical": "接种Hib疫苗"
+ },
+ "高危人群预防性抗病毒": {
+  "label": "Prevent",
+  "canonical": "高危人群预防性抗病毒"
+ },
+ "肺结核": {
+  "label": "Disease",
+  "canonical": "肺结核"
+ },
+ "结核病": {
+  "label": "Disease",
+  "canonical": "肺结核"
+ },
+ "肺痨": {
+  "label": "Disease",
+  "canonical": "肺结核"
+ },
+ "异烟肼": {
+  "label": "Drug",
+  "canonical": "异烟肼"
+ },
+ "利福平": {
+  "label": "Drug",
+  "canonical": "利福平"
+ },
+ "吡嗪酰胺": {
+  "label": "Drug",
+  "canonical": "吡嗪酰胺"
+ },
+ "乙胺丁醇": {
+  "label": "Drug",
+  "canonical": "乙胺丁醇"
+ },
+ "夜间盗汗": {
+  "label": "Symptom",
+  "canonical": "夜间盗汗"
+ },
+ "痰抗酸杆菌涂片": {
+  "label": "Check",
+  "canonical": "痰抗酸杆菌涂片"
+ },
+ "痰培养": {
+  "label": "Check",
+  "canonical": "痰培养"
+ },
+ "核酸扩增检测": {
+  "label": "Check",
+  "canonical": "核酸扩增检测"
+ },
+ "结核菌素皮肤试验": {
+  "label": "Check",
+  "canonical": "结核菌素皮肤试验"
+ },
+ "咳嗽时掩口": {
+  "label": "Prevent",
+  "canonical": "咳嗽时掩口"
+ },
+ "佩戴外科口罩": {
+  "label": "Prevent",
+  "canonical": "佩戴外科口罩"
+ },
+ "居家避免访客": {
+  "label": "Prevent",
+  "canonical": "居家避免访客"
+ },
+ "完成全程治疗": {
+  "label": "Prevent",
+  "canonical": "完成全程治疗"
+ },
+ "急性支气管炎": {
+  "label": "Disease",
+  "canonical": "急性支气管炎"
+ },
+ "急性气管支气管炎": {
+  "label": "Disease",
+  "canonical": "急性支气管炎"
+ },
+ "右美沙芬": {
+  "label": "Drug",
+  "canonical": "右美沙芬"
+ },
+ "愈创甘油醚": {
+  "label": "Drug",
+  "canonical": "愈创甘油醚"
+ },
+ "胸骨后不适": {
+  "label": "Symptom",
+  "canonical": "胸骨后不适"
+ },
+ "喘息": {
+  "label": "Symptom",
+  "canonical": "喘息"
+ },
+ "临床评估": {
+  "label": "Check",
+  "canonical": "临床评估"
+ },
+ "指尖氧饱和度": {
+  "label": "Check",
+  "canonical": "指尖氧饱和度"
+ },
+ "SARS-CoV-2检测": {
+  "label": "Check",
+  "canonical": "SARS-CoV-2检测"
+ },
+ "过敏性鼻炎": {
+  "label": "Disease",
+  "canonical": "过敏性鼻炎"
+ },
+ "变应性鼻炎": {
+  "label": "Disease",
+  "canonical": "过敏性鼻炎"
+ },
+ "氟替卡松": {
+  "label": "Drug",
+  "canonical": "氟替卡松"
+ },
+ "氮卓斯汀": {
+  "label": "Drug",
+  "canonical": "氮卓斯汀"
+ },
+ "伪麻黄碱": {
+  "label": "Drug",
+  "canonical": "伪麻黄碱"
+ },
+ "羟甲唑啉": {
+  "label": "Drug",
+  "canonical": "羟甲唑啉"
+ },
+ "色甘酸": {
+  "label": "Drug",
+  "canonical": "色甘酸"
+ },
+ "鼻痒": {
+  "label": "Symptom",
+  "canonical": "鼻痒"
+ },
+ "喷嚏": {
+  "label": "Symptom",
+  "canonical": "喷嚏"
+ },
+ "眼痒": {
+  "label": "Symptom",
+  "canonical": "眼痒"
+ },
+ "皮肤试验": {
+  "label": "Check",
+  "canonical": "皮肤试验"
+ },
+ "血清特异性IgE": {
+  "label": "Check",
+  "canonical": "血清特异性IgE"
+ },
+ "鼻腔涂片嗜酸性粒细胞": {
+  "label": "Check",
+  "canonical": "鼻腔涂片嗜酸性粒细胞"
+ },
+ "避免过敏原": {
+  "label": "Prevent",
+  "canonical": "避免过敏原"
+ },
+ "除螨": {
+  "label": "Prevent",
+  "canonical": "除螨"
+ },
+ "使用HEPA过滤器": {
+  "label": "Prevent",
+  "canonical": "使用HEPA过滤器"
+ },
+ "脱敏治疗": {
+  "label": "Prevent",
+  "canonical": "脱敏治疗"
+ },
+ "慢性鼻窦炎": {
+  "label": "Disease",
+  "canonical": "慢性鼻窦炎"
+ },
+ "慢性鼻-鼻窦炎": {
+  "label": "Disease",
+  "canonical": "慢性鼻窦炎"
+ },
+ "阿莫西林/克拉维酸": {
+  "label": "Drug",
+  "canonical": "阿莫西林/克拉维酸"
+ },
+ "苯肾上腺素": {
+  "label": "Drug",
+  "canonical": "苯肾上腺素"
+ },
+ "脓性鼻涕": {
+  "label": "Symptom",
+  "canonical": "脓性鼻涕"
+ },
+ "面部胀痛": {
+  "label": "Symptom",
+  "canonical": "面部胀痛"
+ },
+ "嗅觉减退": {
+  "label": "Symptom",
+  "canonical": "嗅觉减退"
+ },
+ "口臭": {
+  "label": "Symptom",
+  "canonical": "口臭"
+ },
+ "夜间咳嗽": {
+  "label": "Symptom",
+  "canonical": "夜间咳嗽"
+ },
+ "前鼻镜": {
+  "label": "Check",
+  "canonical": "前鼻镜"
+ },
+ "鼻内镜": {
+  "label": "Check",
+  "canonical": "鼻内镜"
+ },
+ "过敏原特异性IgE": {
+  "label": "Check",
+  "canonical": "过敏原特异性IgE"
+ },
+ "流行性感冒": {
+  "label": "Disease",
+  "canonical": "流行性感冒"
+ },
+ "流感": {
+  "label": "Disease",
+  "canonical": "流行性感冒"
+ },
+ "奥司他韦": {
+  "label": "Drug",
+  "canonical": "奥司他韦"
+ },
+ "扎那米韦": {
+  "label": "Drug",
+  "canonical": "扎那米韦"
+ },
+ "帕拉米韦": {
+  "label": "Drug",
+  "canonical": "帕拉米韦"
+ },
+ "巴洛沙韦玛波西酯": {
+  "label": "Drug",
+  "canonical": "巴洛沙韦玛波西酯"
+ },
+ "寒战": {
+  "label": "Symptom",
+  "canonical": "寒战"
+ },
+ "全身酸痛": {
+  "label": "Symptom",
+  "canonical": "全身酸痛"
+ },
+ "快速抗原检测": {
+  "label": "Check",
+  "canonical": "快速抗原检测"
+ },
+ "RT-PCR": {
+  "label": "Check",
+  "canonical": "RT-PCR"
+ },
+ "脉搏血氧饱和度": {
+  "label": "Check",
+  "canonical": "脉搏血氧饱和度"
+ },
+ "胸片": {
+  "label": "Check",
+  "canonical": "胸片"
+ },
+ "每年接种流感疫苗": {
+  "label": "Prevent",
+  "canonical": "每年接种流感疫苗"
+ },
+ "高危人群预防性抗病毒用药": {
+  "label": "Prevent",
+  "canonical": "高危人群预防性抗病毒用药"
+ },
+ "普通感冒": {
+  "label": "Disease",
+  "canonical": "普通感冒"
+ },
+ "感冒": {
+  "label": "Disease",
+  "canonical": "普通感冒"
+ },
+ "扑尔敏": {
+  "label": "Drug",
+  "canonical": "扑尔敏"
+ },
+ "溴化异丙托品": {
+  "label": "Drug",
+  "canonical": "溴化异丙托品"
+ },
+ "咽痒": {
+  "label": "Symptom",
+  "canonical": "咽痒"
+ },
+ "咽痛": {
+  "label": "Symptom",
+  "canonical": "咽痛"
+ },
+ "打喷嚏": {
+  "label": "Symptom",
+  "canonical": "打喷嚏"
+ },
+ "PCR检测": {
+  "label": "Check",
+  "canonical": "PCR检测"
+ },
+ "洗手": {
+  "label": "Prevent",
+  "canonical": "洗手"
+ },
+ "避免密切接触患者": {
+  "label": "Prevent",
+  "canonical": "避免密切接触患者"
+ },
+ "咳嗽掩口鼻": {
+  "label": "Prevent",
+  "canonical": "咳嗽掩口鼻"
+ },
+ "表面消毒": {
+  "label": "Prevent",
+  "canonical": "表面消毒"
+ },
+ "咽炎": {
+  "label": "Disease",
+  "canonical": "咽炎"
+ },
+ "咽部炎症": {
+  "label": "Disease",
+  "canonical": "咽炎"
+ },
+ "青霉素": {
+  "label": "Drug",
+  "canonical": "青霉素"
+ },
+ "头孢菌素": {
+  "label": "Drug",
+  "canonical": "头孢菌素"
+ },
+ "大环内酯类": {
+  "label": "Drug",
+  "canonical": "大环内酯类"
+ },
+ "吞咽疼痛": {
+  "label": "Symptom",
+  "canonical": "吞咽疼痛"
+ },
+ "咽部充血": {
+  "label": "Symptom",
+  "canonical": "咽部充血"
+ },
+ "颈部淋巴结肿大": {
+  "label": "Symptom",
+  "canonical": "颈部淋巴结肿大"
+ },
+ "Centor评分": {
+  "label": "Check",
+  "canonical": "Centor评分"
+ },
+ "扁桃体炎": {
+  "label": "Disease",
+  "canonical": "扁桃体炎"
+ },
+ "扁桃体咽炎": {
+  "label": "Disease",
+  "canonical": "扁桃体炎"
+ },
+ "高热": {
+  "label": "Symptom",
+  "canonical": "高热"
+ },
+ "扁桃体红肿渗出": {
+  "label": "Symptom",
+  "canonical": "扁桃体红肿渗出"
+ },
+ "颈部淋巴结肿大压痛": {
+  "label": "Symptom",
+  "canonical": "颈部淋巴结肿大压痛"
+ },
+ "中耳炎": {
+  "label": "Disease",
+  "canonical": "中耳炎"
+ },
+ "急性中耳炎": {
+  "label": "Disease",
+  "canonical": "中耳炎"
+ },
+ "头孢地尼": {
+  "label": "Drug",
+  "canonical": "头孢地尼"
+ },
+ "头孢呋辛": {
+  "label": "Drug",
+  "canonical": "头孢呋辛"
+ },
+ "耳痛": {
+  "label": "Symptom",
+  "canonical": "耳痛"
+ },
+ "听力下降": {
+  "label": "Symptom",
+  "canonical": "听力下降"
+ },
+ "婴幼儿烦躁": {
+  "label": "Symptom",
+  "canonical": "婴幼儿烦躁"
+ },
+ "耳漏": {
+  "label": "Symptom",
+  "canonical": "耳漏"
+ },
+ "耳镜检查": {
+  "label": "Check",
+  "canonical": "耳镜检查"
+ },
+ "鼓气耳镜": {
+  "label": "Check",
+  "canonical": "鼓气耳镜"
+ },
+ "鼓膜穿刺培养": {
+  "label": "Check",
+  "canonical": "鼓膜穿刺培养"
+ },
+ "避免含奶瓶入睡": {
+  "label": "Prevent",
+  "canonical": "避免含奶瓶入睡"
+ },
+ "阻塞性睡眠呼吸暂停": {
+  "label": "Disease",
+  "canonical": "阻塞性睡眠呼吸暂停"
+ },
+ "阻塞性睡眠呼吸暂停低通气综合征": {
+  "label": "Disease",
+  "canonical": "阻塞性睡眠呼吸暂停"
+ },
+ "打鼾": {
+  "label": "Symptom",
+  "canonical": "打鼾"
+ },
+ "日间嗜睡": {
+  "label": "Symptom",
+  "canonical": "日间嗜睡"
+ },
+ "睡眠中憋气": {
+  "label": "Symptom",
+  "canonical": "睡眠中憋气"
+ },
+ "晨起头痛": {
+  "label": "Symptom",
+  "canonical": "晨起头痛"
+ },
+ "睡眠不恢复体力": {
+  "label": "Symptom",
+  "canonical": "睡眠不恢复体力"
+ },
+ "多导睡眠图": {
+  "label": "Check",
+  "canonical": "多导睡眠图"
+ },
+ "STOP-BANG问卷": {
+  "label": "Check",
+  "canonical": "STOP-BANG问卷"
+ },
+ "Epworth嗜睡量表": {
+  "label": "Check",
+  "canonical": "Epworth嗜睡量表"
+ },
+ "避免饮酒": {
+  "label": "Prevent",
+  "canonical": "避免饮酒"
+ },
+ "避免镇静剂": {
+  "label": "Prevent",
+  "canonical": "避免镇静剂"
+ },
+ "改善睡眠卫生": {
+  "label": "Prevent",
+  "canonical": "改善睡眠卫生"
+ },
+ "胃食管反流病": {
+  "label": "Disease",
+  "canonical": "胃食管反流病"
+ },
+ "GERD": {
+  "label": "Disease",
+  "canonical": "胃食管反流病"
+ },
+ "胃食管反流": {
+  "label": "Disease",
+  "canonical": "胃食管反流病"
+ },
+ "兰索拉唑": {
+  "label": "Drug",
+  "canonical": "兰索拉唑"
+ },
+ "泮托拉唑": {
+  "label": "Drug",
+  "canonical": "泮托拉唑"
+ },
+ "埃索美拉唑": {
+  "label": "Drug",
+  "canonical": "埃索美拉唑"
+ },
+ "伏诺拉生": {
+  "label": "Drug",
+  "canonical": "伏诺拉生"
+ },
+ "烧心": {
+  "label": "Symptom",
+  "canonical": "烧心"
+ },
+ "反流": {
+  "label": "Symptom",
+  "canonical": "反流"
+ },
+ "吞咽困难": {
+  "label": "Symptom",
+  "canonical": "吞咽困难"
+ },
+ "内镜检查": {
+  "label": "Check",
+  "canonical": "内镜检查"
+ },
+ "食管pH监测": {
+  "label": "Check",
+  "canonical": "食管pH监测"
+ },
+ "食管测压": {
+  "label": "Check",
+  "canonical": "食管测压"
+ },
+ "钡剂吞咽检查": {
+  "label": "Check",
+  "canonical": "钡剂吞咽检查"
+ },
+ "睡前4小时内避免进食": {
+  "label": "Prevent",
+  "canonical": "睡前4小时内避免进食"
+ },
+ "抬高床头": {
+  "label": "Prevent",
+  "canonical": "抬高床头"
+ },
+ "慢性胃炎": {
+  "label": "Disease",
+  "canonical": "慢性胃炎"
+ },
+ "胃炎": {
+  "label": "Disease",
+  "canonical": "慢性胃炎"
+ },
+ "质子泵抑制剂": {
+  "label": "Drug",
+  "canonical": "质子泵抑制剂"
+ },
+ "抗生素": {
+  "label": "Drug",
+  "canonical": "抗生素"
+ },
+ "抗酸药": {
+  "label": "Drug",
+  "canonical": "抗酸药"
+ },
+ "腹痛": {
+  "label": "Symptom",
+  "canonical": "腹痛"
+ },
+ "腹部不适": {
+  "label": "Symptom",
+  "canonical": "腹部不适"
+ },
+ "消化不良": {
+  "label": "Symptom",
+  "canonical": "消化不良"
+ },
+ "黑便": {
+  "label": "Symptom",
+  "canonical": "黑便"
+ },
+ "胃镜检查": {
+  "label": "Check",
+  "canonical": "胃镜检查"
+ },
+ "幽门螺杆菌检测": {
+  "label": "Check",
+  "canonical": "幽门螺杆菌检测"
+ },
+ "避免长期服用非甾体抗炎药": {
+  "label": "Prevent",
+  "canonical": "避免长期服用非甾体抗炎药"
+ },
+ "限制饮酒": {
+  "label": "Prevent",
+  "canonical": "限制饮酒"
+ },
+ "根除幽门螺杆菌": {
+  "label": "Prevent",
+  "canonical": "根除幽门螺杆菌"
+ },
+ "消化性溃疡": {
+  "label": "Disease",
+  "canonical": "消化性溃疡"
+ },
+ "溃疡病": {
+  "label": "Disease",
+  "canonical": "消化性溃疡"
+ },
+ "硫糖铝": {
+  "label": "Drug",
+  "canonical": "硫糖铝"
+ },
+ "米索前列醇": {
+  "label": "Drug",
+  "canonical": "米索前列醇"
+ },
+ "上腹部烧灼样疼痛": {
+  "label": "Symptom",
+  "canonical": "上腹部烧灼样疼痛"
+ },
+ "饥饿感": {
+  "label": "Symptom",
+  "canonical": "饥饿感"
+ },
+ "夜间痛醒": {
+  "label": "Symptom",
+  "canonical": "夜间痛醒"
+ },
+ "胃胀": {
+  "label": "Symptom",
+  "canonical": "胃胀"
+ },
+ "血清胃泌素水平检测": {
+  "label": "Check",
+  "canonical": "血清胃泌素水平检测"
+ },
+ "活检": {
+  "label": "Check",
+  "canonical": "活检"
+ },
+ "戒酒": {
+  "label": "Prevent",
+  "canonical": "戒酒"
+ },
+ "避免长期使用NSAID": {
+  "label": "Prevent",
+  "canonical": "避免长期使用NSAID"
+ },
+ "肠易激综合征": {
+  "label": "Disease",
+  "canonical": "肠易激综合征"
+ },
+ "IBS": {
+  "label": "Disease",
+  "canonical": "肠易激综合征"
+ },
+ "洛哌丁胺": {
+  "label": "Drug",
+  "canonical": "洛哌丁胺"
+ },
+ "利福昔明": {
+  "label": "Drug",
+  "canonical": "利福昔明"
+ },
+ "东莨菪碱": {
+  "label": "Drug",
+  "canonical": "东莨菪碱"
+ },
+ "鲁比前列酮": {
+  "label": "Drug",
+  "canonical": "鲁比前列酮"
+ },
+ "利那洛肽": {
+  "label": "Drug",
+  "canonical": "利那洛肽"
+ },
+ "下腹痛": {
+  "label": "Symptom",
+  "canonical": "下腹痛"
+ },
+ "腹痛与排便相关": {
+  "label": "Symptom",
+  "canonical": "腹痛与排便相关"
+ },
+ "腹泻与便秘交替": {
+  "label": "Symptom",
+  "canonical": "腹泻与便秘交替"
+ },
+ "排便费力": {
+  "label": "Symptom",
+  "canonical": "排便费力"
+ },
+ "黏液便": {
+  "label": "Symptom",
+  "canonical": "黏液便"
+ },
+ "肝功能检测": {
+  "label": "Check",
+  "canonical": "肝功能检测"
+ },
+ "粪便隐血检查": {
+  "label": "Check",
+  "canonical": "粪便隐血检查"
+ },
+ "结肠镜检查": {
+  "label": "Check",
+  "canonical": "结肠镜检查"
+ },
+ "粪便钙卫蛋白": {
+  "label": "Check",
+  "canonical": "粪便钙卫蛋白"
+ },
+ "定期锻炼": {
+  "label": "Prevent",
+  "canonical": "定期锻炼"
+ },
+ "避免产气及诱发腹泻食物": {
+  "label": "Prevent",
+  "canonical": "避免产气及诱发腹泻食物"
+ },
+ "便秘者增加纤维素和饮水": {
+  "label": "Prevent",
+  "canonical": "便秘者增加纤维素和饮水"
+ },
+ "低FODMAP饮食": {
+  "label": "Prevent",
+  "canonical": "低FODMAP饮食"
+ },
+ "溃疡性结肠炎": {
+  "label": "Disease",
+  "canonical": "溃疡性结肠炎"
+ },
+ "UC": {
+  "label": "Disease",
+  "canonical": "溃疡性结肠炎"
+ },
+ "美沙拉秦": {
+  "label": "Drug",
+  "canonical": "美沙拉秦"
+ },
+ "硫唑嘌呤": {
+  "label": "Drug",
+  "canonical": "硫唑嘌呤"
+ },
+ "英夫利昔单抗": {
+  "label": "Drug",
+  "canonical": "英夫利昔单抗"
+ },
+ "环孢素": {
+  "label": "Drug",
+  "canonical": "环孢素"
+ },
+ "血性腹泻": {
+  "label": "Symptom",
+  "canonical": "血性腹泻"
+ },
+ "下腹痉挛性疼痛": {
+  "label": "Symptom",
+  "canonical": "下腹痉挛性疼痛"
+ },
+ "里急后重": {
+  "label": "Symptom",
+  "canonical": "里急后重"
+ },
+ "排便次数增多": {
+  "label": "Symptom",
+  "canonical": "排便次数增多"
+ },
+ "乙状结肠镜检查": {
+  "label": "Check",
+  "canonical": "乙状结肠镜检查"
+ },
+ "粪便培养": {
+  "label": "Check",
+  "canonical": "粪便培养"
+ },
+ "避免生食水果蔬菜": {
+  "label": "Prevent",
+  "canonical": "避免生食水果蔬菜"
+ },
+ "补充钙和维生素D": {
+  "label": "Prevent",
+  "canonical": "补充钙和维生素D"
+ },
+ "按计划免疫接种": {
+  "label": "Prevent",
+  "canonical": "按计划免疫接种"
+ },
+ "定期癌症筛查": {
+  "label": "Prevent",
+  "canonical": "定期癌症筛查"
+ },
+ "克罗恩病": {
+  "label": "Disease",
+  "canonical": "克罗恩病"
+ },
+ "局限性肠炎": {
+  "label": "Disease",
+  "canonical": "克罗恩病"
+ },
+ "肉芽肿性回肠炎": {
+  "label": "Disease",
+  "canonical": "克罗恩病"
+ },
+ "布地奈德": {
+  "label": "Drug",
+  "canonical": "布地奈德"
+ },
+ "柳氮磺吡啶": {
+  "label": "Drug",
+  "canonical": "柳氮磺吡啶"
+ },
+ "阿达木单抗": {
+  "label": "Drug",
+  "canonical": "阿达木单抗"
+ },
+ "慢性腹泻": {
+  "label": "Symptom",
+  "canonical": "慢性腹泻"
+ },
+ "腹部压痛": {
+  "label": "Symptom",
+  "canonical": "腹部压痛"
+ },
+ "肛周瘘管": {
+  "label": "Symptom",
+  "canonical": "肛周瘘管"
+ },
+ "磁共振小肠成像": {
+  "label": "Check",
+  "canonical": "磁共振小肠成像"
+ },
+ "CT小肠成像": {
+  "label": "Check",
+  "canonical": "CT小肠成像"
+ },
+ "地中海饮食": {
+  "label": "Prevent",
+  "canonical": "地中海饮食"
+ },
+ "狭窄或活动性炎症时避免粗糙食物": {
+  "label": "Prevent",
+  "canonical": "狭窄或活动性炎症时避免粗糙食物"
+ },
+ "筛查潜伏结核及乙肝丙肝": {
+  "label": "Prevent",
+  "canonical": "筛查潜伏结核及乙肝丙肝"
+ },
+ "急性阑尾炎": {
+  "label": "Disease",
+  "canonical": "急性阑尾炎"
+ },
+ "阑尾炎": {
+  "label": "Disease",
+  "canonical": "急性阑尾炎"
+ },
+ "脐周疼痛转移至右下腹": {
+  "label": "Symptom",
+  "canonical": "脐周疼痛转移至右下腹"
+ },
+ "厌食": {
+  "label": "Symptom",
+  "canonical": "厌食"
+ },
+ "麦氏点压痛及反跳痛": {
+  "label": "Symptom",
+  "canonical": "麦氏点压痛及反跳痛"
+ },
+ "腹部CT": {
+  "label": "Check",
+  "canonical": "腹部CT"
+ },
+ "腹部超声": {
+  "label": "Check",
+  "canonical": "腹部超声"
+ },
+ "白细胞计数": {
+  "label": "Check",
+  "canonical": "白细胞计数"
+ },
+ "腹腔镜检查": {
+  "label": "Check",
+  "canonical": "腹腔镜检查"
+ },
+ "胆囊结石": {
+  "label": "Disease",
+  "canonical": "胆囊结石"
+ },
+ "胆石症": {
+  "label": "Disease",
+  "canonical": "胆囊结石"
+ },
+ "胆结石": {
+  "label": "Disease",
+  "canonical": "胆囊结石"
+ },
+ "熊去氧胆酸": {
+  "label": "Drug",
+  "canonical": "熊去氧胆酸"
+ },
+ "多无症状": {
+  "label": "Symptom",
+  "canonical": "多无症状"
+ },
+ "胆绞痛": {
+  "label": "Symptom",
+  "canonical": "胆绞痛"
+ },
+ "右上腹痛放射至背部": {
+  "label": "Symptom",
+  "canonical": "右上腹痛放射至背部"
+ },
+ "右上腹轻压痛": {
+  "label": "Symptom",
+  "canonical": "右上腹轻压痛"
+ },
+ "内镜超声": {
+  "label": "Check",
+  "canonical": "内镜超声"
+ },
+ "胆管闪烁显像": {
+  "label": "Check",
+  "canonical": "胆管闪烁显像"
+ },
+ "非酒精性脂肪肝": {
+  "label": "Disease",
+  "canonical": "非酒精性脂肪肝"
+ },
+ "脂肪肝": {
+  "label": "Disease",
+  "canonical": "非酒精性脂肪肝"
+ },
+ "NAFLD": {
+  "label": "Disease",
+  "canonical": "非酒精性脂肪肝"
+ },
+ "瑞美替罗": {
+  "label": "Drug",
+  "canonical": "瑞美替罗"
+ },
+ "噻唑烷二酮": {
+  "label": "Drug",
+  "canonical": "噻唑烷二酮"
+ },
+ "维生素E": {
+  "label": "Drug",
+  "canonical": "维生素E"
+ },
+ "右上腹不适": {
+  "label": "Symptom",
+  "canonical": "右上腹不适"
+ },
+ "肝大": {
+  "label": "Symptom",
+  "canonical": "肝大"
+ },
+ "脾大": {
+  "label": "Symptom",
+  "canonical": "脾大"
+ },
+ "肝脏超声": {
+  "label": "Check",
+  "canonical": "肝脏超声"
+ },
+ "肝脏MRI": {
+  "label": "Check",
+  "canonical": "肝脏MRI"
+ },
+ "瞬时弹性成像": {
+  "label": "Check",
+  "canonical": "瞬时弹性成像"
+ },
+ "肝活检": {
+  "label": "Check",
+  "canonical": "肝活检"
+ },
+ "乙丙肝血清学": {
+  "label": "Check",
+  "canonical": "乙丙肝血清学"
+ },
+ "治疗血脂紊乱": {
+  "label": "Prevent",
+  "canonical": "治疗血脂紊乱"
+ },
+ "控制高血糖": {
+  "label": "Prevent",
+  "canonical": "控制高血糖"
+ },
+ "肝硬化": {
+  "label": "Disease",
+  "canonical": "肝硬化"
+ },
+ "食欲减退": {
+  "label": "Symptom",
+  "canonical": "食欲减退"
+ },
+ "黄疸": {
+  "label": "Symptom",
+  "canonical": "黄疸"
+ },
+ "腹水": {
+  "label": "Symptom",
+  "canonical": "腹水"
+ },
+ "肝性脑病": {
+  "label": "Symptom",
+  "canonical": "肝性脑病"
+ },
+ "肝脏检查": {
+  "label": "Check",
+  "canonical": "肝脏检查"
+ },
+ "凝血功能检查": {
+  "label": "Check",
+  "canonical": "凝血功能检查"
+ },
+ "病毒性肝炎血清学": {
+  "label": "Check",
+  "canonical": "病毒性肝炎血清学"
+ },
+ "每6个月腹部超声筛查肝细胞癌": {
+  "label": "Prevent",
+  "canonical": "每6个月腹部超声筛查肝细胞癌"
+ },
+ "急性胰腺炎": {
+  "label": "Disease",
+  "canonical": "急性胰腺炎"
+ },
+ "阿片类药物": {
+  "label": "Drug",
+  "canonical": "阿片类药物"
+ },
+ "持续剧烈上腹痛": {
+  "label": "Symptom",
+  "canonical": "持续剧烈上腹痛"
+ },
+ "背部放射痛": {
+  "label": "Symptom",
+  "canonical": "背部放射痛"
+ },
+ "上腹压痛": {
+  "label": "Symptom",
+  "canonical": "上腹压痛"
+ },
+ "血清淀粉酶": {
+  "label": "Check",
+  "canonical": "血清淀粉酶"
+ },
+ "血清脂肪酶": {
+  "label": "Check",
+  "canonical": "血清脂肪酶"
+ },
+ "增强CT": {
+  "label": "Check",
+  "canonical": "增强CT"
+ },
+ "车前子": {
+  "label": "Drug",
+  "canonical": "车前子"
+ },
+ "乳果糖": {
+  "label": "Drug",
+  "canonical": "乳果糖"
+ },
+ "聚乙二醇": {
+  "label": "Drug",
+  "canonical": "聚乙二醇"
+ },
+ "多库酯钠": {
+  "label": "Drug",
+  "canonical": "多库酯钠"
+ },
+ "比沙可啶": {
+  "label": "Drug",
+  "canonical": "比沙可啶"
+ },
+ "排便次数减少": {
+  "label": "Symptom",
+  "canonical": "排便次数减少"
+ },
+ "粪便干硬": {
+  "label": "Symptom",
+  "canonical": "粪便干硬"
+ },
+ "排便不尽感": {
+  "label": "Symptom",
+  "canonical": "排便不尽感"
+ },
+ "需手法辅助排便": {
+  "label": "Symptom",
+  "canonical": "需手法辅助排便"
+ },
+ "直肠指检": {
+  "label": "Check",
+  "canonical": "直肠指检"
+ },
+ "肠镜检查": {
+  "label": "Check",
+  "canonical": "肠镜检查"
+ },
+ "促甲状腺素": {
+  "label": "Check",
+  "canonical": "促甲状腺素"
+ },
+ "肛门直肠测压": {
+  "label": "Check",
+  "canonical": "肛门直肠测压"
+ },
+ "每日膳食纤维15-20g": {
+  "label": "Prevent",
+  "canonical": "每日膳食纤维15-20g"
+ },
+ "每日定时排便": {
+  "label": "Prevent",
+  "canonical": "每日定时排便"
+ },
+ "充足饮水": {
+  "label": "Prevent",
+  "canonical": "充足饮水"
+ },
+ "痔疮": {
+  "label": "Disease",
+  "canonical": "痔疮"
+ },
+ "痔": {
+  "label": "Disease",
+  "canonical": "痔疮"
+ },
+ "多库酯": {
+  "label": "Drug",
+  "canonical": "多库酯"
+ },
+ "利多卡因": {
+  "label": "Drug",
+  "canonical": "利多卡因"
+ },
+ "便纸带血": {
+  "label": "Symptom",
+  "canonical": "便纸带血"
+ },
+ "肛门瘙痒": {
+  "label": "Symptom",
+  "canonical": "肛门瘙痒"
+ },
+ "疼痛性紫色肿胀": {
+  "label": "Symptom",
+  "canonical": "疼痛性紫色肿胀"
+ },
+ "黏液溢出": {
+  "label": "Symptom",
+  "canonical": "黏液溢出"
+ },
+ "肛门镜检查": {
+  "label": "Check",
+  "canonical": "肛门镜检查"
+ },
+ "避免反复用力排便": {
+  "label": "Prevent",
+  "canonical": "避免反复用力排便"
+ },
+ "腹股沟疝": {
+  "label": "Disease",
+  "canonical": "腹股沟疝"
+ },
+ "疝气": {
+  "label": "Disease",
+  "canonical": "腹股沟疝"
+ },
+ "腹股沟无痛性凸起": {
+  "label": "Symptom",
+  "canonical": "腹股沟无痛性凸起"
+ },
+ "站立时凸起变大": {
+  "label": "Symptom",
+  "canonical": "站立时凸起变大"
+ },
+ "嵌顿时疼痛": {
+  "label": "Symptom",
+  "canonical": "嵌顿时疼痛"
+ },
+ "体格检查": {
+  "label": "Check",
+  "canonical": "体格检查"
+ },
+ "超声检查": {
+  "label": "Check",
+  "canonical": "超声检查"
+ },
+ "CT扫描": {
+  "label": "Check",
+  "canonical": "CT扫描"
+ },
+ "尿路感染": {
+  "label": "Disease",
+  "canonical": "尿路感染"
+ },
+ "UTI": {
+  "label": "Disease",
+  "canonical": "尿路感染"
+ },
+ "尿频": {
+  "label": "Symptom",
+  "canonical": "尿频"
+ },
+ "尿急": {
+  "label": "Symptom",
+  "canonical": "尿急"
+ },
+ "排尿困难": {
+  "label": "Symptom",
+  "canonical": "排尿困难"
+ },
+ "腰痛": {
+  "label": "Symptom",
+  "canonical": "腰痛"
+ },
+ "尿培养": {
+  "label": "Check",
+  "canonical": "尿培养"
+ },
+ "尿沉渣镜检": {
+  "label": "Check",
+  "canonical": "尿沉渣镜检"
+ },
+ "亚硝酸盐试验": {
+  "label": "Check",
+  "canonical": "亚硝酸盐试验"
+ },
+ "肾结石": {
+  "label": "Disease",
+  "canonical": "肾结石"
+ },
+ "泌尿系结石": {
+  "label": "Disease",
+  "canonical": "肾结石"
+ },
+ "尿石症": {
+  "label": "Disease",
+  "canonical": "肾结石"
+ },
+ "坦索罗辛": {
+  "label": "Drug",
+  "canonical": "坦索罗辛"
+ },
+ "吗啡": {
+  "label": "Drug",
+  "canonical": "吗啡"
+ },
+ "芬太尼": {
+  "label": "Drug",
+  "canonical": "芬太尼"
+ },
+ "酮咯酸": {
+  "label": "Drug",
+  "canonical": "酮咯酸"
+ },
+ "枸橼酸钾": {
+  "label": "Drug",
+  "canonical": "枸橼酸钾"
+ },
+ "剧烈间歇性腰腹痛": {
+  "label": "Symptom",
+  "canonical": "剧烈间歇性腰腹痛"
+ },
+ "肉眼血尿": {
+  "label": "Symptom",
+  "canonical": "肉眼血尿"
+ },
+ "尿频尿急": {
+  "label": "Symptom",
+  "canonical": "尿频尿急"
+ },
+ "发热寒战": {
+  "label": "Symptom",
+  "canonical": "发热寒战"
+ },
+ "非增强CT": {
+  "label": "Check",
+  "canonical": "非增强CT"
+ },
+ "腹部X线片": {
+  "label": "Check",
+  "canonical": "腹部X线片"
+ },
+ "结石成分分析": {
+  "label": "Check",
+  "canonical": "结石成分分析"
+ },
+ "慢性肾脏病": {
+  "label": "Disease",
+  "canonical": "慢性肾脏病"
+ },
+ "CKD": {
+  "label": "Disease",
+  "canonical": "慢性肾脏病"
+ },
+ "慢性肾衰": {
+  "label": "Disease",
+  "canonical": "慢性肾脏病"
+ },
+ "ARB": {
+  "label": "Drug",
+  "canonical": "ARB"
+ },
+ "SGLT2抑制剂": {
+  "label": "Drug",
+  "canonical": "SGLT2抑制剂"
+ },
+ "非瑞尼酮": {
+  "label": "Drug",
+  "canonical": "非瑞尼酮"
+ },
+ "夜尿": {
+  "label": "Symptom",
+  "canonical": "夜尿"
+ },
+ "瘙痒": {
+  "label": "Symptom",
+  "canonical": "瘙痒"
+ },
+ "肌肉抽搐": {
+  "label": "Symptom",
+  "canonical": "肌肉抽搐"
+ },
+ "eGFR": {
+  "label": "Check",
+  "canonical": "eGFR"
+ },
+ "尿检": {
+  "label": "Check",
+  "canonical": "尿检"
+ },
+ "尿蛋白定量": {
+  "label": "Check",
+  "canonical": "尿蛋白定量"
+ },
+ "肾脏超声": {
+  "label": "Check",
+  "canonical": "肾脏超声"
+ },
+ "控制血糖": {
+  "label": "Prevent",
+  "canonical": "控制血糖"
+ },
+ "低蛋白饮食": {
+  "label": "Prevent",
+  "canonical": "低蛋白饮食"
+ },
+ "限制钠盐": {
+  "label": "Prevent",
+  "canonical": "限制钠盐"
+ },
+ "良性前列腺增生": {
+  "label": "Disease",
+  "canonical": "良性前列腺增生"
+ },
+ "BPH": {
+  "label": "Disease",
+  "canonical": "良性前列腺增生"
+ },
+ "前列腺增生": {
+  "label": "Disease",
+  "canonical": "良性前列腺增生"
+ },
+ "特拉唑嗪": {
+  "label": "Drug",
+  "canonical": "特拉唑嗪"
+ },
+ "非那雄胺": {
+  "label": "Drug",
+  "canonical": "非那雄胺"
+ },
+ "度他雄胺": {
+  "label": "Drug",
+  "canonical": "度他雄胺"
+ },
+ "他达拉非": {
+  "label": "Drug",
+  "canonical": "他达拉非"
+ },
+ "排尿踌躇": {
+  "label": "Symptom",
+  "canonical": "排尿踌躇"
+ },
+ "尿流细弱": {
+  "label": "Symptom",
+  "canonical": "尿流细弱"
+ },
+ "排尿不尽": {
+  "label": "Symptom",
+  "canonical": "排尿不尽"
+ },
+ "前列腺特异性抗原": {
+  "label": "Check",
+  "canonical": "前列腺特异性抗原"
+ },
+ "尿流率测定": {
+  "label": "Check",
+  "canonical": "尿流率测定"
+ },
+ "前列腺炎": {
+  "label": "Disease",
+  "canonical": "前列腺炎"
+ },
+ "环丙沙星": {
+  "label": "Drug",
+  "canonical": "环丙沙星"
+ },
+ "氧氟沙星": {
+  "label": "Drug",
+  "canonical": "氧氟沙星"
+ },
+ "氨苄西林": {
+  "label": "Drug",
+  "canonical": "氨苄西林"
+ },
+ "庆大霉素": {
+  "label": "Drug",
+  "canonical": "庆大霉素"
+ },
+ "环苯扎林": {
+  "label": "Drug",
+  "canonical": "环苯扎林"
+ },
+ "排尿不尽感": {
+  "label": "Symptom",
+  "canonical": "排尿不尽感"
+ },
+ "会阴部疼痛": {
+  "label": "Symptom",
+  "canonical": "会阴部疼痛"
+ },
+ "射精疼痛": {
+  "label": "Symptom",
+  "canonical": "射精疼痛"
+ },
+ "前列腺按摩后尿检": {
+  "label": "Check",
+  "canonical": "前列腺按摩后尿检"
+ },
+ "经直肠超声": {
+  "label": "Check",
+  "canonical": "经直肠超声"
+ },
+ "血培养": {
+  "label": "Check",
+  "canonical": "血培养"
+ },
+ "类风湿关节炎": {
+  "label": "Disease",
+  "canonical": "类风湿关节炎"
+ },
+ "RA": {
+  "label": "Disease",
+  "canonical": "类风湿关节炎"
+ },
+ "甲氨蝶呤": {
+  "label": "Drug",
+  "canonical": "甲氨蝶呤"
+ },
+ "改善病情的抗风湿药物": {
+  "label": "Drug",
+  "canonical": "改善病情的抗风湿药物"
+ },
+ "对称性关节疼痛肿胀": {
+  "label": "Symptom",
+  "canonical": "对称性关节疼痛肿胀"
+ },
+ "晨僵超过60分钟": {
+  "label": "Symptom",
+  "canonical": "晨僵超过60分钟"
+ },
+ "关节活动受限": {
+  "label": "Symptom",
+  "canonical": "关节活动受限"
+ },
+ "类风湿结节": {
+  "label": "Symptom",
+  "canonical": "类风湿结节"
+ },
+ "血清类风湿因子": {
+  "label": "Check",
+  "canonical": "血清类风湿因子"
+ },
+ "抗CCP抗体": {
+  "label": "Check",
+  "canonical": "抗CCP抗体"
+ },
+ "红细胞沉降率": {
+  "label": "Check",
+  "canonical": "红细胞沉降率"
+ },
+ "X线检查": {
+  "label": "Check",
+  "canonical": "X线检查"
+ },
+ "物理措施": {
+  "label": "Prevent",
+  "canonical": "物理措施"
+ },
+ "功能锻炼": {
+  "label": "Prevent",
+  "canonical": "功能锻炼"
+ },
+ "骨关节炎": {
+  "label": "Disease",
+  "canonical": "骨关节炎"
+ },
+ "OA": {
+  "label": "Disease",
+  "canonical": "骨关节炎"
+ },
+ "退行性关节病": {
+  "label": "Disease",
+  "canonical": "骨关节炎"
+ },
+ "皮质类固醇": {
+  "label": "Drug",
+  "canonical": "皮质类固醇"
+ },
+ "活动后加重的关节疼痛": {
+  "label": "Symptom",
+  "canonical": "活动后加重的关节疼痛"
+ },
+ "晨僵少于30分钟": {
+  "label": "Symptom",
+  "canonical": "晨僵少于30分钟"
+ },
+ "关节肿胀": {
+  "label": "Symptom",
+  "canonical": "关节肿胀"
+ },
+ "患者教育": {
+  "label": "Prevent",
+  "canonical": "患者教育"
+ },
+ "关节保护策略": {
+  "label": "Prevent",
+  "canonical": "关节保护策略"
+ },
+ "强直性脊柱炎": {
+  "label": "Disease",
+  "canonical": "强直性脊柱炎"
+ },
+ "AS": {
+  "label": "Disease",
+  "canonical": "强直性脊柱炎"
+ },
+ "肿瘤坏死因子抑制剂": {
+  "label": "Drug",
+  "canonical": "肿瘤坏死因子抑制剂"
+ },
+ "IL-17抑制剂": {
+  "label": "Drug",
+  "canonical": "IL-17抑制剂"
+ },
+ "JAK抑制剂": {
+  "label": "Drug",
+  "canonical": "JAK抑制剂"
+ },
+ "夜间腰背痛": {
+  "label": "Symptom",
+  "canonical": "夜间腰背痛"
+ },
+ "晨僵": {
+  "label": "Symptom",
+  "canonical": "晨僵"
+ },
+ "驼背加重": {
+  "label": "Symptom",
+  "canonical": "驼背加重"
+ },
+ "前葡萄膜炎": {
+  "label": "Symptom",
+  "canonical": "前葡萄膜炎"
+ },
+ "主动脉炎": {
+  "label": "Symptom",
+  "canonical": "主动脉炎"
+ },
+ "心脏传导异常": {
+  "label": "Symptom",
+  "canonical": "心脏传导异常"
+ },
+ "骶髂关节炎影像学": {
+  "label": "Check",
+  "canonical": "骶髂关节炎影像学"
+ },
+ "脊柱MRI": {
+  "label": "Check",
+  "canonical": "脊柱MRI"
+ },
+ "物理措施保持关节灵活性": {
+  "label": "Prevent",
+  "canonical": "物理措施保持关节灵活性"
+ },
+ "系统性红斑狼疮": {
+  "label": "Disease",
+  "canonical": "系统性红斑狼疮"
+ },
+ "SLE": {
+  "label": "Disease",
+  "canonical": "系统性红斑狼疮"
+ },
+ "狼疮": {
+  "label": "Disease",
+  "canonical": "系统性红斑狼疮"
+ },
+ "免疫抑制剂": {
+  "label": "Drug",
+  "canonical": "免疫抑制剂"
+ },
+ "多关节痛和关节炎": {
+  "label": "Symptom",
+  "canonical": "多关节痛和关节炎"
+ },
+ "雷诺综合征": {
+  "label": "Symptom",
+  "canonical": "雷诺综合征"
+ },
+ "面颊皮疹": {
+  "label": "Symptom",
+  "canonical": "面颊皮疹"
+ },
+ "胸膜炎": {
+  "label": "Symptom",
+  "canonical": "胸膜炎"
+ },
+ "肾脏受累": {
+  "label": "Symptom",
+  "canonical": "肾脏受累"
+ },
+ "自身免疫性细胞减少": {
+  "label": "Symptom",
+  "canonical": "自身免疫性细胞减少"
+ },
+ "抗核抗体检测": {
+  "label": "Check",
+  "canonical": "抗核抗体检测"
+ },
+ "血清学检查": {
+  "label": "Check",
+  "canonical": "血清学检查"
+ },
+ "临床标准评估": {
+  "label": "Check",
+  "canonical": "临床标准评估"
+ },
+ "干燥综合征": {
+  "label": "Disease",
+  "canonical": "干燥综合征"
+ },
+ "舍格伦综合征": {
+  "label": "Disease",
+  "canonical": "干燥综合征"
+ },
+ "口干": {
+  "label": "Symptom",
+  "canonical": "口干"
+ },
+ "眼干": {
+  "label": "Symptom",
+  "canonical": "眼干"
+ },
+ "其他黏膜干燥": {
+  "label": "Symptom",
+  "canonical": "其他黏膜干燥"
+ },
+ "腺外器官受累": {
+  "label": "Symptom",
+  "canonical": "腺外器官受累"
+ },
+ "眼和口特征性表现": {
+  "label": "Check",
+  "canonical": "眼和口特征性表现"
+ },
+ "自身抗体检测": {
+  "label": "Check",
+  "canonical": "自身抗体检测"
+ },
+ "唇唾液腺组织病理学": {
+  "label": "Check",
+  "canonical": "唇唾液腺组织病理学"
+ },
+ "颈椎病": {
+  "label": "Disease",
+  "canonical": "颈椎病"
+ },
+ "颈椎退行性变": {
+  "label": "Disease",
+  "canonical": "颈椎病"
+ },
+ "肌肉松弛药": {
+  "label": "Drug",
+  "canonical": "肌肉松弛药"
+ },
+ "行走不稳": {
+  "label": "Symptom",
+  "canonical": "行走不稳"
+ },
+ "颈痛": {
+  "label": "Symptom",
+  "canonical": "颈痛"
+ },
+ "颈部活动度下降": {
+  "label": "Symptom",
+  "canonical": "颈部活动度下降"
+ },
+ "上肢放射痛": {
+  "label": "Symptom",
+  "canonical": "上肢放射痛"
+ },
+ "手部麻木无力": {
+  "label": "Symptom",
+  "canonical": "手部麻木无力"
+ },
+ "磁共振成像": {
+  "label": "Check",
+  "canonical": "磁共振成像"
+ },
+ "计算机断层扫描": {
+  "label": "Check",
+  "canonical": "计算机断层扫描"
+ },
+ "脊髓造影": {
+  "label": "Check",
+  "canonical": "脊髓造影"
+ },
+ "腰椎间盘突出": {
+  "label": "Disease",
+  "canonical": "腰椎间盘突出"
+ },
+ "腰椎间盘突出症": {
+  "label": "Disease",
+  "canonical": "腰椎间盘突出"
+ },
+ "腰椎间盘破裂": {
+  "label": "Disease",
+  "canonical": "腰椎间盘突出"
+ },
+ "甲基泼尼松龙": {
+  "label": "Drug",
+  "canonical": "甲基泼尼松龙"
+ },
+ "加巴喷丁": {
+  "label": "Drug",
+  "canonical": "加巴喷丁"
+ },
+ "背部疼痛": {
+  "label": "Symptom",
+  "canonical": "背部疼痛"
+ },
+ "沿神经根分布的放射性疼痛": {
+  "label": "Symptom",
+  "canonical": "沿神经根分布的放射性疼痛"
+ },
+ "咳嗽或打喷嚏时疼痛加重": {
+  "label": "Symptom",
+  "canonical": "咳嗽或打喷嚏时疼痛加重"
+ },
+ "下肢感觉异常": {
+  "label": "Symptom",
+  "canonical": "下肢感觉异常"
+ },
+ "尿潴留或尿失禁": {
+  "label": "Symptom",
+  "canonical": "尿潴留或尿失禁"
+ },
+ "直腿抬高试验": {
+  "label": "Check",
+  "canonical": "直腿抬高试验"
+ },
+ "肌电图": {
+  "label": "Check",
+  "canonical": "肌电图"
+ },
+ "避免长时间卧床": {
+  "label": "Prevent",
+  "canonical": "避免长时间卧床"
+ },
+ "限制重体力活动": {
+  "label": "Prevent",
+  "canonical": "限制重体力活动"
+ },
+ "坚持家庭锻炼": {
+  "label": "Prevent",
+  "canonical": "坚持家庭锻炼"
+ },
+ "带状疱疹": {
+  "label": "Disease",
+  "canonical": "带状疱疹"
+ },
+ "蛇盘疮": {
+  "label": "Disease",
+  "canonical": "带状疱疹"
+ },
+ "缠腰龙": {
+  "label": "Disease",
+  "canonical": "带状疱疹"
+ },
+ "阿昔洛韦": {
+  "label": "Drug",
+  "canonical": "阿昔洛韦"
+ },
+ "泛昔洛韦": {
+  "label": "Drug",
+  "canonical": "泛昔洛韦"
+ },
+ "伐昔洛韦": {
+  "label": "Drug",
+  "canonical": "伐昔洛韦"
+ },
+ "受累皮区撕裂样疼痛": {
+  "label": "Symptom",
+  "canonical": "受累皮区撕裂样疼痛"
+ },
+ "红斑基底上成簇水疱": {
+  "label": "Symptom",
+  "canonical": "红斑基底上成簇水疱"
+ },
+ "单侧分布不越过中线": {
+  "label": "Symptom",
+  "canonical": "单侧分布不越过中线"
+ },
+ "感觉过敏或灼烧感": {
+  "label": "Symptom",
+  "canonical": "感觉过敏或灼烧感"
+ },
+ "耳痛面瘫": {
+  "label": "Symptom",
+  "canonical": "耳痛面瘫"
+ },
+ "眼周水疱": {
+  "label": "Symptom",
+  "canonical": "眼周水疱"
+ },
+ "聚合酶链反应（PCR）": {
+  "label": "Check",
+  "canonical": "聚合酶链反应（PCR）"
+ },
+ "病毒培养": {
+  "label": "Check",
+  "canonical": "病毒培养"
+ },
+ "Tzanck试验": {
+  "label": "Check",
+  "canonical": "Tzanck试验"
+ },
+ "活检抗原检测": {
+  "label": "Check",
+  "canonical": "活检抗原检测"
+ },
+ "接种重组带状疱疹疫苗": {
+  "label": "Prevent",
+  "canonical": "接种重组带状疱疹疫苗"
+ },
+ "50岁以上成人接种": {
+  "label": "Prevent",
+  "canonical": "50岁以上成人接种"
+ },
+ "免疫功能低下成人接种": {
+  "label": "Prevent",
+  "canonical": "免疫功能低下成人接种"
+ },
+ "荨麻疹": {
+  "label": "Disease",
+  "canonical": "荨麻疹"
+ },
+ "风团": {
+  "label": "Disease",
+  "canonical": "荨麻疹"
+ },
+ "风疹块": {
+  "label": "Disease",
+  "canonical": "荨麻疹"
+ },
+ "西替利嗪": {
+  "label": "Drug",
+  "canonical": "西替利嗪"
+ },
+ "非索非那定": {
+  "label": "Drug",
+  "canonical": "非索非那定"
+ },
+ "地氯雷他定": {
+  "label": "Drug",
+  "canonical": "地氯雷他定"
+ },
+ "奥马珠单抗": {
+  "label": "Drug",
+  "canonical": "奥马珠单抗"
+ },
+ "红色隆起风团": {
+  "label": "Symptom",
+  "canonical": "红色隆起风团"
+ },
+ "皮损移行": {
+  "label": "Symptom",
+  "canonical": "皮损移行"
+ },
+ "血管性水肿": {
+  "label": "Symptom",
+  "canonical": "血管性水肿"
+ },
+ "呼吸困难或喘鸣": {
+  "label": "Symptom",
+  "canonical": "呼吸困难或喘鸣"
+ },
+ "皮肤过敏检测": {
+  "label": "Check",
+  "canonical": "皮肤过敏检测"
+ },
+ "皮肤活检": {
+  "label": "Check",
+  "canonical": "皮肤活检"
+ },
+ "停用相关药物或食物": {
+  "label": "Prevent",
+  "canonical": "停用相关药物或食物"
+ },
+ "避免热水刺激和搔抓": {
+  "label": "Prevent",
+  "canonical": "避免热水刺激和搔抓"
+ },
+ "穿宽松衣物": {
+  "label": "Prevent",
+  "canonical": "穿宽松衣物"
+ },
+ "洗冷水澡": {
+  "label": "Prevent",
+  "canonical": "洗冷水澡"
+ },
+ "湿疹": {
+  "label": "Disease",
+  "canonical": "湿疹"
+ },
+ "特应性皮炎": {
+  "label": "Disease",
+  "canonical": "湿疹"
+ },
+ "异位性皮炎": {
+  "label": "Disease",
+  "canonical": "湿疹"
+ },
+ "羟嗪": {
+  "label": "Drug",
+  "canonical": "羟嗪"
+ },
+ "苯海拉明": {
+  "label": "Drug",
+  "canonical": "苯海拉明"
+ },
+ "氯雷他定": {
+  "label": "Drug",
+  "canonical": "氯雷他定"
+ },
+ "多塞平": {
+  "label": "Drug",
+  "canonical": "多塞平"
+ },
+ "剧烈瘙痒": {
+  "label": "Symptom",
+  "canonical": "剧烈瘙痒"
+ },
+ "红斑脱屑斑片": {
+  "label": "Symptom",
+  "canonical": "红斑脱屑斑片"
+ },
+ "苔藓样变": {
+  "label": "Symptom",
+  "canonical": "苔藓样变"
+ },
+ "屈侧分布皮损": {
+  "label": "Symptom",
+  "canonical": "屈侧分布皮损"
+ },
+ "婴儿面部头皮受累": {
+  "label": "Symptom",
+  "canonical": "婴儿面部头皮受累"
+ },
+ "限制洗澡频率和时间": {
+  "label": "Prevent",
+  "canonical": "限制洗澡频率和时间"
+ },
+ "使用保湿霜": {
+  "label": "Prevent",
+  "canonical": "使用保湿霜"
+ },
+ "避免刺激性肥皂": {
+  "label": "Prevent",
+  "canonical": "避免刺激性肥皂"
+ },
+ "减少情绪压力": {
+  "label": "Prevent",
+  "canonical": "减少情绪压力"
+ },
+ "银屑病": {
+  "label": "Disease",
+  "canonical": "银屑病"
+ },
+ "牛皮癣": {
+  "label": "Disease",
+  "canonical": "银屑病"
+ },
+ "卡泊三醇": {
+  "label": "Drug",
+  "canonical": "卡泊三醇"
+ },
+ "阿普米司特": {
+  "label": "Drug",
+  "canonical": "阿普米司特"
+ },
+ "边界清楚的红斑斑块": {
+  "label": "Symptom",
+  "canonical": "边界清楚的红斑斑块"
+ },
+ "银白色鳞屑": {
+  "label": "Symptom",
+  "canonical": "银白色鳞屑"
+ },
+ "头皮及肘膝伸侧受累": {
+  "label": "Symptom",
+  "canonical": "头皮及肘膝伸侧受累"
+ },
+ "指甲受累": {
+  "label": "Symptom",
+  "canonical": "指甲受累"
+ },
+ "关节疼痛": {
+  "label": "Symptom",
+  "canonical": "关节疼痛"
+ },
+ "氢氧化钾湿封片": {
+  "label": "Check",
+  "canonical": "氢氧化钾湿封片"
+ },
+ "体表面积评估": {
+  "label": "Check",
+  "canonical": "体表面积评估"
+ },
+ "避免外伤": {
+  "label": "Prevent",
+  "canonical": "避免外伤"
+ },
+ "避免感染": {
+  "label": "Prevent",
+  "canonical": "避免感染"
+ },
+ "避免诱发药物": {
+  "label": "Prevent",
+  "canonical": "避免诱发药物"
+ },
+ "痤疮": {
+  "label": "Disease",
+  "canonical": "痤疮"
+ },
+ "青春痘": {
+  "label": "Disease",
+  "canonical": "痤疮"
+ },
+ "粉刺": {
+  "label": "Disease",
+  "canonical": "痤疮"
+ },
+ "维A酸": {
+  "label": "Drug",
+  "canonical": "维A酸"
+ },
+ "过氧化苯甲酰": {
+  "label": "Drug",
+  "canonical": "过氧化苯甲酰"
+ },
+ "克林霉素": {
+  "label": "Drug",
+  "canonical": "克林霉素"
+ },
+ "异维A酸": {
+  "label": "Drug",
+  "canonical": "异维A酸"
+ },
+ "曲安奈德": {
+  "label": "Drug",
+  "canonical": "曲安奈德"
+ },
+ "白头粉刺": {
+  "label": "Symptom",
+  "canonical": "白头粉刺"
+ },
+ "黑头粉刺": {
+  "label": "Symptom",
+  "canonical": "黑头粉刺"
+ },
+ "丘疹": {
+  "label": "Symptom",
+  "canonical": "丘疹"
+ },
+ "脓疱": {
+  "label": "Symptom",
+  "canonical": "脓疱"
+ },
+ "结节": {
+  "label": "Symptom",
+  "canonical": "结节"
+ },
+ "囊肿": {
+  "label": "Symptom",
+  "canonical": "囊肿"
+ },
+ "临床检查": {
+  "label": "Check",
+  "canonical": "临床检查"
+ },
+ "严重程度分级": {
+  "label": "Check",
+  "canonical": "严重程度分级"
+ },
+ "激素水平评估": {
+  "label": "Check",
+  "canonical": "激素水平评估"
+ },
+ "避免堵塞毛囊的化妆品和衣物": {
+  "label": "Prevent",
+  "canonical": "避免堵塞毛囊的化妆品和衣物"
+ },
+ "避免高湿度环境": {
+  "label": "Prevent",
+  "canonical": "避免高湿度环境"
+ },
+ "减少高升糖饮食": {
+  "label": "Prevent",
+  "canonical": "减少高升糖饮食"
+ },
+ "减少乳制品摄入": {
+  "label": "Prevent",
+  "canonical": "减少乳制品摄入"
+ },
+ "足癣": {
+  "label": "Disease",
+  "canonical": "足癣"
+ },
+ "脚癣": {
+  "label": "Disease",
+  "canonical": "足癣"
+ },
+ "脚气": {
+  "label": "Disease",
+  "canonical": "足癣"
+ },
+ "伊曲康唑": {
+  "label": "Drug",
+  "canonical": "伊曲康唑"
+ },
+ "特比萘芬": {
+  "label": "Drug",
+  "canonical": "特比萘芬"
+ },
+ "咪康唑": {
+  "label": "Drug",
+  "canonical": "咪康唑"
+ },
+ "趾间浸渍": {
+  "label": "Symptom",
+  "canonical": "趾间浸渍"
+ },
+ "脱屑": {
+  "label": "Symptom",
+  "canonical": "脱屑"
+ },
+ "足底皮肤增厚": {
+  "label": "Symptom",
+  "canonical": "足底皮肤增厚"
+ },
+ "水疱": {
+  "label": "Symptom",
+  "canonical": "水疱"
+ },
+ "糜烂": {
+  "label": "Symptom",
+  "canonical": "糜烂"
+ },
+ "氢氧化钾（KOH）湿片检查": {
+  "label": "Check",
+  "canonical": "氢氧化钾（KOH）湿片检查"
+ },
+ "保持足部干燥": {
+  "label": "Prevent",
+  "canonical": "保持足部干燥"
+ },
+ "穿透气或露趾鞋": {
+  "label": "Prevent",
+  "canonical": "穿透气或露趾鞋"
+ },
+ "勤换袜子": {
+  "label": "Prevent",
+  "canonical": "勤换袜子"
+ },
+ "洗澡后擦干趾间": {
+  "label": "Prevent",
+  "canonical": "洗澡后擦干趾间"
+ },
+ "疥疮": {
+  "label": "Disease",
+  "canonical": "疥疮"
+ },
+ "疥癣": {
+  "label": "Disease",
+  "canonical": "疥疮"
+ },
+ "氯菊酯": {
+  "label": "Drug",
+  "canonical": "氯菊酯"
+ },
+ "伊维菌素": {
+  "label": "Drug",
+  "canonical": "伊维菌素"
+ },
+ "多杀菌素": {
+  "label": "Drug",
+  "canonical": "多杀菌素"
+ },
+ "沉淀硫": {
+  "label": "Drug",
+  "canonical": "沉淀硫"
+ },
+ "剧烈瘙痒且夜间加重": {
+  "label": "Symptom",
+  "canonical": "剧烈瘙痒且夜间加重"
+ },
+ "指缝等处红斑丘疹": {
+  "label": "Symptom",
+  "canonical": "指缝等处红斑丘疹"
+ },
+ "隧道样皮损": {
+  "label": "Symptom",
+  "canonical": "隧道样皮损"
+ },
+ "隧道刮片显微镜检查": {
+  "label": "Check",
+  "canonical": "隧道刮片显微镜检查"
+ },
+ "皮肤镜": {
+  "label": "Check",
+  "canonical": "皮肤镜"
+ },
+ "血清IgE": {
+  "label": "Check",
+  "canonical": "血清IgE"
+ },
+ "嗜酸性粒细胞": {
+  "label": "Check",
+  "canonical": "嗜酸性粒细胞"
+ },
+ "及时治疗患者及密切接触者": {
+  "label": "Prevent",
+  "canonical": "及时治疗患者及密切接触者"
+ },
+ "衣物床品热水洗涤": {
+  "label": "Prevent",
+  "canonical": "衣物床品热水洗涤"
+ },
+ "污染物密封隔离": {
+  "label": "Prevent",
+  "canonical": "污染物密封隔离"
+ },
+ "避免直接接触感染者": {
+  "label": "Prevent",
+  "canonical": "避免直接接触感染者"
+ },
+ "痛经": {
+  "label": "Disease",
+  "canonical": "痛经"
+ },
+ "经痛": {
+  "label": "Disease",
+  "canonical": "痛经"
+ },
+ "雌激素/孕激素避孕药": {
+  "label": "Drug",
+  "canonical": "雌激素/孕激素避孕药"
+ },
+ "地诺孕素": {
+  "label": "Drug",
+  "canonical": "地诺孕素"
+ },
+ "醋酸甲羟孕酮": {
+  "label": "Drug",
+  "canonical": "醋酸甲羟孕酮"
+ },
+ "达那唑": {
+  "label": "Drug",
+  "canonical": "达那唑"
+ },
+ "月经期下腹疼痛": {
+  "label": "Symptom",
+  "canonical": "月经期下腹疼痛"
+ },
+ "疼痛可始于经前1至3天": {
+  "label": "Symptom",
+  "canonical": "疼痛可始于经前1至3天"
+ },
+ "腹泻": {
+  "label": "Symptom",
+  "canonical": "腹泻"
+ },
+ "盆腔检查": {
+  "label": "Check",
+  "canonical": "盆腔检查"
+ },
+ "妊娠试验": {
+  "label": "Check",
+  "canonical": "妊娠试验"
+ },
+ "盆腔超声": {
+  "label": "Check",
+  "canonical": "盆腔超声"
+ },
+ "宫颈分泌物培养": {
+  "label": "Check",
+  "canonical": "宫颈分泌物培养"
+ },
+ "充足休息和睡眠": {
+  "label": "Prevent",
+  "canonical": "充足休息和睡眠"
+ },
+ "下腹部使用加热垫": {
+  "label": "Prevent",
+  "canonical": "下腹部使用加热垫"
+ },
+ "腹部按摩": {
+  "label": "Prevent",
+  "canonical": "腹部按摩"
+ },
+ "多囊卵巢综合征": {
+  "label": "Disease",
+  "canonical": "多囊卵巢综合征"
+ },
+ "多内分泌代谢性卵巢综合征": {
+  "label": "Disease",
+  "canonical": "多囊卵巢综合征"
+ },
+ "激素避孕药": {
+  "label": "Drug",
+  "canonical": "激素避孕药"
+ },
+ "月经不规律": {
+  "label": "Symptom",
+  "canonical": "月经不规律"
+ },
+ "闭经": {
+  "label": "Symptom",
+  "canonical": "闭经"
+ },
+ "多毛": {
+  "label": "Symptom",
+  "canonical": "多毛"
+ },
+ "黑棘皮症": {
+  "label": "Symptom",
+  "canonical": "黑棘皮症"
+ },
+ "血清睾酮": {
+  "label": "Check",
+  "canonical": "血清睾酮"
+ },
+ "促卵泡激素（FSH）": {
+  "label": "Check",
+  "canonical": "促卵泡激素（FSH）"
+ },
+ "催乳素": {
+  "label": "Check",
+  "canonical": "催乳素"
+ },
+ "促甲状腺激素（TSH）": {
+  "label": "Check",
+  "canonical": "促甲状腺激素（TSH）"
+ },
+ "改变生活方式": {
+  "label": "Prevent",
+  "canonical": "改变生活方式"
+ },
+ "筛查糖尿病和心血管危险因素": {
+  "label": "Prevent",
+  "canonical": "筛查糖尿病和心血管危险因素"
+ },
+ "子宫肌瘤": {
+  "label": "Disease",
+  "canonical": "子宫肌瘤"
+ },
+ "子宫平滑肌瘤": {
+  "label": "Disease",
+  "canonical": "子宫肌瘤"
+ },
+ "肌瘤": {
+  "label": "Disease",
+  "canonical": "子宫肌瘤"
+ },
+ "氨甲环酸": {
+  "label": "Drug",
+  "canonical": "氨甲环酸"
+ },
+ "左炔诺孕酮": {
+  "label": "Drug",
+  "canonical": "左炔诺孕酮"
+ },
+ "亮丙瑞林": {
+  "label": "Drug",
+  "canonical": "亮丙瑞林"
+ },
+ "月经量过多": {
+  "label": "Symptom",
+  "canonical": "月经量过多"
+ },
+ "经间期出血": {
+  "label": "Symptom",
+  "canonical": "经间期出血"
+ },
+ "慢性盆腔疼痛或压力": {
+  "label": "Symptom",
+  "canonical": "慢性盆腔疼痛或压力"
+ },
+ "尿频或尿急": {
+  "label": "Symptom",
+  "canonical": "尿频或尿急"
+ },
+ "不孕": {
+  "label": "Symptom",
+  "canonical": "不孕"
+ },
+ "盐水灌注超声": {
+  "label": "Check",
+  "canonical": "盐水灌注超声"
+ },
+ "宫腔镜": {
+  "label": "Check",
+  "canonical": "宫腔镜"
+ },
+ "子宫内膜异位症": {
+  "label": "Disease",
+  "canonical": "子宫内膜异位症"
+ },
+ "内异症": {
+  "label": "Disease",
+  "canonical": "子宫内膜异位症"
+ },
+ "雌孕激素避孕药": {
+  "label": "Drug",
+  "canonical": "雌孕激素避孕药"
+ },
+ "阿那曲唑": {
+  "label": "Drug",
+  "canonical": "阿那曲唑"
+ },
+ "性交痛": {
+  "label": "Symptom",
+  "canonical": "性交痛"
+ },
+ "慢性盆腔痛": {
+  "label": "Symptom",
+  "canonical": "慢性盆腔痛"
+ },
+ "月经间期出血": {
+  "label": "Symptom",
+  "canonical": "月经间期出血"
+ },
+ "排便困难或经期直肠出血": {
+  "label": "Symptom",
+  "canonical": "排便困难或经期直肠出血"
+ },
+ "腹腔镜": {
+  "label": "Check",
+  "canonical": "腹腔镜"
+ },
+ "细菌性阴道病": {
+  "label": "Disease",
+  "canonical": "细菌性阴道病"
+ },
+ "细菌性阴道炎": {
+  "label": "Disease",
+  "canonical": "细菌性阴道病"
+ },
+ "甲硝唑": {
+  "label": "Drug",
+  "canonical": "甲硝唑"
+ },
+ "塞克硝唑": {
+  "label": "Drug",
+  "canonical": "塞克硝唑"
+ },
+ "稀薄黄绿色或灰色分泌物": {
+  "label": "Symptom",
+  "canonical": "稀薄黄绿色或灰色分泌物"
+ },
+ "分泌物有鱼腥味": {
+  "label": "Symptom",
+  "canonical": "分泌物有鱼腥味"
+ },
+ "性交后气味加重": {
+  "label": "Symptom",
+  "canonical": "性交后气味加重"
+ },
+ "月经期气味加重": {
+  "label": "Symptom",
+  "canonical": "月经期气味加重"
+ },
+ "阴道pH值": {
+  "label": "Check",
+  "canonical": "阴道pH值"
+ },
+ "胺试验": {
+  "label": "Check",
+  "canonical": "胺试验"
+ },
+ "盐水湿片线索细胞": {
+  "label": "Check",
+  "canonical": "盐水湿片线索细胞"
+ },
+ "核酸扩增试验（NAAT）": {
+  "label": "Check",
+  "canonical": "核酸扩增试验（NAAT）"
+ },
+ "外阴阴道假丝酵母菌病": {
+  "label": "Disease",
+  "canonical": "外阴阴道假丝酵母菌病"
+ },
+ "念珠菌性阴道炎": {
+  "label": "Disease",
+  "canonical": "外阴阴道假丝酵母菌病"
+ },
+ "霉菌性阴道炎": {
+  "label": "Disease",
+  "canonical": "外阴阴道假丝酵母菌病"
+ },
+ "氟康唑": {
+  "label": "Drug",
+  "canonical": "氟康唑"
+ },
+ "克霉唑": {
+  "label": "Drug",
+  "canonical": "克霉唑"
+ },
+ "布康唑": {
+  "label": "Drug",
+  "canonical": "布康唑"
+ },
+ "艾瑞芬净": {
+  "label": "Drug",
+  "canonical": "艾瑞芬净"
+ },
+ "外阴阴道瘙痒": {
+  "label": "Symptom",
+  "canonical": "外阴阴道瘙痒"
+ },
+ "烧灼感或刺激": {
+  "label": "Symptom",
+  "canonical": "烧灼感或刺激"
+ },
+ "性交困难": {
+  "label": "Symptom",
+  "canonical": "性交困难"
+ },
+ "稠厚白色干酪样分泌物": {
+  "label": "Symptom",
+  "canonical": "稠厚白色干酪样分泌物"
+ },
+ "红斑水肿脱屑": {
+  "label": "Symptom",
+  "canonical": "红斑水肿脱屑"
+ },
+ "湿涂片显微镜检查": {
+  "label": "Check",
+  "canonical": "湿涂片显微镜检查"
+ },
+ "氢氧化钾（KOH）处理": {
+  "label": "Check",
+  "canonical": "氢氧化钾（KOH）处理"
+ },
+ "真菌培养": {
+  "label": "Check",
+  "canonical": "真菌培养"
+ },
+ "保持外阴干燥": {
+  "label": "Prevent",
+  "canonical": "保持外阴干燥"
+ },
+ "穿宽松吸潮的棉质衣物": {
+  "label": "Prevent",
+  "canonical": "穿宽松吸潮的棉质衣物"
+ },
+ "避免湿气过度积聚": {
+  "label": "Prevent",
+  "canonical": "避免湿气过度积聚"
+ },
+ "更年期综合征": {
+  "label": "Disease",
+  "canonical": "更年期综合征"
+ },
+ "围绝经期综合征": {
+  "label": "Disease",
+  "canonical": "更年期综合征"
+ },
+ "绝经综合征": {
+  "label": "Disease",
+  "canonical": "更年期综合征"
+ },
+ "雌激素": {
+  "label": "Drug",
+  "canonical": "雌激素"
+ },
+ "孕激素": {
+  "label": "Drug",
+  "canonical": "孕激素"
+ },
+ "文拉法辛": {
+  "label": "Drug",
+  "canonical": "文拉法辛"
+ },
+ "月经周期改变": {
+  "label": "Symptom",
+  "canonical": "月经周期改变"
+ },
+ "潮热": {
+  "label": "Symptom",
+  "canonical": "潮热"
+ },
+ "阴道干涩": {
+  "label": "Symptom",
+  "canonical": "阴道干涩"
+ },
+ "情绪变化": {
+  "label": "Symptom",
+  "canonical": "情绪变化"
+ },
+ "月经史": {
+  "label": "Check",
+  "canonical": "月经史"
+ },
+ "卵泡刺激素（FSH）": {
+  "label": "Check",
+  "canonical": "卵泡刺激素（FSH）"
+ },
+ "认知行为疗法": {
+  "label": "Prevent",
+  "canonical": "认知行为疗法"
+ },
+ "临床催眠": {
+  "label": "Prevent",
+  "canonical": "临床催眠"
+ },
+ "使用阴道润滑剂和保湿剂": {
+  "label": "Prevent",
+  "canonical": "使用阴道润滑剂和保湿剂"
+ },
+ "手足口病": {
+  "label": "Disease",
+  "canonical": "手足口病"
+ },
+ "口咽部疼痛": {
+  "label": "Symptom",
+  "canonical": "口咽部疼痛"
+ },
+ "口腔黏膜水疱": {
+  "label": "Symptom",
+  "canonical": "口腔黏膜水疱"
+ },
+ "手掌足底水疱": {
+  "label": "Symptom",
+  "canonical": "手掌足底水疱"
+ },
+ "肛周会阴皮疹": {
+  "label": "Symptom",
+  "canonical": "肛周会阴皮疹"
+ },
+ "拒绝进食": {
+  "label": "Symptom",
+  "canonical": "拒绝进食"
+ },
+ "注意手部卫生": {
+  "label": "Prevent",
+  "canonical": "注意手部卫生"
+ },
+ "避免接触开放性皮肤病变": {
+  "label": "Prevent",
+  "canonical": "避免接触开放性皮肤病变"
+ },
+ "避免接触口腔分泌物": {
+  "label": "Prevent",
+  "canonical": "避免接触口腔分泌物"
+ },
+ "接种EV-A71疫苗": {
+  "label": "Prevent",
+  "canonical": "接种EV-A71疫苗"
+ },
+ "水痘": {
+  "label": "Disease",
+  "canonical": "水痘"
+ },
+ "水花": {
+  "label": "Disease",
+  "canonical": "水痘"
+ },
+ "轻微头痛": {
+  "label": "Symptom",
+  "canonical": "轻微头痛"
+ },
+ "中度发热": {
+  "label": "Symptom",
+  "canonical": "中度发热"
+ },
+ "不适感": {
+  "label": "Symptom",
+  "canonical": "不适感"
+ },
+ "斑疹丘疹水疱": {
+  "label": "Symptom",
+  "canonical": "斑疹丘疹水疱"
+ },
+ "皮疹分批出现": {
+  "label": "Symptom",
+  "canonical": "皮疹分批出现"
+ },
+ "病毒DNA聚合酶链反应（PCR）": {
+  "label": "Check",
+  "canonical": "病毒DNA聚合酶链反应（PCR）"
+ },
+ "Tzanck涂片": {
+  "label": "Check",
+  "canonical": "Tzanck涂片"
+ },
+ "接种水痘疫苗": {
+  "label": "Prevent",
+  "canonical": "接种水痘疫苗"
+ },
+ "暴露后注射水痘-带状疱疹免疫球蛋白": {
+  "label": "Prevent",
+  "canonical": "暴露后注射水痘-带状疱疹免疫球蛋白"
+ },
+ "待皮损结痂后再返校或复工": {
+  "label": "Prevent",
+  "canonical": "待皮损结痂后再返校或复工"
+ },
+ "麻疹": {
+  "label": "Disease",
+  "canonical": "麻疹"
+ },
+ "痧子": {
+  "label": "Disease",
+  "canonical": "麻疹"
+ },
+ "维生素A": {
+  "label": "Drug",
+  "canonical": "维生素A"
+ },
+ "干咳": {
+  "label": "Symptom",
+  "canonical": "干咳"
+ },
+ "睑结膜炎": {
+  "label": "Symptom",
+  "canonical": "睑结膜炎"
+ },
+ "科氏斑": {
+  "label": "Symptom",
+  "canonical": "科氏斑"
+ },
+ "斑丘疹": {
+  "label": "Symptom",
+  "canonical": "斑丘疹"
+ },
+ "逆转录聚合酶链反应（RT-PCR）": {
+  "label": "Check",
+  "canonical": "逆转录聚合酶链反应（RT-PCR）"
+ },
+ "血清学检测": {
+  "label": "Check",
+  "canonical": "血清学检测"
+ },
+ "接种MMR疫苗": {
+  "label": "Prevent",
+  "canonical": "接种MMR疫苗"
+ },
+ "暴露后3天内接种疫苗": {
+  "label": "Prevent",
+  "canonical": "暴露后3天内接种疫苗"
+ },
+ "暴露后6天内注射免疫球蛋白": {
+  "label": "Prevent",
+  "canonical": "暴露后6天内注射免疫球蛋白"
+ },
+ "流行性腮腺炎": {
+  "label": "Disease",
+  "canonical": "流行性腮腺炎"
+ },
+ "痄腮": {
+  "label": "Disease",
+  "canonical": "流行性腮腺炎"
+ },
+ "流腮": {
+  "label": "Disease",
+  "canonical": "流行性腮腺炎"
+ },
+ "腮腺肿胀疼痛": {
+  "label": "Symptom",
+  "canonical": "腮腺肿胀疼痛"
+ },
+ "咀嚼或吞咽时疼痛": {
+  "label": "Symptom",
+  "canonical": "咀嚼或吞咽时疼痛"
+ },
+ "下颌部肿胀": {
+  "label": "Symptom",
+  "canonical": "下颌部肿胀"
+ },
+ "接种疫苗": {
+  "label": "Prevent",
+  "canonical": "接种疫苗"
+ },
+ "隔离患者直至腺体肿胀消退": {
+  "label": "Prevent",
+  "canonical": "隔离患者直至腺体肿胀消退"
+ },
+ "小儿腹泻": {
+  "label": "Disease",
+  "canonical": "小儿腹泻"
+ },
+ "儿童腹泻": {
+  "label": "Disease",
+  "canonical": "小儿腹泻"
+ },
+ "大便次数增多": {
+  "label": "Symptom",
+  "canonical": "大便次数增多"
+ },
+ "粪便稀薄": {
+  "label": "Symptom",
+  "canonical": "粪便稀薄"
+ },
+ "大便带血": {
+  "label": "Symptom",
+  "canonical": "大便带血"
+ },
+ "脱水评估": {
+  "label": "Check",
+  "canonical": "脱水评估"
+ },
+ "热性惊厥": {
+  "label": "Disease",
+  "canonical": "热性惊厥"
+ },
+ "高热惊厥": {
+  "label": "Disease",
+  "canonical": "热性惊厥"
+ },
+ "劳拉西泮": {
+  "label": "Drug",
+  "canonical": "劳拉西泮"
+ },
+ "磷苯妥英钠": {
+  "label": "Drug",
+  "canonical": "磷苯妥英钠"
+ },
+ "地西泮": {
+  "label": "Drug",
+  "canonical": "地西泮"
+ },
+ "咪达唑仑": {
+  "label": "Drug",
+  "canonical": "咪达唑仑"
+ },
+ "全身性阵挛": {
+  "label": "Symptom",
+  "canonical": "全身性阵挛"
+ },
+ "肌张力低下与强直交替": {
+  "label": "Symptom",
+  "canonical": "肌张力低下与强直交替"
+ },
+ "发作后嗜睡": {
+  "label": "Symptom",
+  "canonical": "发作后嗜睡"
+ },
+ "意识混乱或躁动": {
+  "label": "Symptom",
+  "canonical": "意识混乱或躁动"
+ },
+ "发作持续数分钟": {
+  "label": "Symptom",
+  "canonical": "发作持续数分钟"
+ },
+ "脑脊液检查": {
+  "label": "Check",
+  "canonical": "脑脊液检查"
+ },
+ "血培养与尿培养": {
+  "label": "Check",
+  "canonical": "血培养与尿培养"
+ },
+ "脑电图（EEG）": {
+  "label": "Check",
+  "canonical": "脑电图（EEG）"
+ },
+ "脑部MRI": {
+  "label": "Check",
+  "canonical": "脑部MRI"
+ },
+ "复发性患儿可备地西泮直肠凝胶": {
+  "label": "Prevent",
+  "canonical": "复发性患儿可备地西泮直肠凝胶"
+ },
+ "发热初期使用退热药未证实可预防复发": {
+  "label": "Prevent",
+  "canonical": "发热初期使用退热药未证实可预防复发"
+ },
+ "结膜炎": {
+  "label": "Disease",
+  "canonical": "结膜炎"
+ },
+ "红眼病": {
+  "label": "Disease",
+  "canonical": "结膜炎"
+ },
+ "抗组胺药": {
+  "label": "Drug",
+  "canonical": "抗组胺药"
+ },
+ "肥大细胞稳定剂": {
+  "label": "Drug",
+  "canonical": "肥大细胞稳定剂"
+ },
+ "眼痒或烧灼感": {
+  "label": "Symptom",
+  "canonical": "眼痒或烧灼感"
+ },
+ "分泌物增多": {
+  "label": "Symptom",
+  "canonical": "分泌物增多"
+ },
+ "结膜血管弥漫性扩张": {
+  "label": "Symptom",
+  "canonical": "结膜血管弥漫性扩张"
+ },
+ "晨起眼皮结痂": {
+  "label": "Symptom",
+  "canonical": "晨起眼皮结痂"
+ },
+ "畏光或异物感": {
+  "label": "Symptom",
+  "canonical": "畏光或异物感"
+ },
+ "眼部检查": {
+  "label": "Check",
+  "canonical": "眼部检查"
+ },
+ "裂隙灯检查": {
+  "label": "Check",
+  "canonical": "裂隙灯检查"
+ },
+ "荧光素染色": {
+  "label": "Check",
+  "canonical": "荧光素染色"
+ },
+ "眼压测量": {
+  "label": "Check",
+  "canonical": "眼压测量"
+ },
+ "病原学培养": {
+  "label": "Check",
+  "canonical": "病原学培养"
+ },
+ "勤洗手": {
+  "label": "Prevent",
+  "canonical": "勤洗手"
+ },
+ "避免触摸未感染的眼睛": {
+  "label": "Prevent",
+  "canonical": "避免触摸未感染的眼睛"
+ },
+ "避免共用毛巾或枕头": {
+  "label": "Prevent",
+  "canonical": "避免共用毛巾或枕头"
+ },
+ "避免在泳池游泳": {
+  "label": "Prevent",
+  "canonical": "避免在泳池游泳"
+ },
+ "干眼症": {
+  "label": "Disease",
+  "canonical": "干眼症"
+ },
+ "干眼": {
+  "label": "Disease",
+  "canonical": "干眼症"
+ },
+ "角结膜干燥症": {
+  "label": "Disease",
+  "canonical": "干眼症"
+ },
+ "利菲特司特": {
+  "label": "Drug",
+  "canonical": "利菲特司特"
+ },
+ "伐尼克兰": {
+  "label": "Drug",
+  "canonical": "伐尼克兰"
+ },
+ "全氟己基辛烷": {
+  "label": "Drug",
+  "canonical": "全氟己基辛烷"
+ },
+ "自体血清": {
+  "label": "Drug",
+  "canonical": "自体血清"
+ },
+ "烧灼感": {
+  "label": "Symptom",
+  "canonical": "烧灼感"
+ },
+ "砂砾感或异物感": {
+  "label": "Symptom",
+  "canonical": "砂砾感或异物感"
+ },
+ "眼部刺痛或疲劳": {
+  "label": "Symptom",
+  "canonical": "眼部刺痛或疲劳"
+ },
+ "波动性视力模糊": {
+  "label": "Symptom",
+  "canonical": "波动性视力模糊"
+ },
+ "大量流泪": {
+  "label": "Symptom",
+  "canonical": "大量流泪"
+ },
+ "泪液分泌试验（Schirmer）": {
+  "label": "Check",
+  "canonical": "泪液分泌试验（Schirmer）"
+ },
+ "泪膜破裂时间": {
+  "label": "Check",
+  "canonical": "泪膜破裂时间"
+ },
+ "眼表染色": {
+  "label": "Check",
+  "canonical": "眼表染色"
+ },
+ "唇腺活检": {
+  "label": "Check",
+  "canonical": "唇腺活检"
+ },
+ "保持水分充足": {
+  "label": "Prevent",
+  "canonical": "保持水分充足"
+ },
+ "使用加湿器": {
+  "label": "Prevent",
+  "canonical": "使用加湿器"
+ },
+ "避免干燥和有风的环境": {
+  "label": "Prevent",
+  "canonical": "避免干燥和有风的环境"
+ },
+ "戒烟和避免被动吸烟": {
+  "label": "Prevent",
+  "canonical": "戒烟和避免被动吸烟"
+ },
+ "白内障": {
+  "label": "Disease",
+  "canonical": "白内障"
+ },
+ "老年性白内障": {
+  "label": "Disease",
+  "canonical": "白内障"
+ },
+ "对比度降低": {
+  "label": "Symptom",
+  "canonical": "对比度降低"
+ },
+ "眩光": {
+  "label": "Symptom",
+  "canonical": "眩光"
+ },
+ "需更强照明": {
+  "label": "Symptom",
+  "canonical": "需更强照明"
+ },
+ "无痛性视物模糊": {
+  "label": "Symptom",
+  "canonical": "无痛性视物模糊"
+ },
+ "单眼复视": {
+  "label": "Symptom",
+  "canonical": "单眼复视"
+ },
+ "近视力暂时提高": {
+  "label": "Symptom",
+  "canonical": "近视力暂时提高"
+ },
+ "眼底镜检查": {
+  "label": "Check",
+  "canonical": "眼底镜检查"
+ },
+ "扩瞳检查": {
+  "label": "Check",
+  "canonical": "扩瞳检查"
+ },
+ "红光反射检查": {
+  "label": "Check",
+  "canonical": "红光反射检查"
+ },
+ "佩戴防紫外线眼镜": {
+  "label": "Prevent",
+  "canonical": "佩戴防紫外线眼镜"
+ },
+ "减少酒精和烟草": {
+  "label": "Prevent",
+  "canonical": "减少酒精和烟草"
+ },
+ "避免全身应用糖皮质激素": {
+  "label": "Prevent",
+  "canonical": "避免全身应用糖皮质激素"
+ },
+ "青光眼": {
+  "label": "Disease",
+  "canonical": "青光眼"
+ },
+ "绿风内障": {
+  "label": "Disease",
+  "canonical": "青光眼"
+ },
+ "视神经损伤": {
+  "label": "Symptom",
+  "canonical": "视神经损伤"
+ },
+ "异常视盘": {
+  "label": "Symptom",
+  "canonical": "异常视盘"
+ },
+ "特征性视野缺损": {
+  "label": "Symptom",
+  "canonical": "特征性视野缺损"
+ },
+ "眼压升高": {
+  "label": "Symptom",
+  "canonical": "眼压升高"
+ },
+ "视盘检查": {
+  "label": "Check",
+  "canonical": "视盘检查"
+ },
+ "视野检查": {
+  "label": "Check",
+  "canonical": "视野检查"
+ },
+ "光学相干断层扫描（OCT）": {
+  "label": "Check",
+  "canonical": "光学相干断层扫描（OCT）"
+ },
+ "前房角镜检查": {
+  "label": "Check",
+  "canonical": "前房角镜检查"
+ },
+ "40岁以上每1至2年眼科检查": {
+  "label": "Prevent",
+  "canonical": "40岁以上每1至2年眼科检查"
+ },
+ "高危人群定期筛查": {
+  "label": "Prevent",
+  "canonical": "高危人群定期筛查"
+ },
+ "眼压超过30mmHg时预防性降眼压": {
+  "label": "Prevent",
+  "canonical": "眼压超过30mmHg时预防性降眼压"
  }
 }

@@ -179,8 +179,36 @@
 - 修复：不补造数据；审计如实显示缺口，另出统计说明。
 - 结果：逐病通过 60%，来源登记 100/109、加权权威分 0.791、题库回归 377/377。
 
+### 15. 2026-12-07 构建上下文 2GB 导致镜像构建失败
+
+- 时间：10:00
+- 操作：`docker compose up -d --build`
+- 报错原文：`failed to solve: Unavailable: error reading from server: EOF`
+- 根因：`_tmp` 未加入 `.dockerignore`，其中 1.9GB Ollama 安装包与 63MB Edge 缓存被打进构建上下文；叠加 C: 仅剩 6.9GB，Docker 后端崩溃。
+- 修复：`.dockerignore` 增加 `_tmp`；删除安装包；用户把 Docker 虚拟盘迁到 D:。
+- 结果：构建上下文降到 KB 级，构建恢复正常。
+
+### 16. 2026-12-07 宿主 Ollama 不识别模型（manifest 含容器绝对路径）
+
+- 时间：10:20
+- 操作：把 `medqa-rag_ollama_models` 卷里的模型复制到 `C:\Users\YIFAN\.ollama\models` 后启动 Ollama
+- 报错原文：`level=WARN msg="bad manifest" ... error="The system cannot find the path specified."`；`GET /api/tags` 返回空
+- 根因：manifest 的 layer 带 `"from":"/Users/ollama/.ollama/models/blobs/..."`，Windows 上该路径不存在；重新 pull 仍会带回同一字段。
+- 修复：改用独立容器 `medqa_ollama`（`ollama/ollama`，映射 11435）承载模型，容器内 `ollama create` 重建 manifest；应用配置改为 `http://host.docker.internal:11435`。
+- 结果：`/api/tags` 正常，`available=true`，向量索引重建 `indexed=1276`。
+
+### 17. 2026-12-07 向量索引被清空
+
+- 时间：10:15
+- 操作：`GET /admin/embed/status`
+- 报错原文：`{"available": false, "indexed": 0}`
+- 根因：节点从 127 增长到 1276 后，`build_index` 判定数量不一致先 `DELETE FROM embeddings`，随后 Ollama 不可用导致重建失败，表被清空。
+- 修复：恢复 Ollama 后 `build_index(force=True)` 重建。
+- 结果：`indexed=1276`，语义检索恢复正常（`头晕眼花 -> 头晕 0.757`）。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
+- 2026-12-07 Docker 虚拟盘已迁到 D 盘；向量模型由容器 `medqa_ollama` 提供，宿主机端口 11435（Windows 版 Ollama 占 11434）。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

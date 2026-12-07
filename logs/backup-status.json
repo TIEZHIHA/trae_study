@@ -1,14 +1,14 @@
 {
-  "time": "2026-12-04 17:04:13",
-  "files": 66,
+  "time": "2026-12-07 10:32:44",
+  "files": 67,
   "snapshot": {
-    "question_bank": 36,
-    "nodes": 127,
-    "edges": 128
+    "question_bank": 378,
+    "nodes": 1276,
+    "edges": 1597
   },
   "hits": 0,
   "hit_details": [],
   "dry_run": true,
-  "package": "backup-20261204-170413.tar.gz",
+  "package": "backup-20261207-103244.tar.gz",
   "status": "dry_run"
 }

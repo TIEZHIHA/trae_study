@@ -5,97 +5,353 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>药物库 · 医药知识图谱问答</title>
 <style>
-  :root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--muted:#6b7a90;--line:#e3e9f2;--accent:#185fa5;--warn:#b45309;--ok:#0f766e}
+  :root{
+    --ink:#0b2a3d;          /* 主文字：深海墨蓝 */
+    --ink-soft:#4a6472;
+    --paper:#f5f8f7;        /* 页面底色：药房白纸 */
+    --card:#ffffff;
+    --line:#dbe6e3;
+    --line-strong:#c3d4d0;
+    --jade:#0e7c6b;         /* 主强调：药房绿 */
+    --jade-dark:#0a5f52;
+    --jade-wash:#e8f3f0;
+    --clay:#b45309;         /* 待补状态：陶土黄 */
+    --clay-wash:#fdf3e6;
+    --mono:"Consolas","SFMono-Regular",monospace;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-  header{background:var(--accent);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-  header h1{margin:0;font-size:18px;font-weight:600}
-  header p{margin:4px 0 0;opacity:.85;font-size:13px}
-  header a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.5);padding:4px 10px;border-radius:99px;margin-left:8px}
-  main{max-width:1120px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px}
-  @media(max-width:900px){main{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-  .card h2{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.3px}
-  .kpi{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
-  .kpi b{display:block;font-size:22px;line-height:1.2}
-  .kpi span{color:var(--muted);font-size:12px}
-  input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-weight:500}
-  tbody tr{cursor:pointer}
-  tbody tr:hover{background:#eff5fc}
-  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px}
-  .tag.ok{background:#e6f4f1;color:var(--ok)}
-  .tag.warn{background:#fdf1e3;color:var(--warn)}
-  .muted{color:var(--muted);font-size:12px}
-  .scroll{max-height:620px;overflow:auto}
-  .field{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
-  .field span:first-child{color:var(--muted)}
-  a.src{color:var(--accent);word-break:break-all}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:14px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  a{color:var(--jade-dark)}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    background:var(--ink);color:#eaf3f1;
+    padding:14px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .seal{
+    width:38px;height:38px;flex:none;border-radius:10px;
+    background:var(--jade);color:#fff;display:grid;place-items:center;
+    font:600 20px/1 "Songti SC","SimSun",serif;letter-spacing:0;
+  }
+  .brand h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.5px}
+  .brand p{margin:1px 0 0;font-size:12px;color:#a8c3bd;letter-spacing:.3px}
+  .topmeta{
+    margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    font-size:12.5px;color:#bcd2cd;
+  }
+  .topmeta b{color:#fff;font:600 15px/1 var(--mono);letter-spacing:.2px}
+  .topnav{display:flex;gap:6px}
+  .topnav a{
+    color:#d8e7e3;text-decoration:none;font-size:13px;
+    padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.22);
+  }
+  .topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.1);outline:none}
+
+  /* ---------- 主体 ---------- */
+  .layout{
+    max-width:1180px;margin:0 auto;padding:22px 20px 48px;
+    display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:start;
+  }
+  @media(max-width:920px){
+    .layout{grid-template-columns:1fr;padding:16px 14px 40px}
+  }
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:11px;letter-spacing:.18em;color:var(--jade-dark);
+    text-transform:uppercase;font-weight:600;margin:0 0 4px;
+  }
+  .panel-head h2{margin:0;font-size:16px;font-weight:600;letter-spacing:.3px}
+
+  /* 检索 */
+  .search-wrap{padding:14px 18px 12px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+  .field{position:relative}
+  .field input{
+    width:100%;padding:11px 46px 11px 14px;border:1.5px solid var(--line-strong);
+    border-radius:9px;font:inherit;color:var(--ink);background:#fbfdfc;transition:border-color .15s, box-shadow .15s;
+  }
+  .field input::placeholder{color:#93a8a3}
+  .field input:focus{
+    outline:none;border-color:var(--jade);box-shadow:0 0 0 3px rgba(14,124,107,.13);background:#fff;
+  }
+  .keyhint{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    font:11px/1 var(--mono);color:#8aa39e;border:1px solid var(--line);border-radius:5px;
+    padding:4px 6px;background:#fff;pointer-events:none;
+  }
+  .result-meta{padding:10px 18px 8px;font-size:12.5px;color:var(--ink-soft)}
+  .result-meta b{font:600 13px/1 var(--mono);color:var(--ink)}
+
+  /* 列表 */
+  .drug-list{list-style:none;margin:0;padding:0 6px 8px}
+  .drug-row{
+    display:grid;grid-template-columns:minmax(0,1fr) 72px 84px;
+    align-items:center;gap:10px;width:100%;
+    padding:11px 12px;border:0;border-bottom:1px solid #eef4f2;
+    background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+    border-radius:7px;position:relative;transition:background .12s;
+  }
+  .drug-row:last-child{border-bottom:0}
+  .drug-row::before{
+    content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;
+    border-radius:3px;background:transparent;transition:background .12s;
+  }
+  .drug-row:hover,.drug-row:focus-visible{background:#f3f9f7;outline:none}
+  .drug-row:hover::before,.drug-row:focus-visible::before,.drug-row[aria-current="true"]::before{background:var(--jade)}
+  .drug-row[aria-current="true"]{background:var(--jade-wash)}
+  .drug-name{font-size:14.5px;font-weight:500;letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .drug-sub{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+  .count{font:13px/1 var(--mono);color:var(--ink-soft);text-align:right}
+  .count em{font-style:normal;font-size:10.5px;color:#8aa39e;margin-left:2px}
+  .state{font-size:12px;text-align:right;white-space:nowrap}
+  .state::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+  .state.has{color:var(--jade-dark)}
+  .state.has::before{background:var(--jade)}
+  .state.none{color:var(--clay)}
+  .state.none::before{background:#e3b27b}
+
+  .empty{padding:36px 18px;text-align:center;color:var(--ink-soft);font-size:13px}
+
+  /* ---------- 药签（详情） ---------- */
+  .label-card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;min-height:280px;
+    box-shadow:0 1px 0 rgba(11,42,61,.03);
+  }
+  .label-top{
+    background:var(--ink);color:#fff;padding:18px 20px 16px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    position:relative;
+  }
+  /* 药签撕口 */
+  .label-top::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:7px;
+    background:
+      radial-gradient(circle at 6px -1px, transparent 6px, var(--card) 6.8px) 0 0/14px 8px repeat-x;
+  }
+  .label-top .eyebrow{color:#8fc4b9;margin-bottom:3px}
+  .drug-title{margin:0;font:600 22px/1.25 "Songti SC","SimSun",serif;letter-spacing:.6px}
+  .drug-title small{display:block;font:400 11.5px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#a8c3bd;letter-spacing:.2px;margin-top:4px}
+  /* 来源等级印章 */
+  .stamp{
+    flex:none;transform:rotate(7deg);border:1.5px solid #7fc0b2;color:#b8e2d7;
+    border-radius:7px;padding:5px 9px;text-align:center;line-height:1.2;
+    font:600 12px/1.2 "Songti SC","SimSun",serif;letter-spacing:.1em;
+    opacity:.95;animation:stampIn .24s ease-out both;
+  }
+  @keyframes stampIn{
+    from{transform:rotate(14deg) scale(1.18);opacity:0}
+    to{transform:rotate(7deg) scale(1);opacity:.95}
+  }
+  .stamp span{display:block;font:9px/1.4 var(--mono);letter-spacing:.08em;color:#8fc4b9}
+
+  .label-body{padding:18px 20px 20px}
+  .label-hint{margin:0;color:var(--ink-soft);font-size:13px}
+  .kv{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;margin:0}
+  .kv dt{color:var(--ink-soft);font-size:12.5px;padding-top:1px}
+  .kv dd{margin:0;font-size:13.5px;line-height:1.7;word-break:break-word}
+  .kv dd.num{font-family:var(--mono);font-size:12.5px}
+  .rule{height:1px;background:var(--line);margin:14px 0}
+  .source-note{
+    margin-top:16px;padding:12px 14px;border:1px dashed var(--line-strong);
+    border-radius:9px;background:#fbfdfc;font-size:12px;color:var(--ink-soft);
+  }
+  .source-note .row{display:flex;gap:8px;margin:3px 0}
+  .source-note .k{flex:none;width:62px;color:#8aa39e}
+  .source-note a{word-break:break-all;font-family:var(--mono);font-size:11.5px}
+
+  .panel-foot{
+    padding:12px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-soft);
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>药物库</h1>
-    <p>按名称检索药品 · 查看说明书原文与权威来源 · 关联疾病</p>
-  </div>
-  <div><a href="/">智能问答</a><a href="/audit">数据审计</a></div>
-</header>
-<main>
-  <section class="card">
-    <div class="kpi" id="kpi"></div>
-    <input id="q" placeholder="输入药品名或关键字，如 阿莫西林 / 他汀" oninput="load()" />
-    <div class="scroll">
-      <table>
-        <thead><tr><th>药品</th><th>关联疾病</th><th>说明书</th></tr></thead>
-        <tbody id="rows"><tr><td colspan="3" class="muted">加载中…</td></tr></tbody>
-      </table>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true">药</div>
+    <div>
+      <h1>药物库</h1>
+      <p>说明书 · 规格用量 · 权威来源</p>
     </div>
+  </div>
+  <div class="topmeta">
+    <span><b id="mTotal">—</b> 种药品</span>
+    <span><b id="mLabel">—</b> 份说明书</span>
+    <span>覆盖 <b id="mCov">—</b></span>
+  </div>
+  <nav class="topnav">
+    <a href="/">智能问答</a>
+    <a href="/audit">数据审计</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-label="药品检索">
+    <div class="panel-head">
+      <p class="eyebrow">Formulary / 药品目录</p>
+      <h2>按名称检索</h2>
+    </div>
+    <div class="search-wrap">
+      <div class="field">
+        <input id="q" type="search" autocomplete="off"
+               placeholder="输入药品名或关键字，如 阿莫西林、他汀" aria-label="搜索药品" />
+        <span class="keyhint">/</span>
+      </div>
+    </div>
+    <p class="result-meta" id="meta">正在载入药品目录…</p>
+    <ul class="drug-list" id="list"></ul>
+    <div class="panel-foot">说明书仅作原文展示，不构成用药建议；剂量调整请遵医嘱。</div>
   </section>
-  <section class="card" id="detail">
-    <h2>说明书详情</h2>
-    <p class="muted">点击左侧药品查看。未收录说明书的药品会如实提示「暂无数据」，不会编造。</p>
-  </section>
+
+  <aside class="label-card" id="detail" aria-live="polite">
+    <div class="label-top">
+      <div>
+        <p class="eyebrow">Drug Label / 药签</p>
+        <h2 class="drug-title">说明书详情<small>从左侧选择一种药品</small></h2>
+      </div>
+    </div>
+    <div class="label-body">
+      <p class="label-hint">点击左侧药品，查看规格、用法用量、适应症与来源。未收录说明书的药品会如实提示「暂无数据」。</p>
+    </div>
+  </aside>
 </main>
+
 <script>
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function j(u){const r=await fetch(u);return r.ok?r.json():{error:r.status}}
-let timer=null;
-function load(){
-  clearTimeout(timer);
-  timer=setTimeout(async()=>{
-    const q=encodeURIComponent(document.getElementById("q").value.trim());
-    const d=await j("/api/drugs?q="+q+"&limit=300");
-    if(d.error){document.getElementById("rows").innerHTML=`<tr><td colspan="3" class="muted">加载失败 ${d.error}</td></tr>`;return}
-    const pct=(d.coverage*100).toFixed(0)+"%";
-    document.getElementById("kpi").innerHTML=
-      `<div><b>${d.total}</b><span>药品总数</span></div>
-       <div><b>${d.with_label}</b><span>已收录说明书</span></div>
-       <div><b>${pct}</b><span>说明书覆盖率</span></div>`;
-    document.getElementById("rows").innerHTML=(d.items||[]).map(it=>`<tr onclick="show('${esc(it.name).replace(/'/g,"\\'")}')">
-      <td>${esc(it.name)}</td><td>${it.diseases}</td>
-      <td>${it.has_label?'<span class="tag ok">有</span>':'<span class="tag warn">无</span>'}</td></tr>`).join("")
-      ||`<tr><td colspan="3" class="muted">未找到匹配药品</td></tr>`;
-  },180);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+async function j(u){ const r = await fetch(u); return r.ok ? r.json() : {error:r.status}; }
+
+const listEl = document.getElementById("list");
+const metaEl = document.getElementById("meta");
+const qEl = document.getElementById("q");
+let timer = null;
+let current = "";
+
+function renderKPI(d){
+  document.getElementById("mTotal").textContent = d.total;
+  document.getElementById("mLabel").textContent = d.with_label;
+  document.getElementById("mCov").textContent = Math.round(d.coverage * 100) + "%";
 }
+
+function row(it){
+  const has = it.has_label > 0;
+  return `<li>
+    <button class="drug-row" data-name="${esc(it.name)}" ${it.name === current ? 'aria-current="true"' : ""}>
+      <span>
+        <span class="drug-name">${esc(it.name)}</span>
+        ${it.alias ? `<span class="drug-sub">别名：${esc(it.alias)}</span>` : ""}
+      </span>
+      <span class="count">${it.diseases}<em>疾病</em></span>
+      <span class="state ${has ? "has" : "none"}">${has ? "有说明书" : "待补"}</span>
+    </button>
+  </li>`;
+}
+
+async function load(){
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const q = qEl.value.trim();
+    const d = await j("/api/drugs?q=" + encodeURIComponent(q) + "&limit=300");
+    if (d.error){
+      metaEl.textContent = `药品目录加载失败（${d.error}），请刷新重试`;
+      listEl.innerHTML = "";
+      return;
+    }
+    renderKPI(d);
+    metaEl.innerHTML = q
+      ? `匹配 <b>${d.items.length}</b> 种药品 · 关键字「${esc(q)}」`
+      : `共 <b>${d.total}</b> 种药品，按关联疾病数排序`;
+    listEl.innerHTML = d.items.length
+      ? d.items.map(row).join("")
+      : `<li class="empty">没有匹配「${esc(q)}」的药品。<br>试试更短的关键字，比如「霉素」。</li>`;
+  }, 160);
+}
+
 async function show(name){
-  const box=document.getElementById("detail");
-  box.innerHTML=`<h2>说明书详情</h2><p class="muted">加载中…</p>`;
-  const d=await j("/admin/drug/"+encodeURIComponent(name));
-  if(!d.found){
-    box.innerHTML=`<h2>${esc(name)}</h2><p class="muted">${esc(d.reason||"暂无说明书数据")}</p>`;
+  current = name;
+  document.querySelectorAll(".drug-row").forEach(b =>
+    b.setAttribute("aria-current", b.dataset.name === name ? "true" : "false"));
+
+  const box = document.getElementById("detail");
+  box.innerHTML = `<div class="label-top"><div>
+      <p class="eyebrow">Drug Label / 药签</p>
+      <h2 class="drug-title">${esc(name)}<small>正在读取说明书…</small></h2>
+    </div></div>
+    <div class="label-body"><p class="label-hint">加载中…</p></div>`;
+
+  const d = await j("/admin/drug/" + encodeURIComponent(name));
+  if (!d.found){
+    box.innerHTML = `<div class="label-top"><div>
+        <p class="eyebrow">Drug Label / 药签</p>
+        <h2 class="drug-title">${esc(name)}<small>说明书未收录</small></h2>
+      </div></div>
+      <div class="label-body">
+        <p class="label-hint">${esc(d.reason || "暂无该药品的说明书数据。")}</p>
+        <div class="source-note">
+          <div class="row"><span class="k">说明</span><span>系统只展示已核验的原文，不补造批准文号或用法用量。</span></div>
+        </div>
+      </div>`;
     return;
   }
-  const f=d.fields||{};
-  box.innerHTML=`<h2>${esc(d.drug)}</h2>`+
-    Object.entries(f).map(([k,v])=>`<div class="field"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")+
-    `<div class="field"><span>来源</span><span>${esc(d.source||"—")}</span></div>
-     <div class="field"><span>来源等级</span><span>${esc(d.source_level||"—")}</span></div>
-     <div class="field"><span>来源链接</span><span>${d.source_url?`<a class="src" href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source_url)}</a>`:"—"}</span></div>
-     <div class="field"><span>收录时间</span><span>${esc(d.retrieved_at||"—")}</span></div>`;
+
+  const f = d.fields || {};
+  const order = ["规格","用法用量","适应症","批准文号","生产企业","不良反应","禁忌","注意事项","相互作用","贮藏","有效期"];
+  const items = order.filter(k => f[k]).map(k =>
+    `<dt>${esc(k)}</dt><dd class="${k === "规格" || k === "批准文号" ? "num" : ""}">${esc(f[k])}</dd>`);
+  const extra = Object.keys(f).filter(k => !order.includes(k)).map(k =>
+    `<dt>${esc(k)}</dt><dd>${esc(f[k])}</dd>`);
+
+  const level = (d.source_level || "").toUpperCase();
+  const stamp = level
+    ? `<div class="stamp">${esc(level)} 级<span>SOURCE</span></div>` : "";
+
+  box.innerHTML = `
+    <div class="label-top">
+      <div>
+        <p class="eyebrow">Drug Label / 药签</p>
+        <h2 class="drug-title">${esc(d.drug)}<small>说明书原文 · 仅作展示</small></h2>
+      </div>
+      ${stamp}
+    </div>
+    <div class="label-body">
+      <dl class="kv">${items.join("")}${extra.join("")}</dl>
+      <div class="rule"></div>
+      <div class="source-note">
+        <div class="row"><span class="k">来源</span><span>${esc(d.source || "未标注")}</span></div>
+        ${d.source_url ? `<div class="row"><span class="k">原文链接</span><a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source_url)}</a></div>` : ""}
+        <div class="row"><span class="k">收录时间</span><span>${esc(d.retrieved_at || "—")}</span></div>
+      </div>
+    </div>`;
 }
+
+listEl.addEventListener("click", e => {
+  const btn = e.target.closest(".drug-row");
+  if (btn) show(btn.dataset.name);
+});
+
+qEl.addEventListener("input", load);
+qEl.addEventListener("keydown", e => {
+  if (e.key === "Escape") { qEl.value = ""; load(); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== qEl) {
+    e.preventDefault(); qEl.focus();
+  }
+});
+
 load();
 </script>
 </body>

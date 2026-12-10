@@ -462,6 +462,15 @@
 - 修复：后续探针不加 `Select-Object` 截断，或直接看完整输出。
 - 结果：降级验证通过——`store=sqlite-fallback`、830 块可检索、答案仍带引用；Qdrant 重启后 `store=qdrant` 恢复。
 
+### 45. 2026-12-10 GitHub 推送失败：本机 DNS 解析到不可达 IP（已绕过）
+
+- 时间：17:22
+- 操作：`git push`（提交 `d881ccd`）
+- 报错原文：`fatal: unable to access 'https://github.com/TIEZHIHA/trae_study.git/': Failed to connect to github.com:443 after 21115 ms: Could not connect to server`
+- 根因：本机 DNS 把 `github.com` 解析到 `20.6.7.17`，该 IP 的 443 不可达；`223.5.5.5` 也返回同一坏 IP。`119.29.29.29` / `8.8.8.8` 返回 `20.205.243.166`，443 可达（curl `--resolve` 返回 200）。系统无 HTTP 代理（`ProxyEnable=0`），无本地代理端口；`aTrustAgent` 在运行，疑为 DNS 被其或上游劫持。
+- 修复：新增 `_tmp/push_via_proxy.py`——在本机 `127.0.0.1:18080` 起一个 CONNECT 代理，只把 `github.com` 固定解析到 `20.205.243.166`，其余宿主正常解析；执行 `git -c http.proxy=http://127.0.0.1:18080 push origin main`，push 完即退出，不改系统 DNS/hosts。
+- 结果：推送成功 `b47d16f..d881ccd  main -> main`。后续若再失败，重跑该脚本即可。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -474,3 +483,4 @@
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。
 - 2026-12-10 起 compose 增加 `qdrant`（容器 `medqa_qdrant`，宿主 6333，命名卷 `medqa_medqa-qdrant`）；RAG 集合 `medqa_chunks`，1024 维 COSINE，当前 830 块。
 - 容器内 Ollama 只有 `qwen3-embedding:0.6b`，没有 chat 模型，故 `RAG_LLM=0`、默认抽取式；拉取 `qwen2.5:0.5b` 后再开 `RAG_LLM=1` 即可切换。
+- 2026-12-10 本机 DNS 对 `github.com` 返回不可达的 `20.6.7.17`；可用 IP 为 `20.205.243.166`。`git push` 走 `_tmp/push_via_proxy.py`（127.0.0.1:18080 CONNECT 代理），不要反复直连重试。

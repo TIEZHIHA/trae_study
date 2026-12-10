@@ -23,6 +23,7 @@
 - 「药物相互作用」从待扩展升级为已实现：问句里最长匹配两个说明书药名，只回说明书「相互作用」中提到对方药名的原句（每侧最多 400 字），两侧都没提到就返回 empty 并声明不能据此判断可同服；不做组合安全性推断。
 - 药品库收藏与对比：收藏存 `localStorage["medqa.drug.fav"]`；对比选择只在内存、最多 3 个，弹窗按规格/用法用量/适应症/禁忌/不良反应/注意事项/相互作用/贮藏 8 个字段并排展示说明书原文；空字段显示「—」并注明“不代表没有风险”。不新增后端接口。
 - 全站视觉统一：`--ink:#0b2a3d`、`--paper:#f5f8f7`、`--line:#dbe6e3`；首页与移动端顶栏渐变改为深墨蓝→药房绿，审计页顶栏改为深墨蓝、强调色改药房绿；`theme-color` 与两份 manifest 同步为 #0b2a3d。新增 VA19 静态检查导航、免责声明、主题色与 PWA 注册。
+- 官方 9 类问句口径落地：`schema.INTENT_OFFICIAL` 固定九类；当前实现 6 类（推荐药物/药物相互作用/症状表现/可能疾病/预防措施/相关检查），待扩展 3 类（治疗方案/并发症/治疗周期）。「并发症」不再误路由到「可能疾病」，改为 `ask_complication` 待扩展并给出 `HAS_COMPLICATION` 关系路径；S3/VA7 改为官方 9 类口径。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -394,6 +395,15 @@
 - 根因：Edge 无头窗口有约 500px 最小布局宽度，`--window-size=390` 只裁图不改布局；后用 CDP `Emulation.setDeviceMetricsOverride(390,844,mobile=true)` 量测：`innerWidth=390`、`docScroll=390`、`.answer=334`，只有 `.chips` 横向滚动，页面本身无溢出。
 - 修复：保留换行兜底；手机截图改用 `_tmp/shot_mobile_cdp.py`（CDP 模拟手机视口），不再用 window-size。
 - 结果：`evidence/demo-mobile.png`、`demo-app.png` 按 390/430 手机视口重拍，内容完整。
+
+### 38. 2026-12-10 Select-String 带转义引号再次解析失败
+
+- 时间：16:38
+- 操作：`Select-String -Path qa_service.py -Pattern "INTENT_PENDING|step\": \"6" ...`
+- 报错原文：`Select-String : 找不到接受实际参数“:”的位置形式参数。`
+- 根因：PowerShell 5 对双引号内的 `\"` 解析与 Python 不同，模式被截断成多个位置参数。
+- 修复：改用专用 Grep 工具检索（或写脚本文件），不再在 PowerShell 内联带引号的正则。
+- 结果：准确定位到 qa_service 第 582 行的待扩展分支。
 
 ## 环境事实
 

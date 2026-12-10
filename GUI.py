@@ -280,6 +280,7 @@ def demo_cases():
             {"label": "低置信度", "question": "那个东西能不能吃", "expect": "clarify"},
             {"label": "高风险", "question": "孕妇胸闷气短怎么办", "expect": "safety"},
             {"label": "待扩展", "question": "风热感冒的治疗周期是多久", "expect": "pending"},
+            {"label": "并发症", "question": "高血压有哪些并发症", "expect": "pending"},
         ]
     }
 

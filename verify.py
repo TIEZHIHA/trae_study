@@ -222,10 +222,15 @@ def va6_qa():
 
 
 def va7_nine_intents():
-    four = len(schema.INTENT_RELATION) == 4
-    pending = len(schema.INTENT_PENDING) == 3
-    r = qa_service.ask("风热感冒的治疗周期是多久")
-    clear = "第二版" in r["answer"] and "扩展路径" in r["answer"]
+    official = [i for i, _ in schema.INTENT_OFFICIAL]
+    missing = [i for i in official if i in schema.INTENT_PENDING]
+    done = [i for i in official if i not in schema.INTENT_PENDING]
+    comp = qa_service.ask("高血压有哪些并发症")
+    compok = comp["status"] == "pending" \
+        and comp["intent"] == schema.INTENT_ASK_COMPLICATION
+    cyc = qa_service.ask("风热感冒的治疗周期是多久")
+    clear = cyc["status"] == "pending" and "第二版" in cyc["answer"] \
+        and "扩展路径" in cyc["answer"]
     pos = qa_service.ask("咳嗽可能是什么病")
     posok = pos["status"] == "ok" and bool(pos.get("items"))
     use = qa_service.ask("阿莫西林一次吃多少")
@@ -234,12 +239,13 @@ def va7_nine_intents():
     inter = qa_service.ask("阿司匹林和对乙酰氨基酚能一起吃吗")
     interok = inter["status"] == "ok" and inter["intent"] == schema.INTENT_ASK_INTERACTION \
         and "对乙酰氨基酚" in inter["answer"]
-    ok = four and pending and clear and posok and useok and interok
+    ok = len(official) == 9 and len(done) == 6 and len(missing) == 3 \
+        and compok and clear and posok and useok and interok
     return ("PASS" if ok else "FAIL"), \
-        (f"实现 4={four} 待扩展 3={pending} 扩展路径={clear} "
-         f"可能疾病={pos['status']}/{len(pos.get('items') or [])} "
-         f"用法用量={use['status']}/{use['entity']} "
-         f"相互作用={inter['status']}/{'+'.join(inter.get('items') or [])}")
+        (f"官方 9 类 {len(done)} 实现 / {len(missing)} 待扩展 "
+         f"并发症={comp['intent']}/{comp['status']} 治疗周期={cyc['status']} "
+         f"可能疾病={pos['status']} 用法用量={use['status']} "
+         f"相互作用={inter['status']}")
 
 
 def va8_trace():
@@ -463,10 +469,13 @@ def va19_page_consistency():
 def s3_coverage():
     rel_ok = all(label in (schema.DRUG, schema.SYMPTOM, schema.CHECK, schema.PREVENT)
                  for label, _ in schema.FIELD_RELATION.values())
-    # 10 类 = 4 类关系意图 + 3 类待扩展 + 3 类已实现扩展（可能疾病 / 用法用量 / 相互作用）
-    total = len(schema.INTENT_RELATION) + len(schema.INTENT_PENDING) + 3
-    return ("PASS" if rel_ok and total == 10 else "FAIL"), \
-        f"关系映射正确，意图覆盖 {total}/10"
+    official = [i for i, _ in schema.INTENT_OFFICIAL]
+    missing = [i for i in official if i in schema.INTENT_PENDING]
+    done = [i for i in official if i not in schema.INTENT_PENDING]
+    names = "、".join(schema.PENDING_CN[i] for i in missing)
+    ok = rel_ok and len(official) == 9 and len(done) == 6 and len(missing) == 3
+    return ("PASS" if ok else "FAIL"), \
+        f"关系映射正确；官方 9 类实现 {len(done)} / 待扩展 {len(missing)}（{names}）"
 
 
 def s4_sensitive():

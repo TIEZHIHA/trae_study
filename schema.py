@@ -49,12 +49,32 @@ INTENT_ASK_POSSIBLE_DISEASE = "ask_possible_disease"
 INTENT_ASK_USAGE = "ask_usage"
 # 药物相互作用：两个药品 -> 说明书「相互作用」原文（只回提到对方药名的句子）
 INTENT_ASK_INTERACTION = "ask_interaction"
+# 官方 9 类中尚未实现的三类，统一走「待扩展 + 扩展路径」
+INTENT_ASK_TREATMENT_PLAN = "ask_treatment_plan"
+INTENT_ASK_COMPLICATION = "ask_complication"
+INTENT_ASK_CYCLE = "ask_cycle"
+# 方案原文之外的额外扩展
+INTENT_ASK_SYMPTOM_DESC = "ask_symptom_desc"
+
+# 官方方案 A 的 9 类问句（治疗 3 + 症状 3 + 检查预防 3）
+INTENT_OFFICIAL = [
+    (INTENT_ASK_DRUG, "推荐药物"),
+    (INTENT_ASK_TREATMENT_PLAN, "治疗方案"),
+    (INTENT_ASK_INTERACTION, "药物相互作用"),
+    (INTENT_ASK_SYMPTOM, "症状表现"),
+    (INTENT_ASK_COMPLICATION, "并发症"),
+    (INTENT_ASK_POSSIBLE_DISEASE, "可能疾病"),
+    (INTENT_ASK_PREVENT, "预防措施"),
+    (INTENT_ASK_CHECK, "相关检查"),
+    (INTENT_ASK_CYCLE, "治疗周期"),
+]
 
 # 待扩展意图（给出扩展路径，不静默缺失）
 INTENT_PENDING = {
-    "ask_treatment_plan": "需疾病节点新增 plan 属性",
-    "ask_cycle": "需疾病节点新增 cycle 属性",
-    "ask_symptom_desc": "需症状节点新增 desc / severity 属性",
+    INTENT_ASK_TREATMENT_PLAN: "需疾病节点新增 plan 属性（真实治疗方案来源）",
+    INTENT_ASK_COMPLICATION: "需新增 Disease-[:HAS_COMPLICATION]->Disease 关系",
+    INTENT_ASK_CYCLE: "需疾病节点新增 cycle 属性（真实疗程来源）",
+    INTENT_ASK_SYMPTOM_DESC: "需症状节点新增 desc / severity 属性",
 }
 
 # 意图 -> 关系（第一版 4 类）
@@ -84,7 +104,8 @@ INTENT_RULES = [
 # 第二版扩展意图的识别关键词：命中后明确回复“待扩展 + 扩展路径”，不硬凑答案
 PENDING_RULES = [
     ("ask_interaction", ["相互作用", "一起吃", "同服", "能一起用", "冲突"]),
-    ("ask_possible_disease", ["可能是什么病", "会得什么病", "并发症", "会不会是"]),
+    ("ask_possible_disease", ["可能是什么病", "会得什么病", "会不会是"]),
+    ("ask_complication", ["并发症", "合并症", "会引起哪些病"]),
     ("ask_treatment_plan", ["治疗方案", "怎么治疗", "如何治疗", "治疗办法"]),
     ("ask_cycle", ["治疗周期", "多久能好", "要治多久", "疗程"]),
     ("ask_symptom_desc", ["症状描述", "具体表现是什么样", "严重程度"]),
@@ -160,6 +181,7 @@ MSG_INTERACTION_EMPTY = ("说明书原文中没有直接提到「{a}」与「{b}
 PENDING_CN = {
     "ask_interaction": "药物相互作用",
     "ask_treatment_plan": "治疗方案",
+    "ask_complication": "并发症",
     "ask_cycle": "治疗周期",
     "ask_symptom_desc": "症状细化说明",
 }

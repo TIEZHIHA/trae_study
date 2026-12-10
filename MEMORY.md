@@ -337,6 +337,15 @@
 - 修复：等 `--wait` 完成、`docker exec` 确认接口正常后重跑 selfcheck，不修改代码。
 - 结果：重跑 **94/100**，D6-6 为「11 条符合预期」。
 
+### 32. 2026-12-10 Edge `--headless=new` 截图静默失败
+
+- 时间：15:09–15:13
+- 操作：`msedge.exe --headless=new ... --screenshot=evidence\demo-web.png "http://127.0.0.1:8000/?q=..."`
+- 现象：进程 exit=0，只输出 `libpng warning: iCCP`，目标 PNG 未更新；改用 ASCII 临时路径仍无文件；命令还会挂住不退出。
+- 根因：本机 Edge 版本的 `--headless=new` 在截图模式下不落盘且不退出；并非中文路径或服务问题。
+- 修复：改用 classic `--headless`，先输出到 `%TEMP%` 的 ASCII 路径，再用 `Copy-Item` 覆盖 `evidence/demo-*.png`。
+- 结果：三张截图正常生成（demo-web 224KB / demo-mobile 61KB / demo-app 66KB），页面显示「用法用量」答案与 0.95 的实体置信度。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。

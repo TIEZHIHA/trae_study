@@ -544,6 +544,10 @@ loadStats();
   if (params.get("mode") === "symptom") setMode("symptom");
   if (initQ){ qEl.value = initQ; search(); }
 })();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>

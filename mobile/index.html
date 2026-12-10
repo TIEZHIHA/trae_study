@@ -173,6 +173,9 @@ function render(d){
 }
 $("send").onclick = ask;
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 health(); cases(); setInterval(health, 30000);
 const preset = new URLSearchParams(location.search).get("q");
 if (preset){ $("q").value = preset; ask(); }

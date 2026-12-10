@@ -221,11 +221,15 @@ def va6_qa():
 
 def va7_nine_intents():
     four = len(schema.INTENT_RELATION) == 4
-    five = len(schema.INTENT_PENDING) == 5
+    pending = len(schema.INTENT_PENDING) == 4
     r = qa_service.ask("风热感冒和板蓝根一起吃会冲突吗")
     clear = "第二版" in r["answer"] and "扩展路径" in r["answer"]
-    ok = four and five and clear
-    return ("PASS" if ok else "FAIL"), f"实现 4={four} 待扩展 5={five} 扩展路径={clear}"
+    pos = qa_service.ask("咳嗽可能是什么病")
+    posok = pos["status"] == "ok" and bool(pos.get("items"))
+    ok = four and pending and clear and posok
+    return ("PASS" if ok else "FAIL"), \
+        (f"实现 4={four} 待扩展 4={pending} 扩展路径={clear} "
+         f"可能疾病={pos['status']}/{len(pos.get('items') or [])}")
 
 
 def va8_trace():
@@ -327,6 +331,23 @@ def va15_context():
         f"首轮={first['status']} 追问={follow['status']} 沿用实体={follow['entity']}"
 
 
+def d6_pwa():
+    """PWA 可安装性：manifest + 图标 + Service Worker + 页面注册。"""
+    base = config.BASE_DIR
+    manifest = json.loads((base / "web" / "manifest.json").read_text(encoding="utf-8"))
+    sw = base / "web" / "sw.js"
+    idx = (base / "web" / "index.html").read_text(encoding="utf-8")
+    mob = (base / "mobile" / "index.html").read_text(encoding="utf-8")
+    icons = all((base / "web" / "icons" / n).exists()
+                for n in ("icon-192.png", "icon-512.png"))
+    sw_ok = sw.exists() and "addEventListener(\"fetch\"" in sw.read_text(encoding="utf-8")
+    reg_ok = "serviceWorker.register" in idx and "serviceWorker.register" in mob
+    ok = (manifest.get("display") == "standalone" and bool(manifest.get("start_url"))
+          and icons and sw_ok and reg_ok)
+    return ("PASS" if ok else "FAIL"), \
+        f"manifest={manifest.get('display')} 图标={icons} SW={sw_ok} 注册={reg_ok}"
+
+
 def va16_feedback():
     """答案反馈回流：写入、帮助率与高频「没帮助」问题统计。"""
     conn = sqlite3.connect(":memory:")
@@ -371,7 +392,8 @@ def s2_backup_scope():
 def s3_coverage():
     rel_ok = all(label in (schema.DRUG, schema.SYMPTOM, schema.CHECK, schema.PREVENT)
                  for label, _ in schema.FIELD_RELATION.values())
-    total = len(schema.INTENT_RELATION) + len(schema.INTENT_PENDING)
+    # 9 类 = 4 类关系意图 + 4 类待扩展 + 1 类已实现的「可能疾病」
+    total = len(schema.INTENT_RELATION) + len(schema.INTENT_PENDING) + 1
     return ("PASS" if rel_ok and total == 9 else "FAIL"), \
         f"关系映射正确，意图覆盖 {total}/9"
 
@@ -421,6 +443,7 @@ def main():
         ("VA14", "搜索联想", va14_suggest),
         ("VA15", "多轮指代", va15_context),
         ("VA16", "答案反馈回流", va16_feedback),
+        ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),
         ("S3", "关系与意图覆盖", s3_coverage),

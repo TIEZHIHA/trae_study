@@ -16,11 +16,12 @@ import time
 import config
 import storage
 from schema import (
-    INTENT_ASK_DRUG, INTENT_ASK_PREVENT, INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM,
+    INTENT_ASK_DRUG, INTENT_ASK_POSSIBLE_DISEASE, INTENT_ASK_PREVENT,
+    INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM,
     INTENT_CN, INTENT_PENDING, INTENT_RELATION, INTENT_RULES, MSG_CLARIFY, MSG_EMPTY,
-    MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_SAFETY, PENDING_CN, PENDING_RULES, REL_CN,
-    RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO, SOLUTION_PREVENT,
-    TEMPLATES, CAUTION_NOTE,
+    MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_POSSIBLE_DISEASE, MSG_SAFETY, PENDING_CN,
+    PENDING_RULES, REL_CN, RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO,
+    SOLUTION_PREVENT, TEMPLATES, CAUTION_NOTE,
     TRIAGE_DEPARTMENTS, TRIAGE_DISCLAIMER, TRIAGE_RED_KEYWORDS,
 )
 from segment import build_dict, pick_disease
@@ -199,6 +200,55 @@ def _answer_solution(question, symptom, ner_conf, intent_conf, timings, t0, trac
                    confidence_meta=meta)
 
 
+def _answer_possible_disease(question, symptom, ner_conf, intent_conf, timings, t0, trace, meta):
+    """可能疾病：症状 -> 疾病反向关联，按疾病记录的症状数排序，不做诊断。"""
+    t = time.perf_counter()
+    rows = storage.diseases_by_symptom(symptom)
+    timings["query"] = round((time.perf_counter() - t) * 1000, 2)
+    trace.append({"step": "4.route", "relation": "HAS_SYMPTOM(reverse)"})
+    query = {
+        "engine": "sqlite",
+        "sql": "SELECT src_name FROM edges WHERE rel='HAS_SYMPTOM' "
+               "AND dst_label='Symptom' AND dst_name=?",
+        "params": ["Symptom", symptom],
+        "cypher": "MATCH (d:Disease)-[:HAS_SYMPTOM]->(s:Symptom {name:$symptom}) "
+                  "RETURN d.name, d.source",
+        "rows": len(rows),
+    }
+    if not rows:
+        return _finish(question, symptom, INTENT_ASK_POSSIBLE_DISEASE, "empty",
+                       MSG_EMPTY_SOLUTION.format(entity=symptom),
+                       ner_conf, intent_conf, timings, "图谱无结果", t0,
+                       trace=trace, query=query, confidence_meta=meta)
+
+    ranked = []
+    for r in rows:
+        total = len(_rel_names(r["disease"], "HAS_SYMPTOM"))
+        ranked.append((r["disease"], total, r.get("source", "")))
+    ranked.sort(key=lambda x: (-x[1], x[0]))
+    top = ranked[:6]
+
+    items = "；".join(f"{i}) {d}（记录 {total} 个症状）"
+                     for i, (d, total, _) in enumerate(top, 1))
+    answer = MSG_POSSIBLE_DISEASE.format(entity=symptom, count=len(rows), items=items)
+
+    evidence = []
+    for d, _total, src in top:
+        m = storage.disease_meta(d)
+        evidence.append({
+            "path": f"({d}:Disease)-[:HAS_SYMPTOM]->({symptom}:Symptom)",
+            "source": src or m.get("来源", ""),
+            "source_url": m.get("来源链接", ""),
+            "source_level": m.get("来源等级", ""),
+        })
+    names = [x[0] for x in top]
+    trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
+    return _finish(question, symptom, INTENT_ASK_POSSIBLE_DISEASE, "ok", answer,
+                   ner_conf, intent_conf, timings, "命中", t0,
+                   evidence=evidence, items=names, trace=trace, query=query,
+                   confidence_meta=meta)
+
+
 def _model_entity(question, model):
     """模型实体识别 + 词典校验（不认识的实体一律丢弃）。"""
     if not model:
@@ -315,6 +365,22 @@ def ask(question, context=None):
             q, entity, intent, "safety",
             MSG_SAFETY + f"（触发词：{risk}）",
             ner_conf, intent_conf, timings, f"高风险:{risk}", t0,
+            trace=trace, confidence_meta={"ner_source": ner_source,
+                                          "intent_source": intent_source},
+        )
+
+    # ---- 4b. 可能疾病：症状 -> 疾病反向关联（第五类问句已实现，不做诊断）
+    if intent == INTENT_ASK_POSSIBLE_DISEASE:
+        if symptom and not entity:
+            return _answer_possible_disease(
+                q, symptom, ner_conf, intent_conf, timings, t0, trace,
+                {"ner_source": ner_source, "intent_source": intent_source},
+            )
+        return _finish(
+            q, entity, intent, "empty",
+            f"图谱暂未收录「{entity or '该实体'}」的并发症或可能疾病关系；"
+            "如果你问的是某个症状可能对应哪些疾病，可以说“咳嗽可能是什么病”。",
+            ner_conf, intent_conf, timings, "图谱无该关系", t0,
             trace=trace, confidence_meta={"ner_source": ner_source,
                                           "intent_source": intent_source},
         )

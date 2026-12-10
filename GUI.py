@@ -225,6 +225,12 @@ def mobile_manifest():
                   "application/manifest+json")
 
 
+@app.get("/sw.js")
+def service_worker():
+    """PWA Service Worker 必须从根路径提供，作用域才能覆盖 / 与 /mobile。"""
+    return _serve(config.BASE_DIR / "web" / "sw.js", "application/javascript")
+
+
 @app.get("/icons/{name}")
 def icons(name: str):
     if "/" in name or "\\" in name or ".." in name:
@@ -266,6 +272,7 @@ def demo_cases():
             {"label": "正常·检查", "question": "高血压需要做什么检查", "expect": "ok"},
             {"label": "正常·预防", "question": "怎么预防2型糖尿病", "expect": "ok"},
             {"label": "症状应对", "question": "咳嗽怎么办", "expect": "ok"},
+            {"label": "可能疾病", "question": "咳嗽可能是什么病", "expect": "ok"},
             # 急性胃炎语料刻意不含“检查”小节，用来演示“空结果不编造”
             {"label": "空结果", "question": "急性胃炎需要做什么检查", "expect": "empty"},
             {"label": "低置信度", "question": "那个东西能不能吃", "expect": "clarify"},

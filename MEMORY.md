@@ -16,6 +16,8 @@
 - 搜索联想（`/api/suggest`）选中实体后直接进档案页：疾病/症状→`/lookup`，药品→`/drugs?q=`；因为裸疾病名在问答里会走澄清分支。
 - 多轮上下文只在“本轮无实体 + 问句含指代词（它/这个/那/还）”时沿用上一轮 entity，避免污染新话题。
 - 答案反馈（`/api/feedback`）写入 `qa_feedback`，按问题聚合“没帮助”次数与纠错说明，页面侧栏直接展示知识缺口；药物相互作用暂不做，因为图谱没有 Drug–Drug 数据，拒绝编造。
+- PWA 用单文件 `web/sw.js`（壳缓存 + 动态接口直连网络），从根路径注册以覆盖 `/` 与 `/mobile`；manifest/图标沿用既有资产。
+- 「可能是什么病」从待扩展升级为已实现：症状 → `HAS_SYMPTOM` 反向边 → 按疾病记录的症状数排序，答案显式声明“图谱关联，不是诊断”。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -270,6 +272,33 @@
 - 根因：问答主链路要求“实体 + 意图”，裸疾病名没有意图关键词，模型意图置信度低，按设计走澄清。
 - 修复：联想选中后按标签直接跳档案页（疾病/症状→`/lookup`，药品→`/drugs?q=`）；`drugs.html` 增加 `?q=` 直达。
 - 结果：浏览器实测联想、历史记录、多轮指代、复制答案均通过。
+
+### 25. 2026-12-10 内联 Python 再被 PowerShell 截断
+
+- 时间：14:12
+- 操作：`docker exec medqa_app python -c "import storage; ... 中文 SQL ..."`
+- 报错原文：`SyntaxError: unterminated string literal (detected at line 1)`
+- 根因：PowerShell 5 对内联双引号中的单引号与中文 SQL 转义不稳定，语句被提前截断。
+- 修复：改为 Write 生成 `_tmp/inspect_db.py`，设 `PYTHONPATH` 后运行。
+- 结果：确认图谱只有 HAS_SYMPTOM / NEED_CHECK / HAS_DRUG / PREVENTS 四类边，无 Drug–Drug 数据。
+
+### 26. 2026-12-10 Docker 引擎未启动
+
+- 时间：14:20
+- 操作：`docker compose up -d --wait`
+- 报错原文：`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; ... The system cannot find the file specified.`
+- 根因：机器重启后 `com.docker.service` 处于 Stopped，Docker Desktop 未随登录启动；当前会话无管理员权限，`Start-Service com.docker.service` 被拒绝（无法打开服务）。
+- 修复尝试：`Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"` 启动桌面端；UAC/服务权限限制下未起。
+- 结果：V1 容器健康记 FAIL，V3/V7 SKIP；其余 25 项 PASS。需用户手动启动 Docker Desktop 后复验。
+
+### 27. 2026-12-10 Start-Process 数组路径报错
+
+- 时间：14:19
+- 操作：`$p = @("...Docker Desktop.exe", ...) | Where-Object { Test-Path $_ }; Start-Process $p[0]`
+- 报错原文：`Start-Process : 由于出现以下错误，无法运行此命令: The system cannot find the file specified。`
+- 根因：PowerShell 5 下数组取值与 Start-Process 参数绑定异常（同路径 `Test-Path` 为 True）。
+- 修复：改为显式 `Start-Process -FilePath "C:\Program Files\Docker\Docker\Docker Desktop.exe"`。
+- 结果：不再报文件不存在，但受服务权限限制引擎仍未就绪。
 
 ## 环境事实
 

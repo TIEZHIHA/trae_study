@@ -43,11 +43,12 @@ INTENT_ASK_CHECK = "ask_check"
 INTENT_ASK_PREVENT = "ask_prevent"
 # 症状驱动：输入症状 -> 可能疾病 -> 用药 / 护理（图谱中为反向查询）
 INTENT_ASK_SOLUTION = "ask_solution"
+# 可能疾病：症状 -> 疾病反向查询，按疾病记录的症状数排序（第五类已实现）
+INTENT_ASK_POSSIBLE_DISEASE = "ask_possible_disease"
 
 # 待扩展意图（给出扩展路径，不静默缺失）
 INTENT_PENDING = {
     "ask_interaction": "需新增 Drug-Drug 关系与禁忌属性",
-    "ask_possible_disease": "需 Symptom -> Disease 反向查询与多跳路径",
     "ask_treatment_plan": "需疾病节点新增 plan 属性",
     "ask_cycle": "需疾病节点新增 cycle 属性",
     "ask_symptom_desc": "需症状节点新增 desc / severity 属性",
@@ -133,11 +134,12 @@ MSG_CLARIFY = "没能准确识别您问的疾病或症状，请补充具体名�
 MSG_SAFETY = "该问题涉及较高健康风险，建议立即前往医院就诊或拨打急救电话，本系统不做自行用药建议。"
 MSG_PENDING = "「{intent_cn}」属于第二版扩展能力，当前版本暂未开放。扩展路径：{path}。"
 MSG_EMPTY_SOLUTION = "知识图谱中暂无与症状「{entity}」关联的疾病记录，暂不提供推测性回答，建议就医确认。"
+MSG_POSSIBLE_DISEASE = ("「{entity}」在图谱中与 {count} 种疾病存在症状关联，按疾病记录的症状数排序：{items}。"
+                        "这只是图谱关联，不是诊断；症状持续、加重或出现红旗表现请及时就医。")
 
 # 待扩展意图的中文名
 PENDING_CN = {
     "ask_interaction": "药物相互作用",
-    "ask_possible_disease": "可能疾病",
     "ask_treatment_plan": "治疗方案",
     "ask_cycle": "治疗周期",
     "ask_symptom_desc": "症状细化说明",
@@ -150,6 +152,7 @@ INTENT_CN = {
     "ask_check": "检查咨询",
     "ask_prevent": "预防咨询",
     "ask_solution": "症状应对",
+    "ask_possible_disease": "可能疾病",
     **PENDING_CN,
 }
 

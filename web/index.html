@@ -725,6 +725,11 @@ $("backupBtn").addEventListener("click", runBackup);
 $("syncBtn").addEventListener("click", syncKb);
 
 /* ---------------- 初始化 ---------------- */
+// PWA：注册离线壳，可添加到主屏
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+
 (async function init(){
   renderHistory();
   await loadHealth();

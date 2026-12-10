@@ -360,6 +360,10 @@ document.addEventListener("keydown", e => {
   if (q) qEl.value = q;
   load();
 })();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>

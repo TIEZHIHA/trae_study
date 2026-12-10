@@ -22,6 +22,7 @@
 - 说明书全字段导入：`_tmp/import_labels_full.py` 把 `_tmp/labels/labelA.csv`、`labelC.csv` 的规格/用法用量/适应症/不良反应/禁忌/注意事项/相互作用/贮藏/有效期写入 `drug_labels`，宿主机与容器各执行一次；CSV 中 7 行全字段为空，直接跳过，不补假值。
 - 「药物相互作用」从待扩展升级为已实现：问句里最长匹配两个说明书药名，只回说明书「相互作用」中提到对方药名的原句（每侧最多 400 字），两侧都没提到就返回 empty 并声明不能据此判断可同服；不做组合安全性推断。
 - 药品库收藏与对比：收藏存 `localStorage["medqa.drug.fav"]`；对比选择只在内存、最多 3 个，弹窗按规格/用法用量/适应症/禁忌/不良反应/注意事项/相互作用/贮藏 8 个字段并排展示说明书原文；空字段显示「—」并注明“不代表没有风险”。不新增后端接口。
+- 全站视觉统一：`--ink:#0b2a3d`、`--paper:#f5f8f7`、`--line:#dbe6e3`；首页与移动端顶栏渐变改为深墨蓝→药房绿，审计页顶栏改为深墨蓝、强调色改药房绿；`theme-color` 与两份 manifest 同步为 #0b2a3d。新增 VA19 静态检查导航、免责声明、主题色与 PWA 注册。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -376,6 +377,24 @@
 - 修复：改用 Edge classic headless `--dump-dom` 执行页面脚本，再配合 browser_use 实际点击；`--dump-dom` 渲染出 263 个药品行（含 data-fav/data-cmp），证明脚本无语法错误。
 - 结果：收藏计数 2、对比栏 2 个药名、对比弹窗 8 行字段均正常，控制台无报错；证据截图 `evidence/demo-compare.jpg`。
 
+### 36. 2026-12-10 PowerShell 内联 Python 汇总页面再次解析失败
+
+- 时间：16:12
+- 操作：`& "D:\C\python.exe" -c "import re; [print(f, ...)]"` 汇总各页导航
+- 报错原文：命令返回 `failed`，PowerShell 5 报 ParserError，脚本未执行。
+- 根因：正则与中文引号混在内联 `-c` 字符串里，PowerShell 先解析引号导致截断。
+- 修复：改为 Write 脚本 `_tmp/pages_audit.py` 后用 `& "D:\C\python.exe" _tmp\pages_audit.py` 执行。
+- 结果：正常输出 6 个页面的导航、PWA 与免责声明盘点。
+
+### 37. 2026-12-10 Edge 无头 390 宽度截图误判为布局溢出
+
+- 时间：16:20
+- 操作：`msedge --headless --window-size=390,844 --screenshot` 截移动端
+- 现象：截图右侧文字被裁，误以为 `.answer` 横向溢出；加了 `overflow-wrap/word-break` 后 390 截图仍被裁；500 宽度截图却完整。
+- 根因：Edge 无头窗口有约 500px 最小布局宽度，`--window-size=390` 只裁图不改布局；后用 CDP `Emulation.setDeviceMetricsOverride(390,844,mobile=true)` 量测：`innerWidth=390`、`docScroll=390`、`.answer=334`，只有 `.chips` 横向滚动，页面本身无溢出。
+- 修复：保留换行兜底；手机截图改用 `_tmp/shot_mobile_cdp.py`（CDP 模拟手机视口），不再用 window-size。
+- 结果：`evidence/demo-mobile.png`、`demo-app.png` 按 390/430 手机视口重拍，内容完整。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -384,4 +403,5 @@
 - 2026-12-10 说明书扩到 45 份（33 份含不良反应/禁忌/注意事项/相互作用等全字段），宿主机与容器卷均已导入。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
 - 本机无 Node.js（`node --check` 不可用），前端脚本用 Edge headless 渲染验证。
+- Edge 无头有约 500px 最小布局宽度，手机端截图用 `_tmp/shot_mobile_cdp.py`（CDP `Emulation.setDeviceMetricsOverride`），不要用 `--window-size=390`。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

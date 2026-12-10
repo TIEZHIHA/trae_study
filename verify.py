@@ -5,7 +5,7 @@
 
 覆盖：
   通用 V1–V8
-  方案 A VA1–VA18
+  方案 A VA1–VA19
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -92,7 +92,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA18 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -137,7 +137,7 @@ def v8_evidence():
          if not missing else f"缺证据 {missing}")
 
 
-# ================================================================ 方案 A VA1–VA18
+# ================================================================ 方案 A VA1–VA19
 def va1_crawler():
     sample = config.CRAWL_SAMPLE_DIR / "风热感冒_样例.html"
     record = crawl_file(sample)
@@ -423,6 +423,43 @@ def va18_drug_tools():
         f"收藏/对比页内实现，标记 {sum(k in html for k in keys)}/4"
 
 
+def va19_page_consistency():
+    """页面一致性：主色令牌、全站导航、免责声明与 PWA 注册。"""
+    pages = {
+        "web/index.html": "/", "web/lookup.html": "/lookup",
+        "web/drugs.html": "/drugs", "web/triage.html": "/triage",
+        "web/audit.html": "/audit",
+    }
+    need = {"/", "/lookup", "/drugs", "/triage", "/audit"}
+    issues = []
+    for p, self_url in pages.items():
+        h = (config.BASE_DIR / p).read_text(encoding="utf-8")
+        if "--ink:#0b2a3d" not in h:
+            issues.append(f"{p}:ink")
+        if "serviceWorker" not in h:
+            issues.append(f"{p}:sw")
+        if 'name="theme-color" content="#0b2a3d"' not in h:
+            issues.append(f"{p}:theme")
+        missed = [u for u in need - {self_url} if f'href="{u}"' not in h]
+        if missed:
+            issues.append(f"{p}:nav{missed}")
+        if p in ("web/lookup.html", "web/drugs.html") \
+                and "不能替代医生面诊与处方" not in h:
+            issues.append(f"{p}:disclaimer")
+    mobile = (config.BASE_DIR / "mobile/index.html").read_text(encoding="utf-8")
+    if "--ink:#0b2a3d" not in mobile:
+        issues.append("mobile:ink")
+    if "不能替代医生面诊与处方" not in mobile:
+        issues.append("mobile:disclaimer")
+    if 'name="theme-color" content="#0b2a3d"' not in mobile:
+        issues.append("mobile:theme")
+    for m in ("web/manifest.json", "mobile/manifest.json"):
+        if '"theme_color": "#0b2a3d"' not in (config.BASE_DIR / m).read_text(encoding="utf-8"):
+            issues.append(f"{m}:theme")
+    return ("PASS" if not issues else "FAIL"), \
+        f"5 页 + 移动壳一致性检查，问题 {issues or '无'}"
+
+
 def s3_coverage():
     rel_ok = all(label in (schema.DRUG, schema.SYMPTOM, schema.CHECK, schema.PREVENT)
                  for label, _ in schema.FIELD_RELATION.values())
@@ -479,6 +516,7 @@ def main():
         ("VA16", "答案反馈回流", va16_feedback),
         ("VA17", "说明书字段完整", va17_labels_full),
         ("VA18", "药品收藏对比", va18_drug_tools),
+        ("VA19", "页面一致性", va19_page_consistency),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

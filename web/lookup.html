@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b2a3d" />
 <meta name="color-scheme" content="light" />
 <title>疾病 / 症状查询 · 医药知识图谱问答</title>
 <style>
   :root{
-    --ink:#08283a;--ink-2:#0e3a50;--ink-soft:#4a6472;
-    --paper:#f4f7f6;--card:#fff;--line:#dbe6e3;--line-soft:#eaf1ef;--line-strong:#c3d4d0;
+    --ink:#0b2a3d;--ink-2:#0e3a50;--ink-soft:#4a6472;
+    --paper:#f5f8f7;--card:#fff;--line:#dbe6e3;--line-soft:#eaf1ef;--line-strong:#c3d4d0;
     --jade:#0e7c6b;--jade-dark:#0a5f52;--jade-wash:#e8f3f0;--jade-line:#cfe5df;
     --clay:#a54d05;--clay-wash:#fdf3e6;
     --mono:"Consolas","SFMono-Regular",monospace;
@@ -115,6 +116,10 @@
   button.chip{cursor:pointer;transition:.12s}
   button.chip:hover{background:var(--jade-wash);border-color:#a9d3c8;transform:translateY(-1px)}
   .guide-foot{margin:14px 0 0;font-size:11.5px;color:#7d968f}
+  .page-foot{
+    margin:22px 0 0;padding-top:12px;border-top:1px dashed var(--line-strong);
+    text-align:center;font-size:11.5px;color:#7d968f;
+  }
 
   /* ---------- 结果通用 ---------- */
   .result{margin-top:18px;display:none;animation:rise .22s ease-out both}
@@ -277,6 +282,7 @@
   </div>
 
   <section class="result" id="result" aria-live="polite"></section>
+  <p class="page-foot">以上内容来自知识图谱既有记录，仅供健康科普参考，不能替代医生面诊与处方。</p>
 </main>
 
 <script>

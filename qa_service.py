@@ -436,6 +436,9 @@ def ask(question, context=None):
         ctx = context if any(w in q for w in REF_WORDS) else ""
         drug = _pick_drug(entities, ctx, q)
         if drug:
+            if ner_conf < 0.9:
+                ner_conf, ner_source = 0.95, "drug"
+                trace.append({"step": "2c.drug", "entity": drug})
             return _answer_usage(
                 q, drug, ner_conf, intent_conf, timings, t0, trace,
                 {"ner_source": ner_source, "intent_source": intent_source},

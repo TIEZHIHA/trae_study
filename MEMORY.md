@@ -471,6 +471,15 @@
 - 修复：新增 `_tmp/push_via_proxy.py`——在本机 `127.0.0.1:18080` 起一个 CONNECT 代理，只把 `github.com` 固定解析到 `20.205.243.166`，其余宿主正常解析；执行 `git -c http.proxy=http://127.0.0.1:18080 push origin main`，push 完即退出，不改系统 DNS/hosts。
 - 结果：推送成功 `b47d16f..d881ccd  main -> main`。后续若再失败，重跑该脚本即可。
 
+### 46. 2026-12-10 SQLite 降级检索每次 3.2 秒
+
+- 时间：17:20
+- 操作：停掉 `medqa_qdrant` 后连续调用 `/api/rag`
+- 报错原文：`timings: {'embed': 47.76, 'search': 3241.64, 'rerank': 0.15, 'generate': 0.09, 'total': 6426.14}`（三条查询 search 均约 3.1s）
+- 根因：`store.search()` 每次先 `available()`，Qdrant 停机时每个请求都等满 2s 超时；SQLite 分支每次重读 830 行并 `json.loads` 1024 维向量；纯 Python 余弦再耗约 1s。
+- 修复：`available()` 结果缓存 5s；`rag_chunks` 向量首次加载后常驻内存（numpy float32，缺 numpy 退回 `array('f')`）并预算范数；余弦改 numpy 点积。
+- 结果：降级检索 3.2s → 首次 123ms、后续 0.7–1.3ms；答案与引用不变。新增 `VB8` 质量门（10 题命中 10/10）。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -484,4 +493,5 @@
 - 2026-12-10 起 compose 增加 `qdrant`（容器 `medqa_qdrant`，宿主 6333，命名卷 `medqa_medqa-qdrant`）；RAG 集合 `medqa_chunks`，1024 维 COSINE，当前 830 块。
 - 容器内 Ollama 只有 `qwen3-embedding:0.6b`，没有 chat 模型，故 `RAG_LLM=0`、默认抽取式；拉取 `qwen2.5:0.5b` 后再开 `RAG_LLM=1` 即可切换。
 - 2026-12-10 本机 DNS 对 `github.com` 返回不可达的 `20.6.7.17`；可用 IP 为 `20.205.243.166`。`git push` 走 `_tmp/push_via_proxy.py`（127.0.0.1:18080 CONNECT 代理），不要反复直连重试。
+- 容器内 numpy 可用；RAG 降级检索依赖它做余弦，改代码时不要假设只有标准库。
 - 2026-12-10 起改用 SSH：`~/.ssh/config` 把 `github.com` 映射到 `ssh.github.com:443`（`IdentityFile ~/.ssh/id_ed25519`），公钥已加入 GitHub 账号；remote 为 `git@github.com:TIEZHIHA/trae_study.git`，不再依赖 HTTPS 与本地代理。

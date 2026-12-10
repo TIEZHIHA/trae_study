@@ -47,23 +47,28 @@ def run(rebuild=False):
 
     store_kind = store.kind()
     qdrant_written = 0
+    qdrant_error = ""
     if points and store_kind == "qdrant":
-        info = store.ensure_collection(dim)
-        if info.get("recreated") and not rebuild:
-            # 维度变化导致集合被重建：把全量候选重新写入，避免丢历史块
-            all_vecs = vectors if len(todo) == len(chunks) else embed.embed(
-                [c["text"] for c in chunks])
-            points = [{
-                "chunk_id": c["chunk_id"], "vector": v,
-                "payload": {
-                    "chunk_id": c["chunk_id"], "doc_id": c["doc_id"],
-                    "source": c["source"], "section": c["section"],
-                    "title": c["title"], "entities": c["entities"], "text": c["text"],
-                },
-            } for c, v in zip(chunks, all_vecs)]
-            todo = chunks
-            dim = len(all_vecs[0]) if all_vecs else dim
-        qdrant_written = store.upsert(points)
+        try:
+            info = store.ensure_collection(dim)
+            if info.get("recreated") and not rebuild:
+                # 维度变化导致集合被重建：把全量候选重新写入，避免丢历史块
+                all_vecs = vectors if len(todo) == len(chunks) else embed.embed(
+                    [c["text"] for c in chunks])
+                points = [{
+                    "chunk_id": c["chunk_id"], "vector": v,
+                    "payload": {
+                        "chunk_id": c["chunk_id"], "doc_id": c["doc_id"],
+                        "source": c["source"], "section": c["section"],
+                        "title": c["title"], "entities": c["entities"], "text": c["text"],
+                    },
+                } for c, v in zip(chunks, all_vecs)]
+                todo = chunks
+                dim = len(all_vecs[0]) if all_vecs else dim
+            qdrant_written = store.upsert(points)
+        except Exception as e:  # Qdrant 中途掉线/写入失败：退回 SQLite，不丢已算向量
+            store_kind = "sqlite-fallback"
+            qdrant_error = f"{type(e).__name__}: {e}"
 
     mirrored = store.upsert_sqlite(points)
     return {
@@ -73,6 +78,7 @@ def run(rebuild=False):
         "skipped": len(chunks) - len(todo),
         "store": store_kind,
         "qdrant_written": qdrant_written,
+        "qdrant_error": qdrant_error,
         "sqlite_mirrored": mirrored,
         "points": store.count(),
         "dim": dim,

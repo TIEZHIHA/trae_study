@@ -17,7 +17,7 @@
 py -3 selfcheck.py    # 对照验收表自检，输出 evidence/self-score.csv
 ```
 
-`verify.py` 覆盖：通用 V1–V8、方案 A 专属 VA1–VA19、方案 B 专属 VB1–VB7、静态 S1–S4。
+`verify.py` 覆盖：通用 V1–V8、方案 A 专属 VA1–VA19、方案 B 专属 VB1–VB8、静态 S1–S4。
 Docker 相关项（V1/V2/V6、VA4 的 Cypher 可视化）在未安装 Docker 的机器上标记 SKIP，不伪造 PASS。
 
 ## 3. 训练模型（可选）

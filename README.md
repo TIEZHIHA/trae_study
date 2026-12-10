@@ -73,7 +73,7 @@ Qdrant 不可用时自动退回 SQLite 向量表，状态如实标注 `sqlite-fa
 py -3 GUI.py                          # 启动服务
 py -3 -m models.train_all             # 训练 NER + 意图并导出资产
 py -3 -m models.train --ner-epochs 30 # 只训练
-py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA19 / VB1–VB7 / S1–S4）
+py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA19 / VB1–VB8 / S1–S4）
 py -3 selfcheck.py                    # 对照打分表自检，输出 evidence/self-score.csv
 py -3 -m rag.ingest                   # RAG 灌库（--rebuild 全量重建；容器内同样可用）
 ./pack_submission.ps1                 # 打包 dist/<编号>_<姓名>_A（排除权重/数据库/.env）

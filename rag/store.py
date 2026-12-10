@@ -9,11 +9,23 @@
 """
 import json
 import math
+import time
 import urllib.error
 import urllib.request
+from array import array
 
 import config
 import storage
+
+try:
+    import numpy as np
+except ImportError:      # numpy 缺失时退回纯 Python 余弦
+    np = None
+
+# SQLite 降级检索的内存缓存：避免每次查询都解析 830 份 JSON 向量
+_SQLITE_CACHE = None
+# Qdrant 可达性短缓存：掉线时不必每个请求都等 2 秒超时
+_AVAIL = {"ts": 0.0, "ok": False}
 
 
 def _req(method, path, payload=None, timeout=8):
@@ -32,12 +44,17 @@ def _collection_path():
 
 
 def available(timeout=2):
-    """Qdrant 进程可达（不要求集合已建）。"""
+    """Qdrant 进程可达（不要求集合已建）；结果缓存 5 秒，避免掉线时每请求等超时。"""
+    now = time.time()
+    if now - _AVAIL["ts"] < 5:
+        return _AVAIL["ok"]
     try:
         _req("GET", "/collections", timeout=timeout)
-        return True
+        ok = True
     except (urllib.error.URLError, OSError, ValueError):
-        return False
+        ok = False
+    _AVAIL.update(ts=now, ok=ok)
+    return ok
 
 
 def kind():
@@ -187,6 +204,8 @@ def upsert_sqlite(points):
              storage.now()),
         )
     conn.commit()
+    global _SQLITE_CACHE
+    _SQLITE_CACHE = None
     return len(points)
 
 
@@ -209,29 +228,55 @@ def _cos(a, b):
     return dot / (na * nb) if na and nb else 0.0
 
 
-def search_sqlite(vector, limit=8, entities=None):
+def _load_sqlite():
+    """一次性加载并缓存；有 numpy 时用 float32 数组，830 块约占 3–4MB。"""
+    global _SQLITE_CACHE
+    if _SQLITE_CACHE is not None:
+        return _SQLITE_CACHE
     _ensure_table()
     conn = storage.get_conn()
     rows = conn.execute(
         "SELECT chunk_id, doc_id, source, section, title, entities, text, vec"
         " FROM rag_chunks"
     ).fetchall()
+    _SQLITE_CACHE = []
+    for r in rows:
+        values = json.loads(r["vec"])
+        if np is not None:
+            vec = np.asarray(values, dtype=np.float32)
+            norm = float(np.linalg.norm(vec))
+        else:
+            vec = array("f", values)
+            norm = math.sqrt(sum(x * x for x in vec))
+        _SQLITE_CACHE.append({
+            "vec": vec, "norm": norm,
+            "payload": {
+                "chunk_id": r["chunk_id"], "doc_id": r["doc_id"], "source": r["source"],
+                "section": r["section"], "title": r["title"], "text": r["text"],
+                "entities": json.loads(r["entities"] or "[]"),
+            },
+        })
+    return _SQLITE_CACHE
+
+
+def search_sqlite(vector, limit=8, entities=None):
+    rows = _load_sqlite()
     if not rows:
         return []
     if entities:
         wanted = set(entities)
-        filtered = [r for r in rows if wanted & set(json.loads(r["entities"] or "[]"))]
+        filtered = [r for r in rows if wanted & set(r["payload"]["entities"])]
         rows = filtered or rows
-    scored = [(_cos(vector, json.loads(r["vec"])), r) for r in rows]
+    if np is not None:
+        query = np.asarray(vector, dtype=np.float32)
+        qn = float(np.linalg.norm(query)) or 1.0
+        scored = [(float(query @ r["vec"]) / (qn * (r["norm"] or 1.0)), r["payload"])
+                  for r in rows]
+    else:
+        scored = [(_cos(vector, r["vec"]), r["payload"]) for r in rows]
     scored.sort(key=lambda x: x[0], reverse=True)
-    out = []
-    for score, r in scored[:limit]:
-        out.append({"score": round(score, 4), "payload": {
-            "chunk_id": r["chunk_id"], "doc_id": r["doc_id"], "source": r["source"],
-            "section": r["section"], "title": r["title"], "text": r["text"],
-            "entities": json.loads(r["entities"] or "[]"),
-        }})
-    return out
+    return [{"score": round(score, 4), "payload": payload}
+            for score, payload in scored[:limit]]
 
 
 def reset():
@@ -248,3 +293,5 @@ def reset():
     conn = storage.get_conn()
     conn.execute("DELETE FROM rag_chunks")
     conn.commit()
+    global _SQLITE_CACHE
+    _SQLITE_CACHE = None

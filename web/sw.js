@@ -1,7 +1,7 @@
 /* 医药问答 PWA Service Worker：缓存页面壳，动态接口始终走网络，断网时回退首页。 */
-const CACHE = "medqa-shell-v1";
+const CACHE = "medqa-shell-v2";
 const SHELL = [
-  "/", "/lookup", "/drugs", "/triage", "/audit", "/mobile",
+  "/", "/lookup", "/drugs", "/triage", "/audit", "/rag", "/mobile",
   "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png",
 ];
 

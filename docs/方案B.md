@@ -41,6 +41,7 @@ data/inbox + crawl_samples + 45 份说明书 + clean_kb
 - 召回先按问句中的实体做 payload 过滤；过滤后为空自动退回纯向量检索，避免过滤过严导致空结果。
 - 答案只使用召回片段：抽取式逐条标 `[n]`；小模型输出若没有引用或引用越界，直接丢弃并退回抽取式。
 - 向量维度以实际 embedding 为准创建集合；维度变化时重建集合并全量回灌。
+- SQLite 镜像向量首次加载后常驻内存（`array('f')` + numpy 余弦），降级检索由 3.2s 降到首次 0.12s、后续约 1ms；灌库时 Qdrant 中途失败自动退回 SQLite，已算向量不丢。
 
 ## 4. 实施步骤（已执行）
 
@@ -76,6 +77,7 @@ docker compose exec -T app python -m rag.ingest        # 增量灌库
 | VB5 | 答案 `[n]` 全部落在证据范围内，证据带来源与小节 |
 | VB6 | `embed/search/rerank/generate/total` 五段耗时齐备 |
 | VB7 | `/rag` 页面可达，含检索脚本与证据区块 |
+| VB8 | 10 条真实问题至少 8 条在证据中召回预期关键词 |
 
 ## 7. 已知边界
 

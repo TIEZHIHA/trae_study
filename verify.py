@@ -6,7 +6,7 @@
 覆盖：
   通用 V1–V8
   方案 A VA1–VA19
-  方案 B VB1–VB7（RAG：Qdrant 状态 / 灌库幂等 / 检索 / 空问题兜底 / 引用 / 耗时 / 页面）
+  方案 B VB1–VB8（RAG：Qdrant 状态 / 灌库幂等 / 检索 / 空问题兜底 / 引用 / 耗时 / 页面 / 质量）
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -117,7 +117,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB7 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB8 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -518,6 +518,37 @@ def vb7_rag_page():
         f"HTTP={code} 标记 {sum(k in html for k in keys)}/3"
 
 
+# 检索质量回归：问题 -> 证据中必须出现的关键词（来自库内真实原文）
+RAG_EVAL = [
+    ("阿莫西林一次吃多少", ["0.5g"]),
+    ("高血压需要做什么检查", ["血压测量"]),
+    ("2型糖尿病有哪些症状", ["多饮", "多尿"]),
+    ("风热感冒有哪些症状", ["发热"]),
+    ("阿司匹林和对乙酰氨基酚能一起吃吗", ["对乙酰氨基酚"]),
+    ("失眠怎么预防", ["作息", "睡眠"]),
+    ("偏头痛的症状", ["头痛", "恶心"]),
+    ("急性胃炎的症状", ["胃痛", "腹痛", "恶心"]),
+    ("辛伐他汀的禁忌", ["禁忌"]),
+    ("胺碘酮的不良反应", ["不良反应", "甲状腺"]),
+]
+
+
+def vb8_rag_quality():
+    """检索质量：10 条真实问题中至少 8 条在证据里召回预期关键词。"""
+    code, status = http_status("/api/rag/status", timeout=10)
+    if not status:
+        return "SKIP", "服务未启动"
+    missed = []
+    for question, keys in RAG_EVAL:
+        code, d = _rag_post(question)
+        text = " ".join(e.get("text", "") for e in (d or {}).get("evidence") or [])
+        if code != 200 or not any(k in text for k in keys):
+            missed.append(question)
+    hit = len(RAG_EVAL) - len(missed)
+    return ("PASS" if hit >= 8 else "FAIL"), \
+        f"命中 {hit}/{len(RAG_EVAL)}" + (f"，未命中 {missed}" if missed else "")
+
+
 def _rag_post(question):
     return http_status("/api/rag", "POST", {"question": question}, timeout=120)
 
@@ -655,6 +686,7 @@ def main():
         ("VB5", "引用覆盖", vb5_rag_citations),
         ("VB6", "五段耗时", vb6_rag_timings),
         ("VB7", "RAG 页面可达", vb7_rag_page),
+        ("VB8", "RAG 检索质量", vb8_rag_quality),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

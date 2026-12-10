@@ -206,10 +206,11 @@ def va5_model():
 def va6_qa():
     normal = [("风热感冒吃什么药", "ok"), ("风热感冒有哪些症状", "ok"),
               ("高血压需要做什么检查", "ok"), ("怎么预防2型糖尿病", "ok"),
-              ("阿莫西林一次吃多少", "ok")]
+              ("阿莫西林一次吃多少", "ok"),
+              ("阿司匹林和对乙酰氨基酚能一起吃吗", "ok")]
     fallback = [("急性胃炎需要做什么检查", "empty"), ("那个东西能不能吃", "clarify"),
                 ("孕妇胸闷气短怎么办", "safety"),
-                ("风热感冒和板蓝根一起吃会冲突吗", "pending")]
+                ("风热感冒的治疗周期是多久", "pending")]
     bad = [f"{q}->{qa_service.ask(q)['status']}" for q, s in normal + fallback
            if qa_service.ask(q)["status"] != s]
     r = qa_service.ask("风热感冒吃什么药")
@@ -217,24 +218,28 @@ def va6_qa():
     param = bool(q) and "?" in q["sql"] and len(q["params"]) == 3
     ok = not bad and param
     return ("PASS" if ok else "FAIL"), \
-        (f"9 条用例全中，参数化查询={param}" if ok else f"异常 {bad} 参数化={param}")
+        (f"10 条用例全中，参数化查询={param}" if ok else f"异常 {bad} 参数化={param}")
 
 
 def va7_nine_intents():
     four = len(schema.INTENT_RELATION) == 4
-    pending = len(schema.INTENT_PENDING) == 4
-    r = qa_service.ask("风热感冒和板蓝根一起吃会冲突吗")
+    pending = len(schema.INTENT_PENDING) == 3
+    r = qa_service.ask("风热感冒的治疗周期是多久")
     clear = "第二版" in r["answer"] and "扩展路径" in r["answer"]
     pos = qa_service.ask("咳嗽可能是什么病")
     posok = pos["status"] == "ok" and bool(pos.get("items"))
     use = qa_service.ask("阿莫西林一次吃多少")
     useok = use["status"] == "ok" and use["intent"] == schema.INTENT_ASK_USAGE \
         and "用法用量" in use["answer"]
-    ok = four and pending and clear and posok and useok
+    inter = qa_service.ask("阿司匹林和对乙酰氨基酚能一起吃吗")
+    interok = inter["status"] == "ok" and inter["intent"] == schema.INTENT_ASK_INTERACTION \
+        and "对乙酰氨基酚" in inter["answer"]
+    ok = four and pending and clear and posok and useok and interok
     return ("PASS" if ok else "FAIL"), \
-        (f"实现 4={four} 待扩展 4={pending} 扩展路径={clear} "
+        (f"实现 4={four} 待扩展 3={pending} 扩展路径={clear} "
          f"可能疾病={pos['status']}/{len(pos.get('items') or [])} "
-         f"用法用量={use['status']}/{use['entity']}")
+         f"用法用量={use['status']}/{use['entity']} "
+         f"相互作用={inter['status']}/{'+'.join(inter.get('items') or [])}")
 
 
 def va8_trace():
@@ -412,8 +417,8 @@ def s2_backup_scope():
 def s3_coverage():
     rel_ok = all(label in (schema.DRUG, schema.SYMPTOM, schema.CHECK, schema.PREVENT)
                  for label, _ in schema.FIELD_RELATION.values())
-    # 10 类 = 4 类关系意图 + 4 类待扩展 + 2 类已实现扩展（可能疾病 / 用法用量）
-    total = len(schema.INTENT_RELATION) + len(schema.INTENT_PENDING) + 2
+    # 10 类 = 4 类关系意图 + 3 类待扩展 + 3 类已实现扩展（可能疾病 / 用法用量 / 相互作用）
+    total = len(schema.INTENT_RELATION) + len(schema.INTENT_PENDING) + 3
     return ("PASS" if rel_ok and total == 10 else "FAIL"), \
         f"关系映射正确，意图覆盖 {total}/10"
 

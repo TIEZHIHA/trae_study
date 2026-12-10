@@ -16,13 +16,14 @@ import time
 import config
 import storage
 from schema import (
-    INTENT_ASK_DRUG, INTENT_ASK_POSSIBLE_DISEASE, INTENT_ASK_PREVENT,
-    INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM, INTENT_ASK_USAGE,
+    INTENT_ASK_DRUG, INTENT_ASK_INTERACTION, INTENT_ASK_POSSIBLE_DISEASE,
+    INTENT_ASK_PREVENT, INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM, INTENT_ASK_USAGE,
     INTENT_CN, INTENT_PENDING, INTENT_RELATION, INTENT_RULES, MSG_CLARIFY, MSG_EMPTY,
-    MSG_EMPTY_SOLUTION, MSG_EMPTY_USAGE, MSG_PENDING, MSG_POSSIBLE_DISEASE,
-    MSG_SAFETY, MSG_USAGE_CLARIFY, PENDING_CN,
+    MSG_EMPTY_SOLUTION, MSG_EMPTY_USAGE, MSG_INTERACTION_CLARIFY, MSG_INTERACTION_EMPTY,
+    MSG_PENDING, MSG_POSSIBLE_DISEASE, MSG_SAFETY, MSG_USAGE_CLARIFY, PENDING_CN,
     PENDING_RULES, REL_CN, RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO,
     SOLUTION_PREVENT, TEMPLATES, CAUTION_NOTE, USAGE_INTRO,
+    INTERACTION_INTRO, INTERACTION_NOTE,
     TRIAGE_DEPARTMENTS, TRIAGE_DISCLAIMER, TRIAGE_RED_KEYWORDS,
 )
 from segment import build_dict, pick_disease
@@ -206,6 +207,79 @@ def _answer_usage(question, drug, ner_conf, intent_conf, timings, t0, trace, met
     return _finish(question, drug, INTENT_ASK_USAGE, "ok", answer,
                    ner_conf, intent_conf, timings, "命中", t0,
                    evidence=evidence, items=[drug], trace=trace, query=query,
+                   confidence_meta=meta)
+
+
+def _pick_interaction_drugs(question):
+    """从问句里挑两个有说明书的药名：最长匹配、互相包含去重、按提问顺序返回。"""
+    text = question or ""
+    names = [n for n in storage.label_drug_names() if n in text]
+    names.sort(key=len, reverse=True)
+    picked = []
+    for n in names:
+        if any(n in p or p in n for p in picked):
+            continue
+        picked.append(n)
+    picked.sort(key=lambda n: text.find(n))
+    return picked[:2]
+
+
+def _interaction_excerpt(text, other, limit=400):
+    """只取提到对方药名的原文句子，超出上限截断，不改写。"""
+    segs = [s.strip() for s in re.split(r"[。；;]", text or "") if s.strip()]
+    hit = [s for s in segs if other in s]
+    if not hit:
+        return ""
+    out = "；".join(hit)
+    return out if len(out) <= limit else out[:limit] + "…"
+
+
+def _answer_interaction(question, drugs, ner_conf, intent_conf, timings, t0, trace, meta):
+    """药物相互作用：只回说明书里明确提到对方药名的原文句子，不做安全性推断。"""
+    a, b = drugs[0], drugs[1]
+    t = time.perf_counter()
+    labs = {d: storage.get_drug_label(d) for d in drugs}
+    timings["query"] = round((time.perf_counter() - t) * 1000, 2)
+    trace.append({"step": "4.route", "relation": "HAS_INTERACTION_TEXT"})
+    query = {
+        "engine": "sqlite",
+        "sql": "SELECT fields, source, source_url FROM drug_labels WHERE drug IN (?,?)",
+        "params": drugs,
+        "cypher": "MATCH (a:Drug {name:$a}), (b:Drug {name:$b}) "
+                  "RETURN a.interaction, b.interaction",
+        "rows": sum(1 for x in labs.values() if x),
+    }
+
+    lines, evidence = [], []
+    for x, y in ((a, b), (b, a)):
+        lab = labs.get(x) or {}
+        fields = lab.get("fields") or {}
+        excerpt = _interaction_excerpt(fields.get("相互作用") or "", y)
+        if not excerpt:
+            continue
+        source = lab.get("source") or "国家药监局药品说明书"
+        lines.append(INTERACTION_INTRO.format(
+            source=source, a=x, b=y, text=excerpt))
+        evidence.append({
+            "path": f"drug_labels({x}).相互作用 -> {y}",
+            "source": source,
+            "source_url": lab.get("source_url", ""),
+            "source_level": lab.get("source_level", ""),
+        })
+
+    if not lines:
+        return _finish(
+            question, a, INTENT_ASK_INTERACTION, "empty",
+            MSG_INTERACTION_EMPTY.format(a=a, b=b),
+            ner_conf, intent_conf, timings, "说明书无直接记载", t0,
+            trace=trace, query=query, confidence_meta=meta,
+        )
+
+    answer = "".join(lines) + INTERACTION_NOTE + SAFETY_NOTE
+    trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
+    return _finish(question, a, INTENT_ASK_INTERACTION, "ok", answer,
+                   ner_conf, intent_conf, timings, "命中", t0,
+                   evidence=evidence, items=drugs, trace=trace, query=query,
                    confidence_meta=meta)
 
 
@@ -431,7 +505,25 @@ def ask(question, context=None):
                                           "intent_source": intent_source},
         )
 
-    # ---- 4a. 用法用量：药品 -> 说明书字段（只回原文，不做个体化剂量建议）
+    # ---- 4a. 药物相互作用：两个药名 -> 说明书原文（只回明确提到对方的句子）
+    if intent == INTENT_ASK_INTERACTION:
+        drugs = _pick_interaction_drugs(q)
+        if len(drugs) >= 2:
+            if ner_conf < 0.9:
+                ner_conf, ner_source = 0.95, "drug"
+                trace.append({"step": "2c.drug", "entities": drugs})
+            return _answer_interaction(
+                q, drugs, ner_conf, intent_conf, timings, t0, trace,
+                {"ner_source": ner_source, "intent_source": intent_source},
+            )
+        return _finish(
+            q, drugs[0] if drugs else None, intent, "clarify",
+            MSG_INTERACTION_CLARIFY, ner_conf, intent_conf, timings, "药名不足两个", t0,
+            trace=trace, confidence_meta={"ner_source": ner_source,
+                                          "intent_source": intent_source},
+        )
+
+    # ---- 4b. 用法用量：药品 -> 说明书字段（只回原文，不做个体化剂量建议）
     if intent == INTENT_ASK_USAGE:
         ctx = context if any(w in q for w in REF_WORDS) else ""
         drug = _pick_drug(entities, ctx, q)
@@ -456,7 +548,7 @@ def ask(question, context=None):
                                               "intent_source": intent_source},
             )
 
-    # ---- 4b. 可能疾病：症状 -> 疾病反向关联（第五类问句已实现，不做诊断）
+    # ---- 4c. 可能疾病：症状 -> 疾病反向关联（第五类问句已实现，不做诊断）
     if intent == INTENT_ASK_POSSIBLE_DISEASE:
         if symptom and not entity:
             return _answer_possible_disease(

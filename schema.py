@@ -47,10 +47,11 @@ INTENT_ASK_SOLUTION = "ask_solution"
 INTENT_ASK_POSSIBLE_DISEASE = "ask_possible_disease"
 # 用法用量：药品 -> drug_labels 说明书字段（只回原文，不做个体化剂量建议）
 INTENT_ASK_USAGE = "ask_usage"
+# 药物相互作用：两个药品 -> 说明书「相互作用」原文（只回提到对方药名的句子）
+INTENT_ASK_INTERACTION = "ask_interaction"
 
 # 待扩展意图（给出扩展路径，不静默缺失）
 INTENT_PENDING = {
-    "ask_interaction": "需新增 Drug-Drug 关系与禁忌属性",
     "ask_treatment_plan": "需疾病节点新增 plan 属性",
     "ask_cycle": "需疾病节点新增 cycle 属性",
     "ask_symptom_desc": "需症状节点新增 desc / severity 属性",
@@ -147,6 +148,13 @@ USAGE_INTRO = "「{entity}」说明书（{source}）记录的用法用量：{usa
 MSG_EMPTY_USAGE = ("知识图谱中暂未收录「{entity}」的药品说明书（用法用量），"
                    "不提供推测剂量，请以药品说明书或医生处方为准。")
 MSG_USAGE_CLARIFY = "请补充具体药品名称，例如“阿莫西林一次吃多少”，我会按药监局说明书给出用法用量。"
+# 药物相互作用：只摘录提到对方药名的原文句子，不做组合安全性推断
+INTERACTION_INTRO = "说明书（{source}）中「{a}」的相互作用原文提到「{b}」：{text}。"
+INTERACTION_NOTE = "以上仅为说明书原文摘录，不代表该组合安全或推荐；合用前请咨询医生或药师。"
+MSG_INTERACTION_CLARIFY = ("请给出两个具体药品名称，例如“阿司匹林和对乙酰氨基酚能一起吃吗”，"
+                           "我只按说明书原文回答。")
+MSG_INTERACTION_EMPTY = ("说明书原文中没有直接提到「{a}」与「{b}」的相互作用，"
+                         "不能据此判断可以同服；是否合用请咨询医生或药师。")
 
 # 待扩展意图的中文名
 PENDING_CN = {

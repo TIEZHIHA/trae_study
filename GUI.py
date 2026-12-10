@@ -274,11 +274,12 @@ def demo_cases():
             {"label": "症状应对", "question": "咳嗽怎么办", "expect": "ok"},
             {"label": "可能疾病", "question": "咳嗽可能是什么病", "expect": "ok"},
             {"label": "用法用量", "question": "阿莫西林一次吃多少", "expect": "ok"},
+            {"label": "药物相互作用", "question": "阿司匹林和对乙酰氨基酚能一起吃吗", "expect": "ok"},
             # 急性胃炎语料刻意不含“检查”小节，用来演示“空结果不编造”
             {"label": "空结果", "question": "急性胃炎需要做什么检查", "expect": "empty"},
             {"label": "低置信度", "question": "那个东西能不能吃", "expect": "clarify"},
             {"label": "高风险", "question": "孕妇胸闷气短怎么办", "expect": "safety"},
-            {"label": "待扩展", "question": "风热感冒和板蓝根一起吃会冲突吗", "expect": "pending"},
+            {"label": "待扩展", "question": "风热感冒的治疗周期是多久", "expect": "pending"},
         ]
     }
 

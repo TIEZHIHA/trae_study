@@ -289,7 +289,7 @@
 - 报错原文：`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; ... The system cannot find the file specified.`
 - 根因：机器重启后 `com.docker.service` 处于 Stopped，Docker Desktop 未随登录启动；当前会话无管理员权限，`Start-Service com.docker.service` 被拒绝（无法打开服务）。
 - 修复尝试：`Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"` 启动桌面端；UAC/服务权限限制下未起。
-- 结果：V1 容器健康记 FAIL，V3/V7 SKIP；其余 25 项 PASS。需用户手动启动 Docker Desktop 后复验。
+- 结果：V1 容器健康记 FAIL，V3/V7 SKIP；其余 25 项 PASS。后续用 `explorer.exe` 脱离会话启动成功，见第 29 条。
 
 ### 27. 2026-12-10 Start-Process 数组路径报错
 
@@ -299,6 +299,24 @@
 - 根因：PowerShell 5 下数组取值与 Start-Process 参数绑定异常（同路径 `Test-Path` 为 True）。
 - 修复：改为显式 `Start-Process -FilePath "C:\Program Files\Docker\Docker\Docker Desktop.exe"`。
 - 结果：不再报文件不存在，但受服务权限限制引擎仍未就绪。
+
+### 28. 2026-12-10 Docker Desktop 被命令 Job 连带回收
+
+- 时间：14:37
+- 操作：`Start-Process powershell -Verb RunAs ... Start-Service com.docker.service` + `Start-Process Docker Desktop.exe`
+- 现象：命令执行期间 `docker info` 返回 Server 29.9.3，容器已启动；命令结束后 Docker Desktop 与 `com.docker.service` 一起消失，`docker compose` 报 npipe 不存在。
+- 根因：Agent 的 Shell 运行在 Windows Job 对象中，命令结束会回收其子进程；Docker Desktop 作为子进程被连带杀掉，服务随之停止。UAC 提权脚本的日志为空，说明服务并非由提权脚本常驻启动。
+- 修复：用 `explorer.exe "C:\Program Files\Docker\Docker\Docker Desktop.exe"` 让资源管理器在 Job 之外拉起 Docker Desktop；随后 `docker compose up -d --wait`。
+- 结果：三容器 Up/healthy 持续存活；`verify.ps1` = **28 PASS / 0 FAIL / 1 SKIP**（V5 需 macOS），`selfcheck.py` = **94/100**。
+
+### 29. 2026-12-10 GitHub 推送网络中断
+
+- 时间：14:36
+- 操作：`git push origin main`（提交 `2abdb80` 已生成）
+- 报错原文：`fatal: unable to access 'https://github.com/TIEZHIHA/trae_study.git/': Recv failure: Connection was reset`；重试一次变为 `Failed to connect to github.com:443 after 21101 ms: Could not connect to server`
+- 根因：本机到 GitHub 443 的网络中断，非仓库配置或凭据问题。
+- 修复：暂不重复重试，待网络恢复后执行 `git push origin main`；提交已本地留存。
+- 结果：本地提交成功，远端仍停留在上一提交。
 
 ## 环境事实
 

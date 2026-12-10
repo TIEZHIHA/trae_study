@@ -90,14 +90,18 @@
 
   /* 列表 */
   .drug-list{list-style:none;margin:0;padding:0 6px 8px}
+  .drug-item{
+    display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;
+    border-bottom:1px solid #eef4f2;
+  }
+  .drug-item:last-child{border-bottom:0}
   .drug-row{
     display:grid;grid-template-columns:minmax(0,1fr) 72px 84px;
     align-items:center;gap:10px;width:100%;
-    padding:11px 12px;border:0;border-bottom:1px solid #eef4f2;
+    padding:11px 12px;border:0;
     background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
     border-radius:7px;position:relative;transition:background .12s;
   }
-  .drug-row:last-child{border-bottom:0}
   .drug-row::before{
     content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;
     border-radius:3px;background:transparent;transition:background .12s;
@@ -115,6 +119,93 @@
   .state.has::before{background:var(--jade)}
   .state.none{color:var(--clay)}
   .state.none::before{background:#e3b27b}
+
+  /* 收藏与对比 */
+  .search-tools{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:0 18px 10px;background:var(--card);border-bottom:1px solid var(--line);
+  }
+  .chip-btn{
+    border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);
+    border-radius:99px;padding:4px 10px;font:12px/1.4 inherit;cursor:pointer;
+  }
+  .chip-btn:hover{border-color:var(--jade);color:var(--jade-dark)}
+  .chip-btn[aria-pressed="true"]{background:var(--jade-wash);border-color:var(--jade);color:var(--jade-dark)}
+  .chip-btn b{font:600 11px/1 var(--mono);margin-left:2px}
+  .tools-hint{font-size:11.5px;color:#8aa39e}
+  .row-tools{display:flex;gap:5px;justify-content:flex-end;padding-right:8px}
+  .icon-btn{
+    width:28px;height:28px;border:1px solid var(--line);border-radius:7px;
+    background:#fff;color:#8aa39e;cursor:pointer;font:14px/1 inherit;
+    display:grid;place-items:center;
+  }
+  .icon-btn:hover{border-color:var(--jade);color:var(--jade-dark)}
+  .icon-btn[aria-pressed="true"]{background:var(--jade-wash);border-color:var(--jade);color:var(--jade-dark)}
+  .icon-btn.cmp[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .compare-bar{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;
+    display:none;align-items:center;gap:10px;max-width:calc(100vw - 28px);
+    background:var(--ink);color:#eaf3f1;padding:10px 14px;border-radius:12px;
+    box-shadow:0 10px 30px rgba(11,42,61,.28);
+  }
+  .compare-bar.on{display:flex}
+  .compare-bar .lbl{font-size:12px;color:#a8c3bd;flex:none}
+  .cmp-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  .cmp-chip{
+    display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:3px 8px;font-size:12px;
+  }
+  .cmp-chip button{
+    border:0;background:none;color:#cfe2dc;cursor:pointer;font-size:13px;line-height:1;padding:0;
+  }
+  .cmp-chip button:hover{color:#fff}
+  .btn-jade{
+    background:var(--jade);color:#fff;border:0;border-radius:8px;
+    padding:7px 13px;font:600 13px/1 inherit;cursor:pointer;white-space:nowrap;
+  }
+  .btn-jade:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{
+    background:none;border:1px solid rgba(255,255,255,.35);color:#d8e7e3;
+    border-radius:8px;padding:6px 11px;font:12px/1 inherit;cursor:pointer;white-space:nowrap;
+  }
+
+  .modal{
+    position:fixed;inset:0;z-index:50;display:none;background:rgba(11,42,61,.48);
+    padding:24px;overflow:auto;
+  }
+  .modal.on{display:block}
+  .modal-card{
+    max-width:1100px;margin:0 auto;background:var(--card);border-radius:14px;
+    overflow:hidden;box-shadow:0 18px 50px rgba(11,42,61,.3);
+  }
+  .modal-head{
+    display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);
+  }
+  .modal-head h2{margin:0;font-size:16px;font-weight:600}
+  .modal-head .icon-btn{margin-left:auto;font-size:18px}
+  .cmp-scroll{overflow:auto;max-height:70vh}
+  .cmp-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .cmp-table th,.cmp-table td{
+    border-bottom:1px solid var(--line);border-right:1px solid #eef4f2;
+    padding:10px 12px;vertical-align:top;text-align:left;
+  }
+  .cmp-table thead th{background:#fbfdfc;position:sticky;top:0;z-index:1}
+  .cmp-table tbody th{
+    width:88px;color:var(--ink-soft);background:#fbfdfc;position:sticky;left:0;z-index:1;
+  }
+  .cmp-table td{min-width:220px;max-width:340px}
+  .cmp-cell{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .cmp-table .miss{color:#8aa39e}
+
+  @media(max-width:520px){
+    .drug-item{grid-template-columns:minmax(0,1fr) 76px}
+    .drug-row{grid-template-columns:minmax(0,1fr) 52px 62px;padding-right:4px}
+    .row-tools{gap:3px;padding-right:4px}
+    .icon-btn{width:26px;height:26px}
+    .compare-bar{flex-wrap:wrap;justify-content:center}
+    .modal{padding:10px}
+  }
 
   .empty{padding:36px 18px;text-align:center;color:var(--ink-soft);font-size:13px}
 
@@ -211,6 +302,10 @@
         <span class="keyhint">/</span>
       </div>
     </div>
+    <div class="search-tools">
+      <button class="chip-btn" id="favFilter" aria-pressed="false">只看收藏 <b id="favCount">0</b></button>
+      <span class="tools-hint">星标收藏，＋ 加入对比（最多 3 个）</span>
+    </div>
     <p class="result-meta" id="meta">正在载入药品目录…</p>
     <ul class="drug-list" id="list"></ul>
     <div class="panel-foot">说明书仅作原文展示，不构成用药建议；剂量调整请遵医嘱。</div>
@@ -229,6 +324,24 @@
   </aside>
 </main>
 
+<div class="compare-bar" id="cmpBar" role="region" aria-label="对比栏">
+  <span class="lbl">对比</span>
+  <div class="cmp-chips" id="cmpChips"></div>
+  <button class="btn-jade" id="cmpGo" disabled>再选 2 个</button>
+  <button class="btn-ghost" id="cmpClear">清空</button>
+</div>
+
+<div class="modal" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="cmpTitle">药品说明书对比</h2>
+      <button class="icon-btn" id="cmpClose" aria-label="关闭对比">×</button>
+    </div>
+    <div class="cmp-scroll" id="cmpBody"></div>
+    <div class="panel-foot">空白表示该药未收录该字段，不代表没有风险；相互作用仅摘录说明书原文。</div>
+  </div>
+</div>
+
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -241,6 +354,17 @@ const metaEl = document.getElementById("meta");
 const qEl = document.getElementById("q");
 let timer = null;
 let current = "";
+let lastData = null;
+
+const FAV_KEY = "medqa.drug.fav";
+const favSet = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+const cmpSet = new Set();
+let onlyFav = false;
+
+function saveFav(){
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); } catch (e) {}
+  document.getElementById("favCount").textContent = favSet.size;
+}
 
 function renderKPI(d){
   document.getElementById("mTotal").textContent = d.total;
@@ -250,7 +374,9 @@ function renderKPI(d){
 
 function row(it){
   const has = it.has_label > 0;
-  return `<li>
+  const fav = favSet.has(it.name);
+  const cmp = cmpSet.has(it.name);
+  return `<li class="drug-item">
     <button class="drug-row" data-name="${esc(it.name)}" ${it.name === current ? 'aria-current="true"' : ""}>
       <span>
         <span class="drug-name">${esc(it.name)}</span>
@@ -259,7 +385,67 @@ function row(it){
       <span class="count">${it.diseases}<em>疾病</em></span>
       <span class="state ${has ? "has" : "none"}">${has ? "有说明书" : "待补"}</span>
     </button>
+    <span class="row-tools">
+      <button class="icon-btn fav" data-fav="${esc(it.name)}" aria-pressed="${fav}"
+              aria-label="${fav ? "取消收藏" : "收藏"}${esc(it.name)}" title="${fav ? "取消收藏" : "收藏"}">${fav ? "★" : "☆"}</button>
+      <button class="icon-btn cmp" data-cmp="${esc(it.name)}" aria-pressed="${cmp}"
+              aria-label="${cmp ? "移出对比" : "加入对比"}${esc(it.name)}" title="${cmp ? "移出对比" : "加入对比"}">＋</button>
+    </span>
   </li>`;
+}
+
+function paint(){
+  if (!lastData) return;
+  const q = qEl.value.trim();
+  const items = (lastData.items || []).filter(x => !onlyFav || favSet.has(x.name));
+  listEl.innerHTML = items.length
+    ? items.map(row).join("")
+    : `<li class="empty">${onlyFav
+        ? "收藏夹中没有匹配当前关键字的药品。点药品右侧的星标即可收藏。"
+        : `没有匹配「${esc(q)}」的药品。<br>试试更短的关键字，比如「霉素」。`}</li>`;
+}
+
+function updateCmp(){
+  const names = [...cmpSet];
+  const bar = document.getElementById("cmpBar");
+  bar.classList.toggle("on", names.length > 0);
+  document.getElementById("cmpChips").innerHTML = names.map(n =>
+    `<span class="cmp-chip">${esc(n)}<button data-uncmp="${esc(n)}" aria-label="移除${esc(n)}">×</button></span>`).join("");
+  const go = document.getElementById("cmpGo");
+  go.disabled = names.length < 2;
+  go.textContent = names.length < 2 ? `再选 ${2 - names.length} 个` : `对比 ${names.length} 个`;
+}
+
+async function openCompare(){
+  const names = [...cmpSet];
+  if (names.length < 2) return;
+  const body = document.getElementById("cmpBody");
+  document.getElementById("cmpModal").classList.add("on");
+  body.innerHTML = `<p class="empty">正在读取说明书…</p>`;
+
+  const tables = await Promise.all(names.map(n => j("/admin/drug/" + encodeURIComponent(n))));
+  const fields = ["规格", "用法用量", "适应症", "禁忌", "不良反应", "注意事项", "相互作用", "贮藏"];
+  let html = `<table class="cmp-table"><thead><tr><th>字段</th>${
+    names.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
+  for (const k of fields){
+    html += `<tr><th>${k}</th>` + tables.map(t => {
+      const v = (t.found && t.fields && t.fields[k]) || "";
+      return `<td>${v ? `<div class="cmp-cell">${esc(v)}</div>` : `<span class="miss">—</span>`}</td>`;
+    }).join("") + `</tr>`;
+  }
+  html += `</tbody></table>`;
+  body.innerHTML = html;
+}
+
+function renderMeta(){
+  if (!lastData) return;
+  const q = qEl.value.trim();
+  const shown = onlyFav
+    ? lastData.items.filter(x => favSet.has(x.name)).length : lastData.items.length;
+  metaEl.innerHTML = (q
+    ? `匹配 <b>${lastData.items.length}</b> 种药品 · 关键字「${esc(q)}」`
+    : `共 <b>${lastData.total}</b> 种药品，按关联疾病数排序`)
+    + (onlyFav ? ` · 收藏命中 <b>${shown}</b>` : "");
 }
 
 async function load(){
@@ -273,12 +459,9 @@ async function load(){
       return;
     }
     renderKPI(d);
-    metaEl.innerHTML = q
-      ? `匹配 <b>${d.items.length}</b> 种药品 · 关键字「${esc(q)}」`
-      : `共 <b>${d.total}</b> 种药品，按关联疾病数排序`;
-    listEl.innerHTML = d.items.length
-      ? d.items.map(row).join("")
-      : `<li class="empty">没有匹配「${esc(q)}」的药品。<br>试试更短的关键字，比如「霉素」。</li>`;
+    lastData = d;
+    renderMeta();
+    paint();
   }, 160);
 }
 
@@ -340,9 +523,52 @@ async function show(name){
 }
 
 listEl.addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn){
+    const n = favBtn.dataset.fav;
+    if (favSet.has(n)) favSet.delete(n); else favSet.add(n);
+    saveFav();
+    renderMeta();
+    paint();
+    return;
+  }
+  const cmpBtn = e.target.closest("[data-cmp]");
+  if (cmpBtn){
+    const n = cmpBtn.dataset.cmp;
+    if (cmpSet.has(n)) cmpSet.delete(n);
+    else if (cmpSet.size >= 3){ cmpBtn.title = "最多对比 3 个药品"; return; }
+    else cmpSet.add(n);
+    updateCmp();
+    paint();
+    return;
+  }
   const btn = e.target.closest(".drug-row");
   if (btn) show(btn.dataset.name);
 });
+
+document.getElementById("favFilter").addEventListener("click", e => {
+  onlyFav = !onlyFav;
+  e.currentTarget.setAttribute("aria-pressed", onlyFav ? "true" : "false");
+  renderMeta();
+  paint();
+});
+
+document.getElementById("cmpGo").addEventListener("click", openCompare);
+document.getElementById("cmpClear").addEventListener("click", () => {
+  cmpSet.clear(); updateCmp(); paint();
+});
+document.getElementById("cmpChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-uncmp]");
+  if (!b) return;
+  cmpSet.delete(b.dataset.uncmp);
+  updateCmp();
+  paint();
+});
+document.getElementById("cmpClose").addEventListener("click", closeCompare);
+document.getElementById("cmpModal").addEventListener("click", e => {
+  if (e.target.id === "cmpModal") closeCompare();
+});
+function closeCompare(){ document.getElementById("cmpModal").classList.remove("on"); }
 
 qEl.addEventListener("input", load);
 qEl.addEventListener("keydown", e => {
@@ -352,10 +578,15 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== qEl) {
     e.preventDefault(); qEl.focus();
   }
+  if (e.key === "Escape" && document.getElementById("cmpModal").classList.contains("on")) {
+    closeCompare();
+  }
 });
 
 // 支持 /drugs?q=药品名 直达，便于从问答页联想进入
 (function initFromUrl(){
+  saveFav();
+  updateCmp();
   const q = (new URLSearchParams(location.search).get("q") || "").trim();
   if (q) qEl.value = q;
   load();

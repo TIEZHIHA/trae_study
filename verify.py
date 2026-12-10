@@ -5,7 +5,7 @@
 
 覆盖：
   通用 V1–V8
-  方案 A VA1–VA17
+  方案 A VA1–VA18
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -92,7 +92,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA17 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA18 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -137,7 +137,7 @@ def v8_evidence():
          if not missing else f"缺证据 {missing}")
 
 
-# ================================================================ 方案 A VA1–VA17
+# ================================================================ 方案 A VA1–VA18
 def va1_crawler():
     sample = config.CRAWL_SAMPLE_DIR / "风热感冒_样例.html"
     record = crawl_file(sample)
@@ -414,6 +414,15 @@ def s2_backup_scope():
     return ("PASS" if not bad else "FAIL"), f"纳入 {len(files)} 文件，密钥类 {len(bad)}"
 
 
+def va18_drug_tools():
+    """药品收藏与对比：页面含本地收藏、对比栏与对比表实现。"""
+    html = (config.BASE_DIR / "web" / "drugs.html").read_text(encoding="utf-8")
+    keys = ("medqa.drug.fav", "compare-bar", "cmp-table", "data-cmp")
+    ok = all(k in html for k in keys)
+    return ("PASS" if ok else "FAIL"), \
+        f"收藏/对比页内实现，标记 {sum(k in html for k in keys)}/4"
+
+
 def s3_coverage():
     rel_ok = all(label in (schema.DRUG, schema.SYMPTOM, schema.CHECK, schema.PREVENT)
                  for label, _ in schema.FIELD_RELATION.values())
@@ -469,6 +478,7 @@ def main():
         ("VA15", "多轮指代", va15_context),
         ("VA16", "答案反馈回流", va16_feedback),
         ("VA17", "说明书字段完整", va17_labels_full),
+        ("VA18", "药品收藏对比", va18_drug_tools),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

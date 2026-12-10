@@ -21,6 +21,7 @@
 - 「用法用量」从待扩展升级为已实现：只回 `drug_labels` 的药监局说明书原文（用法用量/规格/适应症），不做个体化剂量建议；说明书缺失时返回 empty 并提示以说明书或处方为准。6 个说明书药名不在图谱节点中，故识别时先按说明书药名做问句最长匹配，再退回图谱 Drug 实体。
 - 说明书全字段导入：`_tmp/import_labels_full.py` 把 `_tmp/labels/labelA.csv`、`labelC.csv` 的规格/用法用量/适应症/不良反应/禁忌/注意事项/相互作用/贮藏/有效期写入 `drug_labels`，宿主机与容器各执行一次；CSV 中 7 行全字段为空，直接跳过，不补假值。
 - 「药物相互作用」从待扩展升级为已实现：问句里最长匹配两个说明书药名，只回说明书「相互作用」中提到对方药名的原句（每侧最多 400 字），两侧都没提到就返回 empty 并声明不能据此判断可同服；不做组合安全性推断。
+- 药品库收藏与对比：收藏存 `localStorage["medqa.drug.fav"]`；对比选择只在内存、最多 3 个，弹窗按规格/用法用量/适应症/禁忌/不良反应/注意事项/相互作用/贮藏 8 个字段并排展示说明书原文；空字段显示「—」并注明“不代表没有风险”。不新增后端接口。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -366,6 +367,15 @@
 - 修复：`schema.INTERACTION_INTRO` 末尾补「。」。
 - 结果：VA6/VA7 通过，摘录与提示语正常分隔。
 
+### 35. 2026-12-10 `node --check` 不可用
+
+- 时间：16:02
+- 操作：`node --check _tmp/drugs_check.js`
+- 报错原文：`node : 无法将“node”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。`
+- 根因：本机未安装 Node.js 或未加入 PATH，无法用 Node 校验浏览器脚本语法。
+- 修复：改用 Edge classic headless `--dump-dom` 执行页面脚本，再配合 browser_use 实际点击；`--dump-dom` 渲染出 263 个药品行（含 data-fav/data-cmp），证明脚本无语法错误。
+- 结果：收藏计数 2、对比栏 2 个药名、对比弹窗 8 行字段均正常，控制台无报错；证据截图 `evidence/demo-compare.jpg`。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -373,4 +383,5 @@
 - 图谱数据容器卷与宿主机 `medqa.db` 是两份文件（容器用命名卷 `medqa_medqa-data`，宿主机用 `D:\C\医药问答系统\medqa.db`）；说明书 29 条原本只在容器卷中，2026-12-10 已用 `docker cp` + `INSERT OR REPLACE` 同步到宿主机库，保证 `verify.py` 与容器行为一致。
 - 2026-12-10 说明书扩到 45 份（33 份含不良反应/禁忌/注意事项/相互作用等全字段），宿主机与容器卷均已导入。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
+- 本机无 Node.js（`node --check` 不可用），前端脚本用 Edge headless 渲染验证。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

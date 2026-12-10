@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b2a3d" />
+<title>RAG 检索 · 医药知识图谱问答系统</title>
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<style>
+  :root{
+    --bg:#f5f8f7; --card:#ffffff; --ink:#0b2a3d; --ink-2:#4a5b70; --ink-3:#8595a8;
+    --line:#dbe6e3; --brand:#185FA5; --brand-2:#12a594; --ok:#0f9d6b; --warn:#c9821a;
+    --danger:#c9384a; --shadow:0 1px 2px rgba(16,32,52,.06),0 12px 28px rgba(16,32,52,.07);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 420px at 12% -10%, #dbe8fa 0%, rgba(219,232,250,0) 62%),
+      radial-gradient(900px 380px at 100% 0%, #d9f2ee 0%, rgba(217,242,238,0) 58%),
+      var(--bg);
+    color:var(--ink); line-height:1.6; min-height:100vh;
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 56px}
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:18px 22px;border-radius:var(--radius);color:#fff;
+    background:linear-gradient(120deg,#0b2a3d 0%,#0b2a3d 55%,#0e7c6b 100%);
+    box-shadow:0 14px 30px rgba(11,42,61,.22);
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:260px}
+  .logo{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    font-weight:700;font-size:16px;letter-spacing:.5px}
+  .brand h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.3px}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:rgba(255,255,255,.76)}
+  .status{display:flex;align-items:center;gap:14px;font-size:12.5px;color:rgba(255,255,255,.9);flex-wrap:wrap}
+  .status a{color:inherit;text-decoration:none;font-size:13px}
+  .status a:hover{text-decoration:underline}
+  .dot{width:9px;height:9px;border-radius:50%;background:#8fe3c9;box-shadow:0 0 0 4px rgba(143,227,201,.22)}
+  .dot.bad{background:#ffb4b4;box-shadow:0 0 0 4px rgba(255,180,180,.2)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;margin-top:18px}
+  @media (max-width:920px){ .grid{grid-template-columns:minmax(0,1fr)} }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px}
+  .card + .card{margin-top:16px}
+  .card h2{margin:0 0 12px;font-size:14px;font-weight:650;color:var(--ink-2);
+    letter-spacing:.4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hint{font-size:12px;color:var(--ink-3);font-weight:400;letter-spacing:0}
+
+  .ask-row{display:flex;gap:10px;align-items:stretch}
+  textarea{flex:1;min-height:76px;resize:vertical;padding:13px 14px;border-radius:11px;
+    border:1px solid #c9d6e6;background:#fbfdff;color:var(--ink);font:inherit;font-size:15px;
+    outline:none;transition:border-color .15s,box-shadow .15s}
+  textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+  button{font:inherit;cursor:pointer;border-radius:11px;border:1px solid transparent;
+    transition:transform .06s,filter .15s}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:linear-gradient(135deg,#1a6bb8,#12988f);color:#fff;font-weight:600;
+    padding:0 22px;font-size:14.5px;min-width:96px}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid #d7e2ef;background:#f7fafd;color:var(--ink-2);border-radius:999px;
+    padding:5px 12px;font-size:12.5px;cursor:pointer}
+  .chip:hover{border-color:var(--brand);color:var(--brand);background:#eef5fd}
+
+  .answer-empty{color:var(--ink-3);font-size:13.5px;padding:14px 2px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;
+    font-size:11.5px;font-weight:700;letter-spacing:.4px;border:1px solid transparent}
+  .pill.ok{color:#0a7a54;background:#e6f7f0;border-color:#bfe9d8}
+  .pill.empty{color:#a26a06;background:#fdf3e0;border-color:#f2ddb4}
+  .pill.engine{color:#0e4d7d;background:#eef5fd;border-color:#dbe9f8}
+  .answer-text{font-size:15px;color:var(--ink);margin:12px 0 2px;white-space:pre-wrap}
+  .answer-text .cite{color:var(--brand);font-weight:700}
+  .notice{margin-top:10px;font-size:12.5px;color:var(--warn);background:#fdf6e8;
+    border:1px solid #f0e0bd;border-radius:9px;padding:8px 11px}
+
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+  @media (max-width:560px){ .meta{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .meta .k{font-size:11px;color:var(--ink-3);letter-spacing:.3px}
+  .meta .v{font-size:13.5px;color:var(--ink);font-weight:600;margin-top:2px;word-break:break-all}
+
+  .evidence{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+  .evidence h3,.timing h3{margin:0 0 8px;font-size:12px;color:var(--ink-3);
+    font-weight:600;letter-spacing:.4px}
+  .ev{border:1px solid #e2ecf7;background:#f8fbff;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .ev .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+  .ev .no{color:#0e4d7d;background:#eef5fd;border:1px solid #dbe9f8;border-radius:6px;
+    padding:1px 7px;font-weight:700}
+  .ev .tt{color:var(--ink);font-weight:650;font-size:12.5px}
+  .ev .tx{margin-top:6px;font-size:12.8px;color:var(--ink-2);word-break:break-word}
+
+  .timing{margin-top:14px}
+  .bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  @media (max-width:560px){ .bars{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .bar{background:#f6f9fd;border:1px solid #e6eef7;border-radius:9px;padding:8px 9px}
+  .bar .l{font-size:10.5px;color:var(--ink-3)}
+  .bar .n{font-size:13px;font-weight:650;color:var(--brand);margin-top:1px}
+
+  .stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{background:#f7fafd;border:1px solid #e5eef8;border-radius:11px;padding:10px 12px}
+  .stat .n{font-size:19px;font-weight:700;color:var(--brand);line-height:1.25}
+  .stat .l{font-size:11.5px;color:var(--ink-3)}
+  .kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;
+    padding:6px 0;border-bottom:1px dashed #eef2f7}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--ink-3)}
+  .kv .v{color:var(--ink);font-weight:600;text-align:right;word-break:break-all}
+  .empty-note{font-size:12.5px;color:var(--ink-3);padding:6px 0}
+  .steps{margin:0;padding-left:18px;font-size:12.8px;color:var(--ink-2)}
+  .steps li{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);
+    background:#0f1b2d;color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:9;max-width:86vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{margin-top:22px;text-align:center;font-size:12px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">RAG</div>
+      <div>
+        <h1>RAG 检索问答</h1>
+        <p>Qdrant 向量库 + 说明书原文片段　·　答案逐句带引用，不编造</p>
+      </div>
+    </div>
+    <div class="status">
+      <a href="/">智能问答</a>
+      <a href="/lookup">疾病/症状</a>
+      <a href="/drugs">药物库</a>
+      <a href="/triage">智能分诊</a>
+      <a href="/audit">数据审计</a>
+      <span class="dot" id="dot"></span>
+      <span id="engineText">读取引擎状态…</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section>
+      <div class="card">
+        <h2>检索提问 <span class="hint">例如：阿莫西林一次吃多少 / 布洛芬的不良反应</span></h2>
+        <div class="ask-row">
+          <textarea id="q" placeholder="输入一个医学问题，系统会检索原文片段并给出带引用的答案"></textarea>
+          <button class="btn-primary" id="send">检索</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="card">
+        <h2>答案
+          <span class="hint" id="answerHint">等待检索</span>
+        </h2>
+        <div class="answer-empty" id="answerBody">检索结果会显示答案、引用编号、证据片段与五段耗时。</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>引擎状态 <button class="chip" id="refresh">刷新</button></h2>
+        <div class="stat-row">
+          <div class="stat"><div class="n" id="sPoints">-</div><div class="l">向量点数</div></div>
+          <div class="stat"><div class="n" id="sChunks">-</div><div class="l">镜像块数</div></div>
+        </div>
+        <div id="engineBox"><div class="empty-note">读取中…</div></div>
+      </div>
+
+      <div class="card">
+        <h2>检索链路 <span class="hint">五段耗时</span></h2>
+        <ol class="steps">
+          <li>查询向量化（qwen3-embedding:0.6b）</li>
+          <li>Qdrant 向量召回 + 实体过滤</li>
+          <li>词面重合重排</li>
+          <li>抽取式答案 / 本地小模型组织</li>
+          <li>引用校验，失败退回抽取式</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>说明 <span class="hint">方案 B</span></h2>
+        <div class="empty-note">
+          答案只使用检索到的原文片段，编号与下方证据一一对应；
+          未检索到就明确说“未收录”，不生成未出现的内容。
+          Qdrant 不可用时自动退回 SQLite 向量表，状态栏会如实标注。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>RAG 答案来自知识库原文片段，仅供健康科普参考，不能替代医生面诊与处方。</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const EXAMPLES = [
+  "阿莫西林一次吃多少",
+  "阿司匹林和对乙酰氨基酚能一起吃吗",
+  "高血压需要做什么检查",
+  "2型糖尿病有哪些症状",
+  "布洛芬的不良反应",
+];
+let lastAnswer = "";
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function cite(s){ return esc(s).replace(/\[(\d+)\]/g, '<span class="cite">[$1]</span>'); }
+function bar(label, v){
+  return `<div class="bar"><div class="l">${label}</div><div class="n">${Number(v ?? 0).toFixed(2)}</div></div>`;
+}
+
+async function loadStatus(){
+  try{
+    const d = await (await fetch("/api/rag/status")).json();
+    const q = d.qdrant || {};
+    $("dot").classList.remove("bad");
+    $("engineText").textContent = `${d.store} · ${q.points ?? 0} 点`;
+    $("sPoints").textContent = q.points ?? 0;
+    $("sChunks").textContent = d.chunks ?? 0;
+    const emb = d.embed || {}, llm = d.llm || {};
+    $("engineBox").innerHTML = `
+      <div class="kv"><span class="k">存储</span><span class="v">${esc(d.store)}</span></div>
+      <div class="kv"><span class="k">集合</span><span class="v">${esc(q.collection || d.collection || "-")}</span></div>
+      <div class="kv"><span class="k">维度 / 距离</span><span class="v">${q.size ?? 0} / ${esc(q.distance || "-")}</span></div>
+      <div class="kv"><span class="k">向量模型</span><span class="v">${esc(emb.model || "-")} ${emb.available ? "已就绪" : "不可用"}</span></div>
+      <div class="kv"><span class="k">本地小模型</span><span class="v">${llm.enabled ? (llm.available ? esc(llm.model) : "已开启但未就绪") : "未开启（抽取式）"}</span></div>`;
+  }catch(e){
+    $("dot").classList.add("bad");
+    $("engineText").textContent = "引擎状态不可用";
+    $("engineBox").innerHTML = '<div class="empty-note">无法读取 /api/rag/status</div>';
+  }
+}
+
+function renderChips(){
+  $("chips").innerHTML = EXAMPLES.map(q =>
+    `<span class="chip" data-q="${esc(q)}">${esc(q)}</span>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(el => {
+    el.addEventListener("click", () => { $("q").value = el.dataset.q; ask(); });
+  });
+}
+
+async function ask(){
+  const q = $("q").value.trim();
+  if (!q){ toast("请先输入问题"); $("q").focus(); return; }
+  const btn = $("send"); btn.disabled = true; btn.textContent = "检索中";
+  $("answerHint").textContent = "检索中…";
+  try{
+    const res = await fetch("/api/rag", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question:q}),
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+    lastAnswer = d.answer || "";
+    render(d);
+    loadStatus();
+  }catch(e){
+    $("answerHint").textContent = "检索失败";
+    $("answerBody").innerHTML = `<span class="pill empty">错误</span>
+      <div class="answer-text">${esc(e.message || "服务异常")}</div>`;
+  }finally{
+    btn.disabled = false; btn.textContent = "检索";
+  }
+}
+
+function render(d){
+  const t = d.timings || {};
+  $("answerHint").textContent = `${d.engine} · ${t.total ?? 0} ms · ${d.store}`;
+  const ev = (d.evidence || []).map(e => `
+    <div class="ev">
+      <div class="hd"><span class="no">[${e.n}]</span><span class="tt">${esc(e.title || "原文")}</span>
+        <span>${esc(e.section || "")}</span><span>· ${esc(e.source || "")}</span>
+        <span>· 相似度 ${Number(e.score || 0).toFixed(3)}</span></div>
+      <div class="tx">${esc(e.text)}</div>
+    </div>`).join("") || '<div class="empty-note">本次没有召回原文片段。</div>';
+
+  $("answerBody").innerHTML = `
+    <div><span class="pill ${d.status}">${d.status === "ok" ? "检索命中" : "无结果兜底"}</span>
+      <span class="pill engine" style="margin-left:6px">${esc(d.engine)}</span></div>
+    <div class="answer-text">${cite(d.answer || "")}</div>
+    ${d.notice ? `<div class="notice">${esc(d.notice)}</div>` : ""}
+    <div class="meta">
+      <div><div class="k">召回片段</div><div class="v">${(d.evidence || []).length}</div></div>
+      <div><div class="k">命中实体</div><div class="v">${esc((d.entities || []).join("、") || "—")}</div></div>
+      <div><div class="k">存储</div><div class="v">${esc(d.store || "—")}</div></div>
+      <div><div class="k">总耗时</div><div class="v">${t.total ?? 0} ms</div></div>
+    </div>
+    <div class="evidence"><h3>证据片段</h3>${ev}</div>
+    <div class="timing"><h3>分段耗时（ms）</h3><div class="bars">
+      ${bar("向量化", t.embed)}${bar("检索", t.search)}${bar("重排", t.rerank)}
+      ${bar("生成", t.generate)}${bar("总计", t.total)}
+    </div></div>`;
+}
+
+$("send").addEventListener("click", ask);
+$("q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); ask(); }
+});
+$("refresh").addEventListener("click", loadStatus);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+
+(async function init(){
+  renderChips();
+  await loadStatus();
+  const preset = new URLSearchParams(location.search).get("q");
+  if (preset){ $("q").value = preset; ask(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿==================================================================
+ 医药知识图谱问答系统 · 验收对照验证
+ 项目目录: D:\C\医药问答系统
+ 模型: 已加载
+==================================================================
+[PASS] V1 容器健康  --  compose 服务 Up=3
+[PASS] V2 组件连通  --  sqlite=ok graph=1276节点/1597关系
+[PASS] V3 一键启动  --  up.ps1/up.sh 齐备，服务在线
+[PASS] V4 全量验证  --  本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB7 / S1–S4）
+[SKIP] V5 跨平台一致  --  仅 Windows 已跑；macOS 需另一台机器验证
+[PASS] V6 复现性  --  重连前后 1276/1597 -> 1276/1597
+[PASS] V7 演示可达  --  网页/清单/移动壳齐备，/ask=ok
+[PASS] V8 证据留痕  --  证据 48 份，验证日志=有
+[PASS] VA1 采集与解析  --  字段缺失=[] 异常兜底=ok
+[PASS] VA2 清洗  --  去标签=True 去重=True 空值=True 剂量保留=True
+[PASS] VA3 分词  --  感冒药物治疗 -> 感冒/药物/治疗
+[PASS] VA4 建图幂等  --  二次新增=0 方向异常=0 唯一索引=True 节点=1276
+[PASS] VA5 模型产物  --  best_f1=1.0 曲线最大=1.0 curves.png=True
+[PASS] VA6 问答链路  --  10 条用例全中，参数化查询=True
+[PASS] VA7 9 类问句边界  --  官方 9 类 6 实现 / 3 待扩展 并发症=ask_complication/pending 治疗周期=pending 可能疾病=ok 用法用量=ok 相互作用=ok
+[PASS] VA8 需求映射三步  --  trace=['1.preprocess', '2.ner', '3.intent', '4.route', '5.query', '6.answer']
+[PASS] VA9 排查顺序与日志  --  空结果=empty 日志落库=True 三类日志=True
+[PASS] VA10 图谱错误修复  --  检出={'duplicate': 1, 'orphan': 2, 'reverse': 1, 'mojibake': 1} 修复=6 残留=0
+[PASS] VA11 运行指标基线  --  total=2.0ms model=1.14ms NER=1.0 intent=0.96 回归=100.0%
+[PASS] VA12 迭代与上下文  --  文档含权威数据源/指标绑定/上下文三要素
+[PASS] VA13 智能分诊规则  --  红旗=red 孕妇发热=orange 轻症=green 相关疾病=5
+[PASS] VA14 搜索联想  --  3 类联想均命中
+[PASS] VA15 多轮指代  --  首轮=ok 追问=ok 沿用实体=风热感冒
+[PASS] VA16 答案反馈回流  --  反馈=3 没帮助=2 缺口首位=测试问题
+[PASS] VA17 说明书字段完整  --  说明书 45 份，字段覆盖 {'不良反应': 33, '相互作用': 33, '禁忌': 28, '注意事项': 32}
+[PASS] VA18 药品收藏对比  --  收藏/对比页内实现，标记 4/4
+[PASS] VA19 页面一致性  --  6 页 + 移动壳一致性检查，问题 无
+[PASS] VB1 Qdrant 集合与状态  --  store=qdrant size=1024 distance=Cosine points=830
+[PASS] VB2 灌库幂等  --  首次 新0/跳830，二次 新0 store=qdrant points=830
+[PASS] VB3 检索非空  --  status=ok 证据=4 engine=extractive store=qdrant
+[PASS] VB4 空问题兜底  --  HTTP=400 error=question 不能为空
+[PASS] VB5 引用覆盖  --  引用 4 处（[1, 2, 3, 4]），证据 4 条，来源/小节完整=True
+[PASS] VB6 五段耗时  --  {'embed': 53.68, 'search': 7.13, 'rerank': 0.14, 'generate': 0.08, 'total': 62.33}
+[PASS] VB7 RAG 页面可达  --  HTTP=200 标记 3/3
+[PASS] D6 PWA 可安装性  --  manifest=standalone 图标=True SW=True 注册=True
+[PASS] S1 SQL 注入面  --  未发现 f-string 拼 SQL
+[PASS] S2 备份范围  --  纳入 73 文件，密钥类 0
+[PASS] S3 关系与意图覆盖  --  关系映射正确；官方 9 类实现 6 / 待扩展 3（治疗方案、并发症、治疗周期）
+[PASS] S4 敏感模式自检  --  漏检 [] 正常文本误报 False
+------------------------------------------------------------------
+ 结果：PASS 38 / FAIL 0 / SKIP 1，共 39 项
+ 跳过项：V5
+==================================================================

@@ -16,6 +16,10 @@ services:
       ENABLE_MODEL: "true"
       # 本地 Ollama 跑在宿主机 11435（Windows 版 Ollama 占用 11434）
       OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11435}
+      # RAG（方案 B）：容器内走 compose 网络访问 qdrant
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      RAG_LLM: ${RAG_LLM:-0}
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-qwen2.5:0.5b}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -49,5 +53,15 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: medqa_qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - medqa-qdrant:/qdrant/storage
+    restart: unless-stopped
+
 volumes:
   medqa-data:
+  medqa-qdrant:

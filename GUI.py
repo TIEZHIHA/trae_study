@@ -6,6 +6,10 @@
   GET  /manifest.json        PWA manifest
   GET  /health               组件健康（含模型与后台任务）
   POST /ask                  问答主接口
+  POST /api/rag              RAG 检索问答（方案 B）
+  GET  /api/rag/status       RAG 引擎状态
+  POST /admin/rag/ingest     RAG 灌库（增量/重建）
+  GET  /rag                  RAG 检索页
   GET  /demo/cases           演示用例
   GET  /admin/kb/stats       知识库统计
   POST /admin/kb/sync        立即同步 inbox
@@ -29,6 +33,8 @@ import config
 import audit
 import embed
 import qa_service
+import rag as rag_service
+from rag.ingest import run as rag_ingest
 import runtime
 import schema
 import storage
@@ -68,6 +74,15 @@ class BackupBody(BaseModel):
 
 class ApproveBody(BaseModel):
     doc_id: str = ""
+
+
+class RagBody(BaseModel):
+    question: str = ""
+    top_k: int = 0
+
+
+class RagIngestBody(BaseModel):
+    rebuild: bool = False
 
 
 @asynccontextmanager
@@ -171,6 +186,16 @@ def triage_page():
                         headers={"Cache-Control": "no-store"})
 
 
+@app.get("/rag", response_class=HTMLResponse)
+def rag_page():
+    """RAG 检索网页版：问题 -> 原文片段 -> 带引用的答案与分段耗时。"""
+    page = config.BASE_DIR / "web" / "rag.html"
+    if not page.exists():
+        return HTMLResponse("<h1>web/rag.html 缺失</h1>", status_code=500)
+    return HTMLResponse(page.read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/triage/options")
 def triage_options():
     """分诊页选项：人群、病程、红旗症状、常见症状（按图谱关联疾病数排序）。"""
@@ -250,6 +275,7 @@ def health():
             "qa": {"ok": True, "threshold": config.CONF_THRESHOLD},
             "model": qa_service.model_info(),
             "scheduler": {"ok": True, **runtime.status()},
+            "rag": rag_service.summary(),
         },
         "questions": storage.qb_count(),
         "pending": storage.pending_count(),
@@ -261,6 +287,25 @@ def ask(body: AskBody):
     if not body.question.strip():
         return JSONResponse({"error": "question 不能为空"}, status_code=400)
     return qa_service.ask(body.question, context=body.context)
+
+
+@app.post("/api/rag")
+def api_rag(body: RagBody):
+    """RAG 检索问答：返回抽取式答案、原文引用与五段耗时。"""
+    if not body.question.strip():
+        return JSONResponse({"error": "question 不能为空"}, status_code=400)
+    return rag_service.answer(body.question, top_k=body.top_k or None)
+
+
+@app.get("/api/rag/status")
+def api_rag_status():
+    return rag_service.status()
+
+
+@app.post("/admin/rag/ingest")
+def admin_rag_ingest(body: RagIngestBody | None = None):
+    """灌库入口：默认增量，rebuild=true 时清空重建。"""
+    return rag_ingest(rebuild=bool(body and body.rebuild))
 
 
 @app.get("/demo/cases")

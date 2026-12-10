@@ -6,6 +6,7 @@
 覆盖：
   通用 V1–V8
   方案 A VA1–VA19
+  方案 B VB1–VB7（RAG：Qdrant 状态 / 灌库幂等 / 检索 / 空问题兜底 / 引用 / 耗时 / 页面）
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -17,6 +18,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -59,6 +61,29 @@ def http_json(path, method="GET", payload=None, timeout=3):
         return None
 
 
+def http_status(path, method="GET", payload=None, timeout=8):
+    """返回 (HTTP状态码, 解析后的 JSON/原始文本)；连不上返回 (0, None)。"""
+    data = json.dumps(payload or {}, ensure_ascii=False).encode("utf-8") \
+        if method == "POST" else None
+    req = urllib.request.Request(BASE_URL + path, data=data, method=method,
+                                 headers={"Content-Type": "application/json"} if data else {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read().decode("utf-8", errors="replace")
+            try:
+                return r.status, json.loads(body)
+            except ValueError:
+                return r.status, {"raw": body}
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")
+        try:
+            return e.code, json.loads(body)
+        except ValueError:
+            return e.code, {"raw": body}
+    except Exception:
+        return 0, None
+
+
 # ================================================================ 通用 V1–V8
 def v1_container():
     if not shutil.which("docker"):
@@ -92,7 +117,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB7 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -400,6 +425,103 @@ def va17_labels_full():
     return ("PASS" if ok else "FAIL"), f"说明书 {total} 份，字段覆盖 {counts}"
 
 
+# ================================================================ 方案 B VB1–VB7（RAG）
+RAG_QUESTION = "阿莫西林一次吃多少"
+
+
+def vb1_rag_store():
+    """Qdrant 集合存在且为 1024 维 Cosine，状态不把降级说成 Qdrant。"""
+    code, d = http_status("/api/rag/status", timeout=10)
+    if not d:
+        return "SKIP", "服务未启动，无法读取 /api/rag/status"
+    q = d.get("qdrant") or {}
+    ok = (d.get("store") == "qdrant" and int(q.get("size") or 0) == 1024
+          and q.get("distance") == "Cosine" and int(q.get("points") or 0) > 0)
+    return ("PASS" if ok else "FAIL"), \
+        f"store={d.get('store')} size={q.get('size')} distance={q.get('distance')} " \
+        f"points={q.get('points')}"
+
+
+def vb2_rag_ingest():
+    """灌库幂等：连续两次增量，第二次新增为 0。"""
+    code, first = http_status("/admin/rag/ingest", "POST", {}, timeout=600)
+    if not first:
+        return "SKIP", "服务未启动，无法触发灌库"
+    code2, second = http_status("/admin/rag/ingest", "POST", {}, timeout=600)
+    ok = (first.get("ok") and second and second.get("ok")
+          and second.get("added") == 0 and second.get("scanned") == first.get("scanned"))
+    return ("PASS" if ok else "FAIL"), \
+        f"首次 新{first.get('added')}/跳{first.get('skipped')}，" \
+        f"二次 新{second.get('added') if second else 'None'} " \
+        f"store={first.get('store')} points={first.get('points')}"
+
+
+def vb3_rag_retrieval():
+    """检索非空：真实问题能召回原文片段并给出非空答案。"""
+    code, d = _rag_post(RAG_QUESTION)
+    if not d:
+        return "SKIP", "服务未启动，无法调用 /api/rag"
+    ok = (code == 200 and d.get("status") == "ok" and len(d.get("evidence") or []) > 0
+          and bool(d.get("answer")))
+    return ("PASS" if ok else "FAIL"), \
+        f"status={d.get('status')} 证据={len(d.get('evidence') or [])} " \
+        f"engine={d.get('engine')} store={d.get('store')}"
+
+
+def vb4_rag_empty():
+    """空问题兜底：直接 400，不返回编造答案。"""
+    code, d = http_status("/api/rag", "POST", {"question": "   "}, timeout=10)
+    if not d and code == 0:
+        return "SKIP", "服务未启动"
+    ok = code == 400 and bool(d.get("error")) and not d.get("answer")
+    return ("PASS" if ok else "FAIL"), \
+        f"HTTP={code} error={d.get('error') if d else None}"
+
+
+def vb5_rag_citations():
+    """引用覆盖：答案里的 [n] 全部落在证据范围内，证据自带来源与小节。"""
+    code, d = _rag_post(RAG_QUESTION)
+    if not d:
+        return "SKIP", "服务未启动"
+    evidence = d.get("evidence") or []
+    cites = [int(n) for n in re.findall(r"\[(\d+)\]", d.get("answer") or "")]
+    valid = bool(cites) and all(1 <= n <= len(evidence) for n in cites)
+    complete = bool(evidence) and all(
+        e.get("source") and e.get("section") and e.get("text") for e in evidence)
+    ok = code == 200 and valid and complete
+    return ("PASS" if ok else "FAIL"), \
+        f"引用 {len(cites)} 处（{cites[:6]}），证据 {len(evidence)} 条，" \
+        f"来源/小节完整={complete}"
+
+
+def vb6_rag_timings():
+    """五段耗时齐备且总计为正。"""
+    code, d = _rag_post(RAG_QUESTION)
+    if not d:
+        return "SKIP", "服务未启动"
+    t = d.get("timings") or {}
+    need = ("embed", "search", "rerank", "generate", "total")
+    ok = all(k in t for k in need) and float(t.get("total") or 0) > 0
+    return ("PASS" if ok else "FAIL"), \
+        f"{({k: t.get(k) for k in need})}"
+
+
+def vb7_rag_page():
+    """RAG 页面可达且包含问答脚本与证据区块标记。"""
+    code, d = http_status("/rag", timeout=10)
+    if not d:
+        return "SKIP", "服务未启动"
+    html = (d.get("raw") or "") if isinstance(d, dict) else ""
+    keys = ("RAG 检索", "证据片段", "/api/rag")
+    ok = code == 200 and all(k in html for k in keys) and "web/rag.html 缺失" not in html
+    return ("PASS" if ok else "FAIL"), \
+        f"HTTP={code} 标记 {sum(k in html for k in keys)}/3"
+
+
+def _rag_post(question):
+    return http_status("/api/rag", "POST", {"question": question}, timeout=120)
+
+
 # ================================================================ 静态 S1–S4
 def s1_sql_injection():
     offenders = []
@@ -434,9 +556,9 @@ def va19_page_consistency():
     pages = {
         "web/index.html": "/", "web/lookup.html": "/lookup",
         "web/drugs.html": "/drugs", "web/triage.html": "/triage",
-        "web/audit.html": "/audit",
+        "web/audit.html": "/audit", "web/rag.html": "/rag",
     }
-    need = {"/", "/lookup", "/drugs", "/triage", "/audit"}
+    need = {"/", "/lookup", "/drugs", "/triage", "/audit", "/rag"}
     issues = []
     for p, self_url in pages.items():
         h = (config.BASE_DIR / p).read_text(encoding="utf-8")
@@ -463,7 +585,7 @@ def va19_page_consistency():
         if '"theme_color": "#0b2a3d"' not in (config.BASE_DIR / m).read_text(encoding="utf-8"):
             issues.append(f"{m}:theme")
     return ("PASS" if not issues else "FAIL"), \
-        f"5 页 + 移动壳一致性检查，问题 {issues or '无'}"
+        f"6 页 + 移动壳一致性检查，问题 {issues or '无'}"
 
 
 def s3_coverage():
@@ -526,6 +648,13 @@ def main():
         ("VA17", "说明书字段完整", va17_labels_full),
         ("VA18", "药品收藏对比", va18_drug_tools),
         ("VA19", "页面一致性", va19_page_consistency),
+        ("VB1", "Qdrant 集合与状态", vb1_rag_store),
+        ("VB2", "灌库幂等", vb2_rag_ingest),
+        ("VB3", "检索非空", vb3_rag_retrieval),
+        ("VB4", "空问题兜底", vb4_rag_empty),
+        ("VB5", "引用覆盖", vb5_rag_citations),
+        ("VB6", "五段耗时", vb6_rag_timings),
+        ("VB7", "RAG 页面可达", vb7_rag_page),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

@@ -25,6 +25,15 @@ fi
 for _ in $(seq 1 60); do
   if curl -sf http://127.0.0.1:8000/health >/dev/null 2>&1; then
     echo "[up] 服务就绪 http://127.0.0.1:8000"
+    # RAG 首次启动自动灌库（embedding 不可用时跳过，不阻塞启动）
+    chunks=$(curl -sf http://127.0.0.1:8000/api/rag/status 2>/dev/null \
+      | python3 -c "import sys,json;print(json.load(sys.stdin).get('chunks',0))" 2>/dev/null || echo 0)
+    if [ "${chunks:-0}" = "0" ]; then
+      echo "[up] RAG 索引为空，开始灌库（首次较慢）"
+      curl -sf -X POST -H "Content-Type: application/json" -d '{}' \
+        http://127.0.0.1:8000/admin/rag/ingest >/dev/null 2>&1 \
+        && echo "[up] RAG 灌库完成" || echo "[up] RAG 灌库跳过（embedding 不可用）"
+    fi
     exit 0
   fi
   sleep 1

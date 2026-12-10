@@ -24,6 +24,9 @@
 - 药品库收藏与对比：收藏存 `localStorage["medqa.drug.fav"]`；对比选择只在内存、最多 3 个，弹窗按规格/用法用量/适应症/禁忌/不良反应/注意事项/相互作用/贮藏 8 个字段并排展示说明书原文；空字段显示「—」并注明“不代表没有风险”。不新增后端接口。
 - 全站视觉统一：`--ink:#0b2a3d`、`--paper:#f5f8f7`、`--line:#dbe6e3`；首页与移动端顶栏渐变改为深墨蓝→药房绿，审计页顶栏改为深墨蓝、强调色改药房绿；`theme-color` 与两份 manifest 同步为 #0b2a3d。新增 VA19 静态检查导航、免责声明、主题色与 PWA 注册。
 - 官方 9 类问句口径落地：`schema.INTENT_OFFICIAL` 固定九类；当前实现 6 类（推荐药物/药物相互作用/症状表现/可能疾病/预防措施/相关检查），待扩展 3 类（治疗方案/并发症/治疗周期）。「并发症」不再误路由到「可能疾病」，改为 `ask_complication` 待扩展并给出 `HAS_COMPLICATION` 关系路径；S3/VA7 改为官方 9 类口径。
+- 方案 B（RAG）不替换 A：新增 `/rag` 与 `/api/rag`，Qdrant 存 1024 维向量（集合 `medqa_chunks`，Cosine），元数据仍在 SQLite；灌库时同步写 `rag_chunks` 镜像，Qdrant 掉线自动降级并在状态里标注 `sqlite-fallback`，不谎报。
+- RAG 默认抽取式：只回召回原文句并标 `[n]`，`RAG_LLM=1` 且 `qwen2.5:0.5b` 就绪才用模型组织答案；模型输出无引用或引用越界直接退回抽取式，禁止编造。
+- 切块以「疾病/药品 + 小节」为单位，≤420 字、重叠 60，`chunk_id=sha1(text)` 幂等；查询侧加 `Instruct:` 前缀，文档侧不加，符合 qwen3-embedding 非对称用法。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -405,6 +408,60 @@
 - 修复：改用专用 Grep 工具检索（或写脚本文件），不再在 PowerShell 内联带引号的正则。
 - 结果：准确定位到 qa_service 第 582 行的待扩展分支。
 
+### 39. 2026-12-10 docker compose exec 内联 Python 被 PowerShell 截断
+
+- 时间：17:04
+- 操作：`docker compose exec -T app sh -c "cat ...; echo ---; python -c \"import rag; print(...)\""`
+- 报错原文：`ParserError: ... 表达式或语句中包含意外的标记`，命令未执行。
+- 根因：PowerShell 5 对双引号内再嵌套 `\"` 的解析与 POSIX shell 不同，字符串被提前截断。
+- 修复：拆成单条 `docker compose exec -T app cat /app/rag/__init__.py`，不再在一条命令里嵌套引号。
+- 结果：正常读到容器内文件内容，确认代码已更新。
+
+### 40. 2026-12-10 RAG 灌库接口第二次调用 500（module 覆盖函数）
+
+- 时间：17:03
+- 操作：`verify.py` VB2 连续两次 POST `/admin/rag/ingest`
+- 报错原文：首次 `新0/跳830`，二次 `新None`；`docker compose logs app` 显示 `TypeError: 'module' object is not callable`，位置 `GUI.py:307 admin_rag_ingest`。
+- 根因：`rag/__init__.py` 里定义了名为 `ingest` 的函数，函数体 `from .ingest import run` 首次调用时导入子模块，Python 把包属性 `rag.ingest` 覆盖成模块对象；首次调用因函数对象已在栈上而成功，第二次解析到模块即报错。
+- 修复：`rag/__init__.py` 不再暴露 `ingest`；`GUI.py` 改为 `from rag.ingest import run as rag_ingest`，接口直接调用 `rag_ingest(...)`。
+- 结果：两次调用均 HTTP 200，第二次 `added=0`，VB2 转 PASS。
+
+### 41. 2026-12-10 抽取式答案只摘到“口服。”丢掉剂量
+
+- 时间：17:01
+- 操作：`/api/rag` 问「阿莫西林一次吃多少」
+- 现象：第一条引用是「阿莫西林说明书·用法用量：口服。」，真正的剂量句「成人一次0.5g…」被挤到后面。
+- 根因：`_best_sentence` 先按句号切分，结构前缀「阿莫西林说明书·用法用量」与问题重合度高，抢走了最佳句。
+- 修复：切句前先去掉「≤24 字 + 冒号」的结构前缀，再按重合度选句。
+- 结果：首条引用变为「成人一次0.5g，每6～8小时1次，一日剂量不超过4g；」，答案可读性恢复。
+
+### 42. 2026-12-10 .NET ZipFile 不跟随 PowerShell 当前目录
+
+- 时间：17:11
+- 操作：`Set-Location D:\C\医药问答系统` 后，用 `[System.IO.Compression.ZipFile]::OpenRead("dist\...zip")` 校验提交包。
+- 报错原文：`未能找到路径“C:\Users\YIFAN\...\temp_20261015_01\dist\26215150425_王茂麒_A.zip”的一部分。`
+- 根因：.NET 的进程当前目录不会随 PowerShell `Set-Location` 改变，相对路径落到了工具默认工作目录。
+- 修复：改用绝对路径 `D:\C\医药问答系统\dist\26215150425_王茂麒_A.zip`。
+- 结果：成功列出包内条目，确认 `rag/`、`web/rag.html`、`docs/方案B.md`、`evidence/demo-rag.png` 均已打包。
+
+### 43. 2026-12-10 GitHub 推送连续两次网络失败
+
+- 时间：17:13
+- 操作：`git push`（本地提交已生成，HEAD 在 main）
+- 报错原文：第一次 `fatal: unable to access 'https://github.com/TIEZHIHA/trae_study.git/': Recv failure: Connection was reset`；等待 5 秒重试 `Failed to connect to github.com:443 after 21093 ms: Could not connect to server`。
+- 根因：本机到 GitHub 443 的网络中断，与仓库/凭据无关；此前 12-10 也出现过同类中断。
+- 修复：三次尝试均失败后停止重试，本地提交保留；网络恢复后执行 `git push` 即可。
+- 结果：提交在本地 `main`，远端尚未更新（需补推）。
+
+### 44. 2026-12-10 探针输出被 Select-Object 截断导致退出码 -1
+
+- 时间：17:14
+- 操作：停掉 Qdrant 后运行 `_tmp\rag_probe.py`，管道接 `Select-Object -First 8`。
+- 报错原文：`Command failed with exit code -1`，但已输出的降级结果正常。
+- 根因：`Select-Object -First` 达到条数后关闭管道，Python 写 stdout 触发 broken pipe，进程以 -1 退出；并非降级逻辑失败。
+- 修复：后续探针不加 `Select-Object` 截断，或直接看完整输出。
+- 结果：降级验证通过——`store=sqlite-fallback`、830 块可检索、答案仍带引用；Qdrant 重启后 `store=qdrant` 恢复。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -415,3 +472,5 @@
 - 本机无 Node.js（`node --check` 不可用），前端脚本用 Edge headless 渲染验证。
 - Edge 无头有约 500px 最小布局宽度，手机端截图用 `_tmp/shot_mobile_cdp.py`（CDP `Emulation.setDeviceMetricsOverride`），不要用 `--window-size=390`。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。
+- 2026-12-10 起 compose 增加 `qdrant`（容器 `medqa_qdrant`，宿主 6333，命名卷 `medqa_medqa-qdrant`）；RAG 集合 `medqa_chunks`，1024 维 COSINE，当前 830 块。
+- 容器内 Ollama 只有 `qwen3-embedding:0.6b`，没有 chat 模型，故 `RAG_LLM=0`、默认抽取式；拉取 `qwen2.5:0.5b` 后再开 `RAG_LLM=1` 即可切换。

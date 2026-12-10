@@ -18,6 +18,20 @@ function Wait-Health([int]$tries = 40) {
     return $false
 }
 
+function Ensure-Rag {
+    try {
+        $s = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/rag/status" -TimeoutSec 5
+        if ($s.chunks -gt 0) { Write-Host "[up] RAG chunks=$($s.chunks) store=$($s.store)"; return }
+        if (-not $s.embed.available) { Write-Host "[up] RAG skipped: embedding unavailable"; return }
+        Write-Host "[up] RAG index empty, ingesting (first run may take minutes)"
+        $r = Invoke-RestMethod -Uri "http://127.0.0.1:8000/admin/rag/ingest" -Method Post `
+            -ContentType "application/json" -Body "{}" -TimeoutSec 1800
+        Write-Host "[up] RAG added=$($r.added) points=$($r.points) store=$($r.store)"
+    } catch {
+        Write-Host "[up] RAG ingest skipped: $($_.Exception.Message)"
+    }
+}
+
 if ($Docker) {
     Write-Host "[up] docker compose up -d --wait"
     docker compose up -d --wait
@@ -42,4 +56,5 @@ if ($Docker) {
 }
 
 Write-Host "[up] OK  http://127.0.0.1:8000"
+Ensure-Rag
 exit 0

@@ -17,7 +17,7 @@
 py -3 selfcheck.py    # 对照验收表自检，输出 evidence/self-score.csv
 ```
 
-`verify.py` 覆盖：通用 V1–V8、方案 A 专属 VA1–VA12、静态 S1–S4。
+`verify.py` 覆盖：通用 V1–V8、方案 A 专属 VA1–VA19、方案 B 专属 VB1–VB7、静态 S1–S4。
 Docker 相关项（V1/V2/V6、VA4 的 Cypher 可视化）在未安装 Docker 的机器上标记 SKIP，不伪造 PASS。
 
 ## 3. 训练模型（可选）
@@ -37,7 +37,8 @@ py -3 -m models.train_all
 | --- | --- |
 | Docker 未安装 | 本机 WSL2 未启用。管理员执行 `setup_docker.ps1` → 重启 → `./up.ps1 -Docker`；当前 V1/V2/V6 记 SKIP |
 | 存储层替换 | MongoDB + Neo4j → SQLite 单文件（`medqa.db`）。表名、字段、方向、唯一约束与原方案对齐；迁 Neo4j 只需替换 `storage.py` |
-| 服务数量 | 原方案四服务（mongo/neo4j/app/backup）→ 两服务（app/backup）。数据库进程被 SQLite 取代 |
+| 服务数量 | 原方案四服务（mongo/neo4j/app/backup）→ 三服务（app/backup/qdrant）。数据库进程被 SQLite 取代，qdrant 只服务方案 B 的向量检索 |
+| RAG 生成方式 | 默认抽取式（原文片段 + `[n]` 引用）；本机 Ollama 无 chat 模型，`RAG_LLM=1` 且 `qwen2.5:0.5b` 就绪后自动切换，引用校验失败退回抽取式 |
 | 模型选型 | 方案写 BiLSTM + TextCNN，已实现；但训练集由模板自动生成，规模有限，规则与模型是「规则优先、模型补位」的混合路由 |
 | 9 类问句 | 官方 9 类实现 6 类（推荐药物/药物相互作用/症状表现/可能疾病/预防措施/相关检查），3 类待扩展（治疗方案/并发症/治疗周期）明确给出扩展路径；另扩展症状应对、用法用量，不静默缺失、不硬凑答案 |
 | 患者数据 | 仓库内无任何真实患者数据；语料均为公开科普性描述 |

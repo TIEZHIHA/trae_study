@@ -50,6 +50,18 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 EMBED_MODEL = os.getenv("MEDQA_EMBED_MODEL", "qwen3-embedding:0.6b")
 EMBED_MIN_COS = float(os.getenv("MEDQA_EMBED_MIN_COS", "0.72"))
 
+# RAG 检索（方案 B）：Qdrant 向量库 + 复用 Ollama 向量模型
+# Qdrant 不可用时自动降级为 SQLite 向量表，状态里如实标注 sqlite-fallback
+QDRANT_URL = os.getenv("QDRANT_URL", "http://127.0.0.1:6333")
+RAG_COLLECTION = os.getenv("RAG_COLLECTION", "medqa_chunks")
+RAG_TOP_K = _env_int("RAG_TOP_K", 4)
+RAG_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.20"))
+RAG_CHUNK_SIZE = _env_int("RAG_CHUNK_SIZE", 420)
+RAG_CHUNK_OVERLAP = _env_int("RAG_CHUNK_OVERLAP", 60)
+# 可选本地小模型润色；未拉取模型时自动退回抽取式答案
+RAG_LLM = _env_bool("RAG_LLM", False)
+RAG_LLM_MODEL = os.getenv("RAG_LLM_MODEL", "qwen2.5:0.5b")
+
 # 演示服务监听地址与端口
 HOST = os.getenv("MEDQA_HOST", "0.0.0.0")
 PORT = _env_int("MEDQA_PORT", 8000)

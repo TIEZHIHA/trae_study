@@ -35,6 +35,23 @@ data/inbox/*.md + 网页采集
 症状驱动的反向查询：输入「咳嗽怎么办」时，先由 `storage.diseases_by_symptom`
 反查可能疾病，再取这些疾病的用药与预防，按「疾病 → 药物 → 护理」分段回答。
 
+## RAG 检索（方案 B）
+
+在知识图谱链路之外补一条原文检索链路，覆盖说明书长文本与图谱未结构化的内容：
+
+```
+data/inbox + crawl_samples + 说明书 + clean_kb
+  → rag.chunk      按「疾病/药品 + 小节」切块（≤420 字，重叠 60，sha1 去重）
+  → rag.ingest     Ollama qwen3-embedding:0.6b 向量化 → Qdrant（SQLite 镜像兜底）
+  → rag.pipeline   实体过滤召回 → 词面重排 → 抽取式答案（原文 + [n] 引用）
+```
+
+页面 <http://127.0.0.1:8000/rag>；接口 `POST /api/rag`、`GET /api/rag/status`。
+`up.ps1` / `up.sh` 首次启动发现索引为空时自动灌库（embedding 不可用则跳过，不阻塞启动）。
+Qdrant 不可用时自动退回 SQLite 向量表，状态如实标注 `sqlite-fallback`；
+`RAG_LLM=1` 且本地 `qwen2.5:0.5b` 就绪时用模型组织答案，引用校验失败自动退回抽取式。
+详见 [docs/方案B.md](docs/方案B.md)。
+
 口语同义词（如「头疼」→「头痛」、「心慌」→「心悸」）定义在 `schema.SYMPTOM_ALIASES`，
 启动时由 `storage.ensure_symptom_aliases` 写入症状节点的 alias 字段，随词典一起参与实体识别；
 规范名在图谱中不存在的别名会被跳过，不会凭空造节点。
@@ -56,8 +73,9 @@ data/inbox/*.md + 网页采集
 py -3 GUI.py                          # 启动服务
 py -3 -m models.train_all             # 训练 NER + 意图并导出资产
 py -3 -m models.train --ner-epochs 30 # 只训练
-py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA12 / S1–S4）
+py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA19 / VB1–VB7 / S1–S4）
 py -3 selfcheck.py                    # 对照打分表自检，输出 evidence/self-score.csv
+py -3 -m rag.ingest                   # RAG 灌库（--rebuild 全量重建；容器内同样可用）
 ./pack_submission.ps1                 # 打包 dist/<编号>_<姓名>_A（排除权重/数据库/.env）
 py -3 -m backup.daemon                # 独立备份守护（容器里用）
 ```
@@ -70,6 +88,9 @@ py -3 -m backup.daemon                # 独立备份守护（容器里用）
 | GET | `/mobile` | 移动端 APP 壳 |
 | GET | `/health` | 组件健康（sqlite/图谱/模型/后台任务） |
 | POST | `/ask` | 问答主接口，返回答案、证据、trace、耗时 |
+| POST | `/api/rag` | RAG 检索问答，返回带引用的答案与五段耗时 |
+| GET | `/api/rag/status` | RAG 引擎状态（Qdrant / SQLite 降级、维度、模型） |
+| POST | `/admin/rag/ingest` | RAG 灌库（`{"rebuild": false}` 增量） |
 | GET | `/demo/cases` | 8 条演示用例 |
 | GET/POST | `/admin/kb/stats`、`/admin/kb/sync` | 知识库统计 / 立即同步 |
 | GET/POST | `/admin/kb/pending`、`/admin/kb/approve` | 审核队列 / 审核通过 |
@@ -106,7 +127,7 @@ py -3 -m backup.daemon                # 独立备份守护（容器里用）
 
 ## 与方案原文的偏离
 
-方案原设计为 Docker + MongoDB + Neo4j + 四服务。本机未安装 Docker，存储层改为 **SQLite 单文件**（表名、字段、关系方向、唯一约束对齐原方案），compose 精简为 app + backup 两个服务。
+方案原设计为 Docker + MongoDB + Neo4j + 四服务。本机未安装 Docker，存储层改为 **SQLite 单文件**（表名、字段、关系方向、唯一约束对齐原方案），compose 精简为 app + backup + qdrant 三个服务（qdrant 仅服务方案 B 的向量检索）。
 问答链路、9 类意图、四级兜底、题库回归、备份与验证脚本保持不变；迁 Neo4j 只需替换 `storage.py`。
 
 > 答案均来自知识图谱既有记录，仅供健康科普参考，不能替代医生面诊与处方。

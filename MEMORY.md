@@ -18,6 +18,7 @@
 - 答案反馈（`/api/feedback`）写入 `qa_feedback`，按问题聚合“没帮助”次数与纠错说明，页面侧栏直接展示知识缺口；药物相互作用暂不做，因为图谱没有 Drug–Drug 数据，拒绝编造。
 - PWA 用单文件 `web/sw.js`（壳缓存 + 动态接口直连网络），从根路径注册以覆盖 `/` 与 `/mobile`；manifest/图标沿用既有资产。
 - 「可能是什么病」从待扩展升级为已实现：症状 → `HAS_SYMPTOM` 反向边 → 按疾病记录的症状数排序，答案显式声明“图谱关联，不是诊断”。
+- 「用法用量」从待扩展升级为已实现：只回 `drug_labels` 的药监局说明书原文（用法用量/规格/适应症），不做个体化剂量建议；说明书缺失时返回 empty 并提示以说明书或处方为准。6 个说明书药名不在图谱节点中，故识别时先按说明书药名做问句最长匹配，再退回图谱 Drug 实体。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -318,9 +319,28 @@
 - 修复：暂不重复重试，待网络恢复后执行 `git push origin main`；提交已本地留存。
 - 结果：本地提交成功，远端仍停留在上一提交。
 
+### 30. 2026-12-10 用法用量答案出现连续句号
+
+- 时间：15:00
+- 操作：`qa_service.ask("阿莫西林一次吃多少")` 本地实测
+- 现象：答案片段 `…一日剂量不超过4g；小儿一日按体重20～40mg/kg，每8小时1次。。规格：0.25g；0.125g。适应症：…等。。`
+- 根因：说明书原文的「用法用量」「适应症」本身以「。」结尾，模板又在末尾追加「。」。
+- 修复：`_answer_usage` 对 usage/spec/indication 统一 `rstrip("。；;")`，再由模板补一个句号。
+- 结果：29 条说明书问句全部 `ok`，答案无双句号。
+
+### 31. 2026-12-10 自检与容器重建并行导致误判
+
+- 时间：15:05
+- 操作：`docker compose up -d --build --wait` 与 `python selfcheck.py` 同时执行
+- 现象：selfcheck 报 D4-1 watcher=None、D4-2 scanned=None、D4-3 interval=None、D5-1 backup_hour=None、D6-6「10 条符合预期」，总分 87/100。
+- 根因：容器正处于 Recreate/Starting，`/admin/scheduler/status`、`/admin/kb/sync`、`/ask` 短暂不可达，`http_json` 返回空；并非代码缺陷。
+- 修复：等 `--wait` 完成、`docker exec` 确认接口正常后重跑 selfcheck，不修改代码。
+- 结果：重跑 **94/100**，D6-6 为「11 条符合预期」。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
 - 2026-12-07 Docker 虚拟盘已迁到 D 盘；向量模型由容器 `medqa_ollama` 提供，宿主机端口 11435（Windows 版 Ollama 占 11434）。
+- 图谱数据容器卷与宿主机 `medqa.db` 是两份文件（容器用命名卷 `medqa_medqa-data`，宿主机用 `D:\C\医药问答系统\medqa.db`）；说明书 29 条原本只在容器卷中，2026-12-10 已用 `docker cp` + `INSERT OR REPLACE` 同步到宿主机库，保证 `verify.py` 与容器行为一致。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

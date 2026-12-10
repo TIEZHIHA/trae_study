@@ -45,6 +45,8 @@ INTENT_ASK_PREVENT = "ask_prevent"
 INTENT_ASK_SOLUTION = "ask_solution"
 # 可能疾病：症状 -> 疾病反向查询，按疾病记录的症状数排序（第五类已实现）
 INTENT_ASK_POSSIBLE_DISEASE = "ask_possible_disease"
+# 用法用量：药品 -> drug_labels 说明书字段（只回原文，不做个体化剂量建议）
+INTENT_ASK_USAGE = "ask_usage"
 
 # 待扩展意图（给出扩展路径，不静默缺失）
 INTENT_PENDING = {
@@ -65,6 +67,10 @@ INTENT_RELATION = {
 # ------------------------- 意图关键词规则 -------------------------
 # 顺序敏感：先匹配更具体的意图，避免「怎么预防」被判成「用药」。
 INTENT_RULES = [
+    # 用法用量放最前：「阿莫西林怎么吃」不能被「吃什么」类规则截走
+    (INTENT_ASK_USAGE, ["用法用量", "怎么吃", "怎么服用", "如何服用", "服用方法",
+                        "吃多少", "一次吃多少", "一天吃几次", "一日几次", "剂量",
+                        "怎么用药", "如何用药"]),
     (INTENT_ASK_PREVENT, ["预防", "怎么防", "如何防", "避免", "要注意什么", "注意什么"]),
     # 症状应对放在用药之前：「咳嗽怎么办」应走症状驱动，而不是用药咨询
     (INTENT_ASK_SOLUTION, ["怎么办", "怎么处理", "如何缓解", "怎么缓解", "如何改善",
@@ -136,6 +142,11 @@ MSG_PENDING = "「{intent_cn}」属于第二版扩展能力，当前版本暂未
 MSG_EMPTY_SOLUTION = "知识图谱中暂无与症状「{entity}」关联的疾病记录，暂不提供推测性回答，建议就医确认。"
 MSG_POSSIBLE_DISEASE = ("「{entity}」在图谱中与 {count} 种疾病存在症状关联，按疾病记录的症状数排序：{items}。"
                         "这只是图谱关联，不是诊断；症状持续、加重或出现红旗表现请及时就医。")
+# 用法用量：只摘录说明书原文，缺失时明确说明，不给推测剂量
+USAGE_INTRO = "「{entity}」说明书（{source}）记录的用法用量：{usage}。"
+MSG_EMPTY_USAGE = ("知识图谱中暂未收录「{entity}」的药品说明书（用法用量），"
+                   "不提供推测剂量，请以药品说明书或医生处方为准。")
+MSG_USAGE_CLARIFY = "请补充具体药品名称，例如“阿莫西林一次吃多少”，我会按药监局说明书给出用法用量。"
 
 # 待扩展意图的中文名
 PENDING_CN = {
@@ -145,7 +156,7 @@ PENDING_CN = {
     "ask_symptom_desc": "症状细化说明",
 }
 
-# 全部 9 类意图的中文名（前端展示用）
+# 全部意图的中文名（前端展示用）
 INTENT_CN = {
     "ask_drug": "用药咨询",
     "ask_symptom": "症状咨询",
@@ -153,6 +164,7 @@ INTENT_CN = {
     "ask_prevent": "预防咨询",
     "ask_solution": "症状应对",
     "ask_possible_disease": "可能疾病",
+    "ask_usage": "用法用量",
     **PENDING_CN,
 }
 

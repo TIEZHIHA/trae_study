@@ -194,6 +194,12 @@ def get_drug_label(drug):
     return out
 
 
+def label_drug_names():
+    """已收录说明书的药品名（部分药名未进入图谱节点，问答时按药名最长匹配）。"""
+    conn = get_conn()
+    return [r["drug"] for r in conn.execute("SELECT drug FROM drug_labels")]
+
+
 def labels_stats():
     """说明书覆盖率与来源等级分布。"""
     conn = get_conn()

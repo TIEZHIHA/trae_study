@@ -26,7 +26,7 @@ data/inbox/*.md + 网页采集
 用户提问
   → qa_service.preprocess       预处理
   → segment.pick_disease        双向最大匹配 + 启发式择优
-  → qa_service.classify         规则意图（5 类实现 + 5 类待扩展）
+  → qa_service.classify         规则意图（7 类实现 + 4 类待扩展）
   → models.predict              规则未命中时由 BiLSTM / TextCNN 补位
   → storage.query_facts         参数化查询（症状驱动走反向查询）
   → schema.TEMPLATES            模板答案 + 安全提示

@@ -273,6 +273,7 @@ def demo_cases():
             {"label": "正常·预防", "question": "怎么预防2型糖尿病", "expect": "ok"},
             {"label": "症状应对", "question": "咳嗽怎么办", "expect": "ok"},
             {"label": "可能疾病", "question": "咳嗽可能是什么病", "expect": "ok"},
+            {"label": "用法用量", "question": "阿莫西林一次吃多少", "expect": "ok"},
             # 急性胃炎语料刻意不含“检查”小节，用来演示“空结果不编造”
             {"label": "空结果", "question": "急性胃炎需要做什么检查", "expect": "empty"},
             {"label": "低置信度", "question": "那个东西能不能吃", "expect": "clarify"},

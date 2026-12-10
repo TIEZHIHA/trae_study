@@ -17,17 +17,21 @@ import config
 import storage
 from schema import (
     INTENT_ASK_DRUG, INTENT_ASK_POSSIBLE_DISEASE, INTENT_ASK_PREVENT,
-    INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM,
+    INTENT_ASK_SOLUTION, INTENT_ASK_SYMPTOM, INTENT_ASK_USAGE,
     INTENT_CN, INTENT_PENDING, INTENT_RELATION, INTENT_RULES, MSG_CLARIFY, MSG_EMPTY,
-    MSG_EMPTY_SOLUTION, MSG_PENDING, MSG_POSSIBLE_DISEASE, MSG_SAFETY, PENDING_CN,
+    MSG_EMPTY_SOLUTION, MSG_EMPTY_USAGE, MSG_PENDING, MSG_POSSIBLE_DISEASE,
+    MSG_SAFETY, MSG_USAGE_CLARIFY, PENDING_CN,
     PENDING_RULES, REL_CN, RISK_KEYWORDS, SAFETY_NOTE, SOLUTION_DRUGS, SOLUTION_INTRO,
-    SOLUTION_PREVENT, TEMPLATES, CAUTION_NOTE,
+    SOLUTION_PREVENT, TEMPLATES, CAUTION_NOTE, USAGE_INTRO,
     TRIAGE_DEPARTMENTS, TRIAGE_DISCLAIMER, TRIAGE_RED_KEYWORDS,
 )
 from segment import build_dict, pick_disease
 
 # 全角 -> 半角（只处理常见标点，不动中文内容）
 _PUNC_MAP = str.maketrans({"？": "?", "！": "!", "，": ",", "。": ".", "：": ":", "；": ";"})
+
+# 多轮指代：只有出现这些说法时才沿用上一轮实体
+REF_WORDS = ("它", "这个", "这种", "那", "该病", "这个病", "这病", "还", "继续", "呢")
 
 # 参数化查询语句（SQLite 版；cypher 字段给出等价写法，便于对照方案原文）
 SQL_FACTS = ("SELECT dst_label, dst_name, source FROM edges "
@@ -144,6 +148,65 @@ def _label_brief(items, limit=5):
                 "source_level": lab.get("source_level", ""),
             })
     return lines, evidence
+
+
+def _pick_drug(entities, context="", question=""):
+    """挑药品实体：优先说明书药名在问句中最长匹配，其次图谱实体，最后沿用上下文。
+    注意：图谱里药名可能与预防项重名（如二甲双胍），且有 6 个说明书药名不在图谱节点中。
+    """
+    hits = [n for n in storage.label_drug_names() if n in (question or "")]
+    if hits:
+        return max(hits, key=len)
+    drugs = [e for e in entities if e[0] == "Drug"]
+    if drugs:
+        drugs.sort(key=lambda e: (-(e[4] - e[3]), e[3]))
+        return drugs[0][1]
+    ctx = (context or "").strip()
+    return ctx if ctx and storage.get_drug_label(ctx) else None
+
+
+def _answer_usage(question, drug, ner_conf, intent_conf, timings, t0, trace, meta):
+    """用法用量：只摘录 drug_labels 说明书原文，未收录时明确说明，不编造剂量。"""
+    t = time.perf_counter()
+    lab = storage.get_drug_label(drug)
+    timings["query"] = round((time.perf_counter() - t) * 1000, 2)
+    trace.append({"step": "4.route", "relation": "HAS_LABEL"})
+    query = {
+        "engine": "sqlite",
+        "sql": "SELECT fields, source, source_url FROM drug_labels WHERE drug=?",
+        "params": ["Drug", drug],
+        "cypher": "(d:Drug {name:$drug})-[:HAS_LABEL]->(l:DrugLabel) RETURN l.fields",
+        "rows": 1 if lab else 0,
+    }
+    fields = (lab or {}).get("fields") or {}
+    usage = (fields.get("用法用量") or "").strip().rstrip("。；;")
+    if not usage:
+        return _finish(question, drug, INTENT_ASK_USAGE, "empty",
+                       MSG_EMPTY_USAGE.format(entity=drug),
+                       ner_conf, intent_conf, timings, "说明书未收录", t0,
+                       trace=trace, query=query, confidence_meta=meta)
+
+    source = lab.get("source") or "国家药监局药品说明书"
+    answer = USAGE_INTRO.format(entity=drug, source=source, usage=usage)
+    spec = (fields.get("规格") or "").strip().rstrip("。；;")
+    indication = (fields.get("适应症") or "").strip().rstrip("。；;")
+    if spec:
+        answer += f"规格：{spec}。"
+    if indication:
+        answer += f"适应症：{indication}。"
+    answer += CAUTION_NOTE + SAFETY_NOTE
+
+    evidence = [{
+        "path": f"drug_labels({drug}) 说明书",
+        "source": source,
+        "source_url": lab.get("source_url", ""),
+        "source_level": lab.get("source_level", ""),
+    }]
+    trace.append({"step": "6.answer", "status": "ok", "chars": len(answer)})
+    return _finish(question, drug, INTENT_ASK_USAGE, "ok", answer,
+                   ner_conf, intent_conf, timings, "命中", t0,
+                   evidence=evidence, items=[drug], trace=trace, query=query,
+                   confidence_meta=meta)
 
 
 def _answer_solution(question, symptom, ner_conf, intent_conf, timings, t0, trace, meta):
@@ -321,8 +384,7 @@ def ask(question, context=None):
 
     # 多轮指代：本轮没识别到实体/症状时，沿用上一轮实体（仅限「它/这个/那/还」类追问）
     if not entity and not symptom and context:
-        ref_words = ("它", "这个", "这种", "那", "该病", "这个病", "这病", "还", "继续", "呢")
-        if any(w in q for w in ref_words):
+        if any(w in q for w in REF_WORDS):
             ctx = (context or "").strip()
             if ctx and storage.find_disease(ctx):
                 entity, ner_conf, ner_source = ctx, 0.9, "context"
@@ -368,6 +430,28 @@ def ask(question, context=None):
             trace=trace, confidence_meta={"ner_source": ner_source,
                                           "intent_source": intent_source},
         )
+
+    # ---- 4a. 用法用量：药品 -> 说明书字段（只回原文，不做个体化剂量建议）
+    if intent == INTENT_ASK_USAGE:
+        ctx = context if any(w in q for w in REF_WORDS) else ""
+        drug = _pick_drug(entities, ctx, q)
+        if drug:
+            return _answer_usage(
+                q, drug, ner_conf, intent_conf, timings, t0, trace,
+                {"ner_source": ner_source, "intent_source": intent_source},
+            )
+        if entity:
+            # 只给了疾病没给药名：回落到该病的用药清单（仍带说明书摘要）
+            intent, intent_conf, intent_source = INTENT_ASK_DRUG, 0.9, "rule-usage"
+            trace.append({"step": "3c.redirect", "intent": intent,
+                          "reason": "未给具体药名，回落到该病用药"})
+        else:
+            return _finish(
+                q, None, intent, "clarify", MSG_USAGE_CLARIFY,
+                ner_conf, intent_conf, timings, "药名未识别", t0,
+                trace=trace, confidence_meta={"ner_source": ner_source,
+                                              "intent_source": intent_source},
+            )
 
     # ---- 4b. 可能疾病：症状 -> 疾病反向关联（第五类问句已实现，不做诊断）
     if intent == INTENT_ASK_POSSIBLE_DISEASE:

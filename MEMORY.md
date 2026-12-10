@@ -484,3 +484,4 @@
 - 2026-12-10 起 compose 增加 `qdrant`（容器 `medqa_qdrant`，宿主 6333，命名卷 `medqa_medqa-qdrant`）；RAG 集合 `medqa_chunks`，1024 维 COSINE，当前 830 块。
 - 容器内 Ollama 只有 `qwen3-embedding:0.6b`，没有 chat 模型，故 `RAG_LLM=0`、默认抽取式；拉取 `qwen2.5:0.5b` 后再开 `RAG_LLM=1` 即可切换。
 - 2026-12-10 本机 DNS 对 `github.com` 返回不可达的 `20.6.7.17`；可用 IP 为 `20.205.243.166`。`git push` 走 `_tmp/push_via_proxy.py`（127.0.0.1:18080 CONNECT 代理），不要反复直连重试。
+- 2026-12-10 起改用 SSH：`~/.ssh/config` 把 `github.com` 映射到 `ssh.github.com:443`（`IdentityFile ~/.ssh/id_ed25519`），公钥已加入 GitHub 账号；remote 为 `git@github.com:TIEZHIHA/trae_study.git`，不再依赖 HTTPS 与本地代理。

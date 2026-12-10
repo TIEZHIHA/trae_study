@@ -5,7 +5,7 @@
 
 覆盖：
   通用 V1–V8
-  方案 A VA1–VA12
+  方案 A VA1–VA17
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -92,7 +92,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA12 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA17 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -137,7 +137,7 @@ def v8_evidence():
          if not missing else f"缺证据 {missing}")
 
 
-# ================================================================ 方案 A VA1–VA12
+# ================================================================ 方案 A VA1–VA17
 def va1_crawler():
     sample = config.CRAWL_SAMPLE_DIR / "风热感冒_样例.html"
     record = crawl_file(sample)
@@ -374,6 +374,21 @@ def va16_feedback():
         f"反馈={s['total']} 没帮助={s['unhelpful']} 缺口首位={s['top_unhelpful'][0]['question']}"
 
 
+def va17_labels_full():
+    """说明书字段完整性：全字段导入后，多数药签含不良反应/相互作用/禁忌。"""
+    conn = storage.get_conn()
+    total = conn.execute("SELECT COUNT(*) c FROM drug_labels").fetchone()["c"]
+    counts = {}
+    for r in conn.execute("SELECT fields FROM drug_labels"):
+        f = json.loads(r["fields"] or "{}")
+        for k in ("不良反应", "相互作用", "禁忌", "注意事项"):
+            if f.get(k):
+                counts[k] = counts.get(k, 0) + 1
+    ok = total >= 40 and all(counts.get(k, 0) >= 25
+                             for k in ("不良反应", "相互作用", "禁忌"))
+    return ("PASS" if ok else "FAIL"), f"说明书 {total} 份，字段覆盖 {counts}"
+
+
 # ================================================================ 静态 S1–S4
 def s1_sql_injection():
     offenders = []
@@ -448,6 +463,7 @@ def main():
         ("VA14", "搜索联想", va14_suggest),
         ("VA15", "多轮指代", va15_context),
         ("VA16", "答案反馈回流", va16_feedback),
+        ("VA17", "说明书字段完整", va17_labels_full),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

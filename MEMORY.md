@@ -19,6 +19,7 @@
 - PWA 用单文件 `web/sw.js`（壳缓存 + 动态接口直连网络），从根路径注册以覆盖 `/` 与 `/mobile`；manifest/图标沿用既有资产。
 - 「可能是什么病」从待扩展升级为已实现：症状 → `HAS_SYMPTOM` 反向边 → 按疾病记录的症状数排序，答案显式声明“图谱关联，不是诊断”。
 - 「用法用量」从待扩展升级为已实现：只回 `drug_labels` 的药监局说明书原文（用法用量/规格/适应症），不做个体化剂量建议；说明书缺失时返回 empty 并提示以说明书或处方为准。6 个说明书药名不在图谱节点中，故识别时先按说明书药名做问句最长匹配，再退回图谱 Drug 实体。
+- 说明书全字段导入：`_tmp/import_labels_full.py` 把 `_tmp/labels/labelA.csv`、`labelC.csv` 的规格/用法用量/适应症/不良反应/禁忌/注意事项/相互作用/贮藏/有效期写入 `drug_labels`，宿主机与容器各执行一次；CSV 中 7 行全字段为空，直接跳过，不补假值。
 - 模型权重、数据库、`.env` 不入提交包；`up.ps1/up.sh` 在模型缺失时自动训练。
 - 证据目录 `evidence/`：验证日志、自检台账、三张截图、同步日志、备份报告。
 
@@ -346,10 +347,20 @@
 - 修复：改用 classic `--headless`，先输出到 `%TEMP%` 的 ASCII 路径，再用 `Copy-Item` 覆盖 `evidence/demo-*.png`。
 - 结果：三张截图正常生成（demo-web 224KB / demo-mobile 61KB / demo-app 66KB），页面显示「用法用量」答案与 0.95 的实体置信度。
 
+### 33. 2026-12-10 宿主机导入脚本找不到 storage
+
+- 时间：15:40
+- 操作：`D:\C\python.exe _tmp\import_labels_full.py _tmp\labels`
+- 报错原文：`ModuleNotFoundError: No module named 'storage'`
+- 根因：脚本在 `_tmp/` 下执行，`sys.path` 只补了容器路径 `/app`，没有把项目根加进去。
+- 修复：导入前 `sys.path.insert(0, os.getcwd())`，并保留 `/app` 供容器 stdin 方式使用。
+- 结果：宿主机与容器各导入 33 份，`drug_labels` 共 45 份；`VA17` 通过。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
 - 2026-12-07 Docker 虚拟盘已迁到 D 盘；向量模型由容器 `medqa_ollama` 提供，宿主机端口 11435（Windows 版 Ollama 占 11434）。
 - 图谱数据容器卷与宿主机 `medqa.db` 是两份文件（容器用命名卷 `medqa_medqa-data`，宿主机用 `D:\C\医药问答系统\medqa.db`）；说明书 29 条原本只在容器卷中，2026-12-10 已用 `docker cp` + `INSERT OR REPLACE` 同步到宿主机库，保证 `verify.py` 与容器行为一致。
+- 2026-12-10 说明书扩到 45 份（33 份含不良反应/禁忌/注意事项/相互作用等全字段），宿主机与容器卷均已导入。
 - D:\C\python.exe 自带 torch / requests / watchdog / matplotlib；无 apscheduler（后台任务用线程实现）。
 - Edge 路径：`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`。

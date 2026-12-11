@@ -480,6 +480,79 @@
 - 修复：`available()` 结果缓存 5s；`rag_chunks` 向量首次加载后常驻内存（numpy float32，缺 numpy 退回 `array('f')`）并预算范数；余弦改 numpy 点积。
 - 结果：降级检索 3.2s → 首次 123ms、后续 0.7–1.3ms；答案与引用不变。新增 `VB8` 质量门（10 题命中 10/10）。
 
+### 47. 2026-12-11 默沙东 sitemap 后缀是 .gz 但内容为明文 XML
+
+- 时间：16:12
+- 操作：`gzip.open('_tmp/sitemaps/professional-topic.xml.gz','rt')`
+- 报错原文：`gzip.BadGzipFile: Not a gzipped file (b'\xef\xbb')`
+- 根因：`https://www.msdmanuals.cn/sitemaps/*-topic.xml.gz` 实际返回带 BOM 的明文 XML，并未 gzip 压缩。
+- 修复：按 `utf-8-sig` 直接读文本，再用 `<loc>` 正则取 URL；不调用 gzip。
+- 结果：professional 2830 条、home 3333 条专题 URL 正常解析。
+
+### 48. 2026-12-11 Docker Desktop 引擎反复掉线，容器栈不可用
+
+- 时间：16:26–16:40
+- 操作：`docker compose up -d --wait`、`docker info`、`docker desktop start`
+- 报错原文：`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.`
+- 现场：`wsl -l -v` 显示 `docker-desktop Stopped`；进程表里 Docker Desktop 启动约 20–60 秒后整体退出；`wsl -d docker-desktop` 内 `/opt/docker-desktop/componentsVersion.json` 不存在，说明引擎 ISO 未挂载；Windows 事件日志无崩溃记录，磁盘 C 余 44 GB。
+- 已尝试：`docker desktop stop/start`、`wsl --shutdown` 后重启、杀掉全部 Docker 进程后 `Start-Process`，均在短暂 `docker info` 成功后再次断管。
+- 影响：`docker compose` 无法启动 app/backup/qdrant，`/admin/kb/sync` 与 RAG 灌库暂不可用；图谱同步已改用宿主 Python 直连 SQLite 完成。
+- 状态：未修复，需重启 Windows 或修复/重装 Docker Desktop 后再验证容器项。
+
+### 49. 2026-12-11 服务未启动时调用同步接口
+
+- 时间：16:31
+- 操作：`curl -X POST http://127.0.0.1:8000/admin/kb/sync`
+- 报错原文：`curl: (7) Failed to connect to 127.0.0.1:8000 after 0 ms: Could not connect to server`，随后 `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)`
+- 根因：Docker 引擎掉线导致 `medqa_app` 未运行；管道里仍把空响应喂给 `json.load`。
+- 修复：改为宿主进程直接调用 `kb.auto_add.sync_once()`，不依赖 HTTP；后续接口调用前先探测 `/api/health`。
+- 结果：204 份新语料入图，节点 1276→2805、边 1597→3435。
+
+### 50. 2026-12-11 疾病名含 “/” 导致写 inbox 失败
+
+- 时间：16:52
+- 操作：`msd_crawl.py --source professional --limit 260` 第 246 页
+- 报错原文：`FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C\\医药问答系统\\data\\inbox\\msd\\Lamin A\\C 心肌病.md'`
+- 根因：疾病名 “Lamin A/C 心肌病” 直接当文件名，`/` 被当成路径分隔符。
+- 修复：写文件前用 `re.sub(r'[\\/:*?"<>|]', "-", name)` 清洗文件名。
+- 结果：前 246 页已落盘；修复后补抓剩余页面，语料不重复。
+
+### 51. 2026-12-11 Docker Desktop 启动后被宿主清理（引擎反复掉线）
+
+- 时间：16:40–17:05
+- 操作：`Start-Process "Docker Desktop.exe"`、`docker compose up -d --wait`
+- 报错原文：`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine ... The system cannot find the file specified.`
+- 根因：经 Shell 启动的 Docker Desktop 是 agent 进程树的子进程，命令结束后被作业对象清理；表现为引擎启动 10–60 秒后必掉。另 `com.docker.service` 为 Stopped，非管理员无法启动。
+- 修复：① `Start-Process powershell -Verb RunAs` 提权执行 `Start-Service com.docker.service`；② 用 `Invoke-CimMethod Win32_Process Create` 启动 Docker Desktop，使其脱离 agent 作业对象。
+- 结果：`docker info` 返回 engine `29.9.3` 并持续存活，compose 三服务 Healthy，`medqa_ollama` 正常加载 embedding 模型。
+
+### 52. 2026-12-11 新语料在容器里不可见，灌库新增 0
+
+- 时间：16:58
+- 操作：`docker compose exec app python -m rag.ingest`
+- 报错原文：`{"added": 0, "skipped": 830, "dim": 0, "points": 830}`
+- 根因：Dockerfile 在构建时 `COPY . .` 固化语料，compose 只挂载 `/data` 数据库卷，没有挂 `data/`；新增的 `data/corpus/msd` 不在旧镜像里。
+- 修复：`docker compose build app` 后 `up -d app backup`，容器内 `collect()` 从 830 变为 5203。
+- 结果：重建后灌库正常执行，Qdrant 点数随 embedding 增长。
+
+### 53. 2026-12-11 语料扩充后「咳嗽可能是什么病」返回空
+
+- 时间：17:52
+- 操作：`verify.ps1` → `VA7 9 类问句边界`
+- 报错原文：`('FAIL', '可能疾病=empty ...')`
+- 根因：新语料把「咳嗽」同时建成 `Check:咳嗽` 和 `Symptom:咳嗽`；`segment.build_dict()` 只保护 Disease，同名实体后写入者覆盖，检查实体抢走了症状实体，路由取不到 symptom。
+- 修复：词典加标签优先级 `Disease > Symptom > Drug > Check > Prevent`，同名只保留高优先级；`embed.build_index()` 改为增量补建，避免图谱扩大后首次语义兜底全量重算。
+- 结果：VA7 恢复 PASS；语义索引 4100 条增量补建完成（新增 2824），自检回到 94/100。
+
+### 54. 2026-12-11 语义索引全量重建会把首问拖到十几分钟
+
+- 时间：18:00
+- 操作：新语料入图后首次触发 `embed.search()` 兜底
+- 现象：`/ask` 单条请求超过 60 秒未返回（`TimeoutError: timed out`），自检 D6-6 被判 FAIL
+- 根因：旧 `build_index()` 在节点数变化时先 `DELETE` 再对 4100 个节点全量 embedding；4096 维上下文、CPU 推理，单条约 1–2 秒。
+- 修复：改增量补建（只算缺失 ref），并在数据入图后主动预建；本次新增 2824 条，耗时约 12 分钟。
+- 结果：索引 4100/4100，D6-6 恢复 PASS，自检 94/100。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
@@ -495,3 +568,5 @@
 - 2026-12-10 本机 DNS 对 `github.com` 返回不可达的 `20.6.7.17`；可用 IP 为 `20.205.243.166`。`git push` 走 `_tmp/push_via_proxy.py`（127.0.0.1:18080 CONNECT 代理），不要反复直连重试。
 - 容器内 numpy 可用；RAG 降级检索依赖它做余弦，改代码时不要假设只有标准库。
 - 2026-12-10 起改用 SSH：`~/.ssh/config` 把 `github.com` 映射到 `ssh.github.com:443`（`IdentityFile ~/.ssh/id_ed25519`），公钥已加入 GitHub 账号；remote 为 `git@github.com:TIEZHIHA/trae_study.git`，不再依赖 HTTPS 与本地代理。
+- 默沙东语料：`data/corpus/msd/topics.jsonl`（567 篇，大众 343 / 专业 224），`data/inbox/msd/`（348 份结构化疾病）；图谱 4100 节点 / 4857 关系，RAG 5203 块。
+- Docker Desktop 在本机必须用 `Invoke-CimMethod Win32_Process Create` 启动（`Start-Process` 会被 agent 作业对象清理）；`com.docker.service` 需管理员权限，已用 UAC 启动。

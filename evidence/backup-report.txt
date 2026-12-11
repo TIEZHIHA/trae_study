@@ -1,7 +1,7 @@
-备份时间: 2026-12-10 17:24:55
+备份时间: 2026-12-11 18:03:33
 状态: dry_run
-文件数: 73
+文件数: 435
 敏感命中: 0
-产物: backup-20261210-172455.tar.gz
-快照: {"question_bank": 378, "nodes": 1276, "edges": 1597}
+产物: backup-20261211-180333.tar.gz
+快照: {"question_bank": 782, "nodes": 4100, "edges": 4857}
 DRY_RUN: True

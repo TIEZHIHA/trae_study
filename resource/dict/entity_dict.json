@@ -5618,5 +5618,10957 @@
  "眼压超过30mmHg时预防性降眼压": {
   "label": "Prevent",
   "canonical": "眼压超过30mmHg时预防性降眼压"
+ },
+ "主动脉夹层": {
+  "label": "Disease",
+  "canonical": "主动脉夹层"
+ },
+ "心脏病发作或其他心脏疾病": {
+  "label": "Symptom",
+  "canonical": "心脏病发作或其他心脏疾病"
+ },
+ "肾衰竭": {
+  "label": "Symptom",
+  "canonical": "肾衰竭"
+ },
+ "引起刺痛或无法活动双腿的神经或脊髓损伤": {
+  "label": "Symptom",
+  "canonical": "引起刺痛或无法活动双腿的神经或脊髓损伤"
+ },
+ "乳房感染和乳房脓肿": {
+  "label": "Disease",
+  "canonical": "乳房感染和乳房脓肿"
+ },
+ "触痛": {
+  "label": "Symptom",
+  "canonical": "触痛"
+ },
+ "发红": {
+  "label": "Symptom",
+  "canonical": "发红"
+ },
+ "乳房疼痛": {
+  "label": "Disease",
+  "canonical": "乳房疼痛"
+ },
+ "严重的疼痛": {
+  "label": "Check",
+  "canonical": "严重的疼痛"
+ },
+ "红肿和肿胀": {
+  "label": "Check",
+  "canonical": "红肿和肿胀"
+ },
+ "存在肿块": {
+  "label": "Check",
+  "canonical": "存在肿块"
+ },
+ "乳头内陷或皮肤的某些变化": {
+  "label": "Check",
+  "canonical": "乳头内陷或皮肤的某些变化"
+ },
+ "乳房纤维囊性变化": {
+  "label": "Disease",
+  "canonical": "乳房纤维囊性变化"
+ },
+ "乳房肿块": {
+  "label": "Symptom",
+  "canonical": "乳房肿块"
+ },
+ "有时不舒服": {
+  "label": "Symptom",
+  "canonical": "有时不舒服"
+ },
+ "包括坠胀": {
+  "label": "Symptom",
+  "canonical": "包括坠胀"
+ },
+ "触痛或灼痛": {
+  "label": "Symptom",
+  "canonical": "触痛或灼痛"
+ },
+ "与皮肤或胸壁粘连的乳腺肿块": {
+  "label": "Check",
+  "canonical": "与皮肤或胸壁粘连的乳腺肿块"
+ },
+ "坚硬且质地不规则的乳腺肿块": {
+  "label": "Check",
+  "canonical": "坚硬且质地不规则的乳腺肿块"
+ },
+ "乳腺肿块附近的皮肤出现酒凹征": {
+  "label": "Check",
+  "canonical": "乳腺肿块附近的皮肤出现酒凹征"
+ },
+ "乳房皮肤增厚": {
+  "label": "Check",
+  "canonical": "乳房皮肤增厚"
+ },
+ "乳头溢液中含有血": {
+  "label": "Check",
+  "canonical": "乳头溢液中含有血"
+ },
+ "腋窝淋巴结融合在一起": {
+  "label": "Check",
+  "canonical": "腋窝淋巴结融合在一起"
+ },
+ "或与皮肤或胸壁粘连": {
+  "label": "Check",
+  "canonical": "或与皮肤或胸壁粘连"
+ },
+ "其大小": {
+  "label": "Check",
+  "canonical": "其大小"
+ },
+ "坚硬还是柔软": {
+  "label": "Check",
+  "canonical": "坚硬还是柔软"
+ },
+ "光滑还是不规则": {
+  "label": "Check",
+  "canonical": "光滑还是不规则"
+ },
+ "是否疼痛": {
+  "label": "Check",
+  "canonical": "是否疼痛"
+ },
+ "可自由移动还是与皮肤或胸壁粘连": {
+  "label": "Check",
+  "canonical": "可自由移动还是与皮肤或胸壁粘连"
+ },
+ "带血或浑浊": {
+  "label": "Check",
+  "canonical": "带血或浑浊"
+ },
+ "获得的液体很少": {
+  "label": "Check",
+  "canonical": "获得的液体很少"
+ },
+ "抽吸后肿块仍然存在": {
+  "label": "Check",
+  "canonical": "抽吸后肿块仍然存在"
+ },
+ "细针穿刺活检： 用一个带有注射筒的细针取一部分肿块的细胞送检": {
+  "label": "Check",
+  "canonical": "细针穿刺活检： 用一个带有注射筒的细针取一部分肿块的细胞送检"
+ },
+ "空芯针穿刺活检： 用一个带有特殊针头的大针取较大的乳腺组织样本": {
+  "label": "Check",
+  "canonical": "空芯针穿刺活检： 用一个带有特殊针头的大针取较大的乳腺组织样本"
+ },
+ "人工关节感染性关节炎": {
+  "label": "Disease",
+  "canonical": "人工关节感染性关节炎"
+ },
+ "关节液化验和培养": {
+  "label": "Check",
+  "canonical": "关节液化验和培养"
+ },
+ "X 光片检查": {
+  "label": "Check",
+  "canonical": "X 光片检查"
+ },
+ "如有条件": {
+  "label": "Check",
+  "canonical": "如有条件"
+ },
+ "可行骨扫描或白细胞扫描": {
+  "label": "Check",
+  "canonical": "可行骨扫描或白细胞扫描"
+ },
+ "在特定治疗方案前": {
+  "label": "Prevent",
+  "canonical": "在特定治疗方案前"
+ },
+ "可应用抗生素治疗": {
+  "label": "Prevent",
+  "canonical": "可应用抗生素治疗"
+ },
+ "许可权限": {
+  "label": "Prevent",
+  "canonical": "许可权限"
+ },
+ "隐私": {
+  "label": "Prevent",
+  "canonical": "隐私"
+ },
+ "使用条件": {
+  "label": "Prevent",
+  "canonical": "使用条件"
+ },
+ "许可授权": {
+  "label": "Prevent",
+  "canonical": "许可授权"
+ },
+ "联系我们": {
+  "label": "Prevent",
+  "canonical": "联系我们"
+ },
+ "兽医手册（仅有英文版）": {
+  "label": "Prevent",
+  "canonical": "兽医手册（仅有英文版）"
+ },
+ "糖尿病": {
+  "label": "Symptom",
+  "canonical": "糖尿病"
+ },
+ "体癣": {
+  "label": "Disease",
+  "canonical": "体癣"
+ },
+ "皮肤上有粉色或红色圆形斑片": {
+  "label": "Symptom",
+  "canonical": "皮肤上有粉色或红色圆形斑片"
+ },
+ "边缘凸起有鳞屑": {
+  "label": "Symptom",
+  "canonical": "边缘凸起有鳞屑"
+ },
+ "有时发痒": {
+  "label": "Symptom",
+  "canonical": "有时发痒"
+ },
+ "前列腺癌": {
+  "label": "Disease",
+  "canonical": "前列腺癌"
+ },
+ "尿急或尿频": {
+  "label": "Symptom",
+  "canonical": "尿急或尿频"
+ },
+ "血尿": {
+  "label": "Symptom",
+  "canonical": "血尿"
+ },
+ "如果癌症已扩散到您的骨骼": {
+  "label": "Symptom",
+  "canonical": "如果癌症已扩散到您的骨骼"
+ },
+ "您会出现背部": {
+  "label": "Symptom",
+  "canonical": "您会出现背部"
+ },
+ "骨盆或肋骨疼痛": {
+  "label": "Symptom",
+  "canonical": "骨盆或肋骨疼痛"
+ },
+ "副肿瘤综合征": {
+  "label": "Disease",
+  "canonical": "副肿瘤综合征"
+ },
+ "盗汗": {
+  "label": "Symptom",
+  "canonical": "盗汗"
+ },
+ "食欲不振（不常见）": {
+  "label": "Symptom",
+  "canonical": "食欲不振（不常见）"
+ },
+ "皮肤潮红或脸红": {
+  "label": "Symptom",
+  "canonical": "皮肤潮红或脸红"
+ },
+ "导致脸部": {
+  "label": "Symptom",
+  "canonical": "导致脸部"
+ },
+ "颈部或上胸部潮热及发红": {
+  "label": "Symptom",
+  "canonical": "颈部或上胸部潮热及发红"
+ },
+ "无力或丧失力量": {
+  "label": "Symptom",
+  "canonical": "无力或丧失力量"
+ },
+ "丧失感觉": {
+  "label": "Symptom",
+  "canonical": "丧失感觉"
+ },
+ "反射减慢": {
+  "label": "Symptom",
+  "canonical": "反射减慢"
+ },
+ "无法按照自己想要的方式使用身体的不同部位": {
+  "label": "Symptom",
+  "canonical": "无法按照自己想要的方式使用身体的不同部位"
+ },
+ "如手臂或双腿": {
+  "label": "Symptom",
+  "canonical": "如手臂或双腿"
+ },
+ "说话困难": {
+  "label": "Symptom",
+  "canonical": "说话困难"
+ },
+ "复视（将同一物体看成两个）或无法控制眼睛的运动": {
+  "label": "Symptom",
+  "canonical": "复视（将同一物体看成两个）或无法控制眼睛的运动"
+ },
+ "肌无力": {
+  "label": "Symptom",
+  "canonical": "肌无力"
+ },
+ "高血压或心脏瓣膜问题": {
+  "label": "Symptom",
+  "canonical": "高血压或心脏瓣膜问题"
+ },
+ "意识模糊": {
+  "label": "Symptom",
+  "canonical": "意识模糊"
+ },
+ "肾脏问题": {
+  "label": "Symptom",
+  "canonical": "肾脏问题"
+ },
+ "潮热的皮肤": {
+  "label": "Symptom",
+  "canonical": "潮热的皮肤"
+ },
+ "动脉粥样栓塞性肾脏疾病": {
+  "label": "Disease",
+  "canonical": "动脉粥样栓塞性肾脏疾病"
+ },
+ "感觉虚弱和疲劳": {
+  "label": "Symptom",
+  "canonical": "感觉虚弱和疲劳"
+ },
+ "胃部不适": {
+  "label": "Symptom",
+  "canonical": "胃部不适"
+ },
+ "感觉不像往常那么饿": {
+  "label": "Symptom",
+  "canonical": "感觉不像往常那么饿"
+ },
+ "感觉困倦或意识混乱": {
+  "label": "Symptom",
+  "canonical": "感觉困倦或意识混乱"
+ },
+ "单纯自主神经功能衰竭": {
+  "label": "Disease",
+  "canonical": "单纯自主神经功能衰竭"
+ },
+ "站立时血压过度下降（体位性低血压）": {
+  "label": "Symptom",
+  "canonical": "站立时血压过度下降（体位性低血压）"
+ },
+ "医师的评估": {
+  "label": "Check",
+  "canonical": "医师的评估"
+ },
+ "可排除其他可能病因的检查": {
+  "label": "Check",
+  "canonical": "可排除其他可能病因的检查"
+ },
+ "卵巢癌、输卵管癌和腹膜癌": {
+  "label": "Disease",
+  "canonical": "卵巢癌、输卵管癌和腹膜癌"
+ },
+ "胃气胀": {
+  "label": "Symptom",
+  "canonical": "胃气胀"
+ },
+ "无饥饿感": {
+  "label": "Symptom",
+  "canonical": "无饥饿感"
+ },
+ "胀痛": {
+  "label": "Symptom",
+  "canonical": "胀痛"
+ },
+ "背痛": {
+  "label": "Symptom",
+  "canonical": "背痛"
+ },
+ "腹部肿胀": {
+  "label": "Symptom",
+  "canonical": "腹部肿胀"
+ },
+ "下腹部疼痛": {
+  "label": "Symptom",
+  "canonical": "下腹部疼痛"
+ },
+ "原发性硬化性胆管炎": {
+  "label": "Disease",
+  "canonical": "原发性硬化性胆管炎"
+ },
+ "皮肤瘙痒": {
+  "label": "Symptom",
+  "canonical": "皮肤瘙痒"
+ },
+ "眼睛和皮肤发黄（黄疸）": {
+  "label": "Symptom",
+  "canonical": "眼睛和皮肤发黄（黄疸）"
+ },
+ "有时": {
+  "label": "Symptom",
+  "canonical": "有时"
+ },
+ "会出现上腹部疼痛": {
+  "label": "Symptom",
+  "canonical": "会出现上腹部疼痛"
+ },
+ "骨质疏松症（骨骼脆弱）": {
+  "label": "Symptom",
+  "canonical": "骨质疏松症（骨骼脆弱）"
+ },
+ "易于出现瘀伤和出血": {
+  "label": "Symptom",
+  "canonical": "易于出现瘀伤和出血"
+ },
+ "油性和恶臭的粪便": {
+  "label": "Symptom",
+  "canonical": "油性和恶臭的粪便"
+ },
+ "肝脏问题": {
+  "label": "Symptom",
+  "canonical": "肝脏问题"
+ },
+ "如肝硬化": {
+  "label": "Symptom",
+  "canonical": "如肝硬化"
+ },
+ "合成类固醇": {
+  "label": "Disease",
+  "canonical": "合成类固醇"
+ },
+ "肌肉增大": {
+  "label": "Symptom",
+  "canonical": "肌肉增大"
+ },
+ "男性乳房发育（乳房增大）和睾丸萎缩": {
+  "label": "Symptom",
+  "canonical": "男性乳房发育（乳房增大）和睾丸萎缩"
+ },
+ "精子数量减少": {
+  "label": "Symptom",
+  "canonical": "精子数量减少"
+ },
+ "以及通常导致不育": {
+  "label": "Symptom",
+  "canonical": "以及通常导致不育"
+ },
+ "情绪极不稳定": {
+  "label": "Symptom",
+  "canonical": "情绪极不稳定"
+ },
+ "非理性行为": {
+  "label": "Symptom",
+  "canonical": "非理性行为"
+ },
+ "攻击性增加（类固醇癫狂）": {
+  "label": "Symptom",
+  "canonical": "攻击性增加（类固醇癫狂）"
+ },
+ "应激": {
+  "label": "Symptom",
+  "canonical": "应激"
+ },
+ "男性性欲望（性欲）增加": {
+  "label": "Symptom",
+  "canonical": "男性性欲望（性欲）增加"
+ },
+ "偶尔也会发生在女性身上": {
+  "label": "Symptom",
+  "canonical": "偶尔也会发生在女性身上"
+ },
+ "尿液化验": {
+  "label": "Check",
+  "canonical": "尿液化验"
+ },
+ "血液化验": {
+  "label": "Check",
+  "canonical": "血液化验"
+ },
+ "听力损失": {
+  "label": "Disease",
+  "canonical": "听力损失"
+ },
+ "只有一只耳朵产生听力损失": {
+  "label": "Check",
+  "canonical": "只有一只耳朵产生听力损失"
+ },
+ "神经系统产生任何异常（如咀嚼困难或说话困难": {
+  "label": "Check",
+  "canonical": "神经系统产生任何异常（如咀嚼困难或说话困难"
+ },
+ "面部麻痹": {
+  "label": "Check",
+  "canonical": "面部麻痹"
+ },
+ "头晕或失去平衡）": {
+  "label": "Check",
+  "canonical": "头晕或失去平衡）"
+ },
+ "耳部症状": {
+  "label": "Check",
+  "canonical": "耳部症状"
+ },
+ "如疼痛": {
+  "label": "Check",
+  "canonical": "如疼痛"
+ },
+ "胀满感": {
+  "label": "Check",
+  "canonical": "胀满感"
+ },
+ "耳内铃声或嗡嗡声 (耳鸣)或耳溢液": {
+  "label": "Check",
+  "canonical": "耳内铃声或嗡嗡声 (耳鸣)或耳溢液"
+ },
+ "平衡症状": {
+  "label": "Check",
+  "canonical": "平衡症状"
+ },
+ "如在黑暗中定向障碍": {
+  "label": "Check",
+  "canonical": "如在黑暗中定向障碍"
+ },
+ "或旋转或移动错觉（晕眩）": {
+  "label": "Check",
+  "canonical": "或旋转或移动错觉（晕眩）"
+ },
+ "神经症状": {
+  "label": "Check",
+  "canonical": "神经症状"
+ },
+ "如头痛": {
+  "label": "Check",
+  "canonical": "如头痛"
+ },
+ "面部无力或者味觉异常": {
+  "label": "Check",
+  "canonical": "面部无力或者味觉异常"
+ },
+ "听力学测试": {
+  "label": "Check",
+  "canonical": "听力学测试"
+ },
+ "有时进行MRI或CT检查": {
+  "label": "Check",
+  "canonical": "有时进行MRI或CT检查"
+ },
+ "地中海贫血": {
+  "label": "Disease",
+  "canonical": "地中海贫血"
+ },
+ "血红蛋白电泳": {
+  "label": "Check",
+  "canonical": "血红蛋白电泳"
+ },
+ "产前检查": {
+  "label": "Check",
+  "canonical": "产前检查"
+ },
+ "埃博拉病毒和马尔堡病毒感染.": {
+  "label": "Disease",
+  "canonical": "埃博拉病毒和马尔堡病毒感染."
+ },
+ "肌肉疼痛和头痛": {
+  "label": "Symptom",
+  "canonical": "肌肉疼痛和头痛"
+ },
+ "喉咙痛": {
+  "label": "Symptom",
+  "canonical": "喉咙痛"
+ },
+ "腹部疼痛": {
+  "label": "Symptom",
+  "canonical": "腹部疼痛"
+ },
+ "严重呕吐和腹泻": {
+  "label": "Symptom",
+  "canonical": "严重呕吐和腹泻"
+ },
+ "有时会伴有血液——这可能导致脱水（体内水分过少）": {
+  "label": "Symptom",
+  "canonical": "有时会伴有血液——这可能导致脱水（体内水分过少）"
+ },
+ "皮肤下出血（紫斑或斑块）": {
+  "label": "Symptom",
+  "canonical": "皮肤下出血（紫斑或斑块）"
+ },
+ "口腔或鼻腔": {
+  "label": "Symptom",
+  "canonical": "口腔或鼻腔"
+ },
+ "或身体内器官出血": {
+  "label": "Symptom",
+  "canonical": "或身体内器官出血"
+ },
+ "胸部和腹部出现皮疹": {
+  "label": "Symptom",
+  "canonical": "胸部和腹部出现皮疹"
+ },
+ "昏迷（失去意识且无法唤醒）": {
+  "label": "Symptom",
+  "canonical": "昏迷（失去意识且无法唤醒）"
+ },
+ "避免接触野生动物": {
+  "label": "Prevent",
+  "canonical": "避免接触野生动物"
+ },
+ "特别是蝙蝠和猴子": {
+  "label": "Prevent",
+  "canonical": "特别是蝙蝠和猴子"
+ },
+ "不要吃这些动物的肉（除非彻底煮熟）": {
+  "label": "Prevent",
+  "canonical": "不要吃这些动物的肉（除非彻底煮熟）"
+ },
+ "经常用肥皂和水或者含酒精的洗手液清洁双手": {
+  "label": "Prevent",
+  "canonical": "经常用肥皂和水或者含酒精的洗手液清洁双手"
+ },
+ "除非戴着防护装备": {
+  "label": "Prevent",
+  "canonical": "除非戴着防护装备"
+ },
+ "包括手套": {
+  "label": "Prevent",
+  "canonical": "包括手套"
+ },
+ "罩衣和口罩": {
+  "label": "Prevent",
+  "canonical": "罩衣和口罩"
+ },
+ "否则不要接触生病的人": {
+  "label": "Prevent",
+  "canonical": "否则不要接触生病的人"
+ },
+ "不要触摸死者的尸体": {
+  "label": "Prevent",
+  "canonical": "不要触摸死者的尸体"
+ },
+ "大便失禁": {
+  "label": "Disease",
+  "canonical": "大便失禁"
+ },
+ "医生的检查": {
+  "label": "Check",
+  "canonical": "医生的检查"
+ },
+ "有时进行结肠镜检查": {
+  "label": "Check",
+  "canonical": "有时进行结肠镜检查"
+ },
+ "大疱性类天疱疮": {
+  "label": "Disease",
+  "canonical": "大疱性类天疱疮"
+ },
+ "大肠埃希杆菌": {
+  "label": "Disease",
+  "canonical": "大肠埃希杆菌"
+ },
+ "短暂的": {
+  "label": "Symptom",
+  "canonical": "短暂的"
+ },
+ "水样腹泻": {
+  "label": "Symptom",
+  "canonical": "水样腹泻"
+ },
+ "腹部绞痛": {
+  "label": "Symptom",
+  "canonical": "腹部绞痛"
+ },
+ "感觉胃部不适": {
+  "label": "Symptom",
+  "canonical": "感觉胃部不适"
+ },
+ "频繁排尿": {
+  "label": "Symptom",
+  "canonical": "频繁排尿"
+ },
+ "排尿时疼痛和烧灼感": {
+  "label": "Symptom",
+  "canonical": "排尿时疼痛和烧灼感"
+ },
+ "如厕或更换尿布后要洗手": {
+  "label": "Prevent",
+  "canonical": "如厕或更换尿布后要洗手"
+ },
+ "触碰生肉后": {
+  "label": "Prevent",
+  "canonical": "触碰生肉后"
+ },
+ "请务必清洗手": {
+  "label": "Prevent",
+  "canonical": "请务必清洗手"
+ },
+ "柜台": {
+  "label": "Prevent",
+  "canonical": "柜台"
+ },
+ "砧板和餐具": {
+  "label": "Prevent",
+  "canonical": "砧板和餐具"
+ },
+ "避免食用未经巴氏消毒（可杀死细菌的热处理）的生乳": {
+  "label": "Prevent",
+  "canonical": "避免食用未经巴氏消毒（可杀死细菌的热处理）的生乳"
+ },
+ "其它乳制品和果汁": {
+  "label": "Prevent",
+  "canonical": "其它乳制品和果汁"
+ },
+ "避免吞入湖泊": {
+  "label": "Prevent",
+  "canonical": "避免吞入湖泊"
+ },
+ "池塘": {
+  "label": "Prevent",
+  "canonical": "池塘"
+ },
+ "溪流或水池中的水": {
+  "label": "Prevent",
+  "canonical": "溪流或水池中的水"
+ },
+ "女性应从前向后擦拭": {
+  "label": "Prevent",
+  "canonical": "女性应从前向后擦拭"
+ },
+ "避免穿紧身内裤": {
+  "label": "Prevent",
+  "canonical": "避免穿紧身内裤"
+ },
+ "以帮助预防泌尿道和膀胱感染": {
+  "label": "Prevent",
+  "canonical": "以帮助预防泌尿道和膀胱感染"
+ },
+ "失认": {
+  "label": "Disease",
+  "canonical": "失认"
+ },
+ "味觉（味觉失认）：人们不能辨别味道": {
+  "label": "Symptom",
+  "canonical": "味觉（味觉失认）：人们不能辨别味道"
+ },
+ "即使他们能体验到。这种类型由颞叶损伤引起": {
+  "label": "Symptom",
+  "canonical": "即使他们能体验到。这种类型由颞叶损伤引起"
+ },
+ "脸盲症： 人们无法识别熟悉的脸": {
+  "label": "Symptom",
+  "canonical": "脸盲症： 人们无法识别熟悉的脸"
+ },
+ "环境失认： 人们无法识别熟悉的地方": {
+  "label": "Symptom",
+  "canonical": "环境失认： 人们无法识别熟悉的地方"
+ },
+ "失色症： 患者色盲": {
+  "label": "Symptom",
+  "canonical": "失色症： 患者色盲"
+ },
+ "病觉缺失症： 患者即使在一侧身体瘫痪时也坚持认为一切正常或忽略问题的存在": {
+  "label": "Symptom",
+  "canonical": "病觉缺失症： 患者即使在一侧身体瘫痪时也坚持认为一切正常或忽略问题的存在"
+ },
+ "脑功能标准化测试": {
+  "label": "Check",
+  "canonical": "脑功能标准化测试"
+ },
+ "脑部成像测试": {
+  "label": "Check",
+  "canonical": "脑部成像测试"
+ },
+ "如计算机断层扫描或核磁共振": {
+  "label": "Check",
+  "canonical": "如计算机断层扫描或核磁共振"
+ },
+ "头皮环癣": {
+  "label": "Disease",
+  "canonical": "头皮环癣"
+ },
+ "头部干燥鳞屑性皮疹": {
+  "label": "Symptom",
+  "canonical": "头部干燥鳞屑性皮疹"
+ },
+ "可能瘙痒": {
+  "label": "Symptom",
+  "canonical": "可能瘙痒"
+ },
+ "片状头发脱落（秃头）": {
+  "label": "Symptom",
+  "canonical": "片状头发脱落（秃头）"
+ },
+ "头皮脱屑": {
+  "label": "Symptom",
+  "canonical": "头皮脱屑"
+ },
+ "看起来像头屑": {
+  "label": "Symptom",
+  "canonical": "看起来像头屑"
+ },
+ "头皮上出现肿胀性疼痛斑片": {
+  "label": "Symptom",
+  "canonical": "头皮上出现肿胀性疼痛斑片"
+ },
+ "可能起水疱或流脓（脓癣）": {
+  "label": "Symptom",
+  "canonical": "可能起水疱或流脓（脓癣）"
+ },
+ "子宫癌": {
+  "label": "Disease",
+  "canonical": "子宫癌"
+ },
+ "绝经后出血": {
+  "label": "Symptom",
+  "canonical": "绝经后出血"
+ },
+ "月经周期紊乱": {
+  "label": "Symptom",
+  "canonical": "月经周期紊乱"
+ },
+ "量多余或时间长于正常月经": {
+  "label": "Symptom",
+  "canonical": "量多余或时间长于正常月经"
+ },
+ "有时用宫腔镜进行扩张和刮宫": {
+  "label": "Check",
+  "canonical": "有时用宫腔镜进行扩张和刮宫"
+ },
+ "巴氏试验 (Pap) 可检测子宫细胞": {
+  "label": "Check",
+  "canonical": "巴氏试验 (Pap) 可检测子宫细胞"
+ },
+ "肾和肝功能测试（使用血液或尿液样本）": {
+  "label": "Check",
+  "canonical": "肾和肝功能测试（使用血液或尿液样本）"
+ },
+ "可能进行胸部 X 线检查": {
+  "label": "Check",
+  "canonical": "可能进行胸部 X 线检查"
+ },
+ "I期：癌症仅发生于子宫体": {
+  "label": "Check",
+  "canonical": "I期：癌症仅发生于子宫体"
+ },
+ "而非下部（宫颈）": {
+  "label": "Check",
+  "canonical": "而非下部（宫颈）"
+ },
+ "某些类型的子宫内膜癌可能扩散到卵巢": {
+  "label": "Check",
+  "canonical": "某些类型的子宫内膜癌可能扩散到卵巢"
+ },
+ "II期：癌症已扩散到子宫肌层或宫颈": {
+  "label": "Check",
+  "canonical": "II期：癌症已扩散到子宫肌层或宫颈"
+ },
+ "III期：癌症已经扩散到附近的组织": {
+  "label": "Check",
+  "canonical": "III期：癌症已经扩散到附近的组织"
+ },
+ "阴道或淋巴结": {
+  "label": "Check",
+  "canonical": "阴道或淋巴结"
+ },
+ "IV期：癌症已扩散到膀胱和/或肠道或远处的器官": {
+  "label": "Check",
+  "canonical": "IV期：癌症已扩散到膀胱和/或肠道或远处的器官"
+ },
+ "季节性过敏": {
+  "label": "Disease",
+  "canonical": "季节性过敏"
+ },
+ "眼睛发痒": {
+  "label": "Symptom",
+  "canonical": "眼睛发痒"
+ },
+ "流鼻涕或鼻塞": {
+  "label": "Symptom",
+  "canonical": "流鼻涕或鼻塞"
+ },
+ "皮质类固醇鼻喷雾剂": {
+  "label": "Symptom",
+  "canonical": "皮质类固醇鼻喷雾剂"
+ },
+ "抗组织胺药": {
+  "label": "Symptom",
+  "canonical": "抗组织胺药"
+ },
+ "减轻充血剂": {
+  "label": "Symptom",
+  "canonical": "减轻充血剂"
+ },
+ "眼药水": {
+  "label": "Symptom",
+  "canonical": "眼药水"
+ },
+ "脱敏针（脱敏）": {
+  "label": "Symptom",
+  "canonical": "脱敏针（脱敏）"
+ },
+ "室性心动过速": {
+  "label": "Disease",
+  "canonical": "室性心动过速"
+ },
+ "感觉虚弱和头重脚轻": {
+  "label": "Symptom",
+  "canonical": "感觉虚弱和头重脚轻"
+ },
+ "心脏泵血量不足导致的低血压": {
+  "label": "Symptom",
+  "canonical": "心脏泵血量不足导致的低血压"
+ },
+ "有时会晕厥": {
+  "label": "Symptom",
+  "canonical": "有时会晕厥"
+ },
+ "心脏骤停（心脏停止跳动）": {
+  "label": "Symptom",
+  "canonical": "心脏骤停（心脏停止跳动）"
+ },
+ "宫颈癌": {
+  "label": "Disease",
+  "canonical": "宫颈癌"
+ },
+ "阴道异常出血": {
+  "label": "Symptom",
+  "canonical": "阴道异常出血"
+ },
+ "通常在性交后": {
+  "label": "Symptom",
+  "canonical": "通常在性交后"
+ },
+ "月经期间更多出血或月经期间之间出血": {
+  "label": "Symptom",
+  "canonical": "月经期间更多出血或月经期间之间出血"
+ },
+ "阴道有难闻的分泌物（液体）": {
+  "label": "Symptom",
+  "canonical": "阴道有难闻的分泌物（液体）"
+ },
+ "盆腔部位疼痛（腹部以下和臀部之间的区域）": {
+  "label": "Symptom",
+  "canonical": "盆腔部位疼痛（腹部以下和臀部之间的区域）"
+ },
+ "根据儿童接受第一次注射时的年龄": {
+  "label": "Prevent",
+  "canonical": "根据儿童接受第一次注射时的年龄"
+ },
+ "接种 2 或 3 剂疫苗": {
+  "label": "Prevent",
+  "canonical": "接种 2 或 3 剂疫苗"
+ },
+ "医生建议女孩和男孩在 11 岁或 12 岁时接种疫苗": {
+  "label": "Prevent",
+  "canonical": "医生建议女孩和男孩在 11 岁或 12 岁时接种疫苗"
+ },
+ "寨卡病毒感染": {
+  "label": "Disease",
+  "canonical": "寨卡病毒感染"
+ },
+ "红疹疙瘩": {
+  "label": "Symptom",
+  "canonical": "红疹疙瘩"
+ },
+ "关节和肌肉疼痛": {
+  "label": "Symptom",
+  "canonical": "关节和肌肉疼痛"
+ },
+ "眼睛发红": {
+  "label": "Symptom",
+  "canonical": "眼睛发红"
+ },
+ "刺激感": {
+  "label": "Symptom",
+  "canonical": "刺激感"
+ },
+ "避免被蚊子叮咬": {
+  "label": "Prevent",
+  "canonical": "避免被蚊子叮咬"
+ },
+ "避免与已经感染或可能感染的伴侣进行无保护的性行为": {
+  "label": "Prevent",
+  "canonical": "避免与已经感染或可能感染的伴侣进行无保护的性行为"
+ },
+ "穿长褂长裤": {
+  "label": "Prevent",
+  "canonical": "穿长褂长裤"
+ },
+ "留在有空调或纱窗和门帘的地方": {
+  "label": "Prevent",
+  "canonical": "留在有空调或纱窗和门帘的地方"
+ },
+ "以防止蚊子飞入": {
+  "label": "Prevent",
+  "canonical": "以防止蚊子飞入"
+ },
+ "或使用蚊帐": {
+  "label": "Prevent",
+  "canonical": "或使用蚊帐"
+ },
+ "用氯菊酯杀虫剂处理服装和装备（不要直接用在皮肤上）": {
+  "label": "Prevent",
+  "canonical": "用氯菊酯杀虫剂处理服装和装备（不要直接用在皮肤上）"
+ },
+ "不要有性行为（阴道": {
+  "label": "Prevent",
+  "canonical": "不要有性行为（阴道"
+ },
+ "肛门或口腔）": {
+  "label": "Prevent",
+  "canonical": "肛门或口腔）"
+ },
+ "在性生活时始终使用屏障节育措施（如避孕套或橡皮障）": {
+  "label": "Prevent",
+  "canonical": "在性生活时始终使用屏障节育措施（如避孕套或橡皮障）"
+ },
+ "至少8周没有性生活": {
+  "label": "Prevent",
+  "canonical": "至少8周没有性生活"
+ },
+ "在性行为期间使用避孕套或橡皮障": {
+  "label": "Prevent",
+  "canonical": "在性行为期间使用避孕套或橡皮障"
+ },
+ "至少6个月没有性生活": {
+  "label": "Prevent",
+  "canonical": "至少6个月没有性生活"
+ },
+ "在性行为中使用安全套": {
+  "label": "Prevent",
+  "canonical": "在性行为中使用安全套"
+ },
+ "尿路疾病的评估": {
+  "label": "Disease",
+  "canonical": "尿路疾病的评估"
+ },
+ "尿路的成像测试": {
+  "label": "Disease",
+  "canonical": "尿路的成像测试"
+ },
+ "其不需要使用电离辐射或不透射线的静脉造影剂（有时可损害肾脏）": {
+  "label": "Check",
+  "canonical": "其不需要使用电离辐射或不透射线的静脉造影剂（有时可损害肾脏）"
+ },
+ "经济": {
+  "label": "Check",
+  "canonical": "经济"
+ },
+ "即时成像": {
+  "label": "Check",
+  "canonical": "即时成像"
+ },
+ "如有需要技师可获取其他信息": {
+  "label": "Check",
+  "canonical": "如有需要技师可获取其他信息"
+ },
+ "巩膜外层炎": {
+  "label": "Disease",
+  "canonical": "巩膜外层炎"
+ },
+ "刺激或压痛": {
+  "label": "Symptom",
+  "canonical": "刺激或压痛"
+ },
+ "眼白部分上方有一个红色或黄色凸起的区域": {
+  "label": "Symptom",
+  "canonical": "眼白部分上方有一个红色或黄色凸起的区域"
+ },
+ "有时可能看起来凹凸不平": {
+  "label": "Symptom",
+  "canonical": "有时可能看起来凹凸不平"
+ },
+ "巩膜炎": {
+  "label": "Disease",
+  "canonical": "巩膜炎"
+ },
+ "眼睛疼痛": {
+  "label": "Symptom",
+  "canonical": "眼睛疼痛"
+ },
+ "感觉像深部疼痛且不会消失": {
+  "label": "Symptom",
+  "canonical": "感觉像深部疼痛且不会消失"
+ },
+ "会让您在半夜醒来": {
+  "label": "Symptom",
+  "canonical": "会让您在半夜醒来"
+ },
+ "眼压痛": {
+  "label": "Symptom",
+  "canonical": "眼压痛"
+ },
+ "眼白部分或全部发红或发紫": {
+  "label": "Symptom",
+  "canonical": "眼白部分或全部发红或发紫"
+ },
+ "眼睛流泪": {
+  "label": "Symptom",
+  "canonical": "眼睛流泪"
+ },
+ "视力模糊": {
+  "label": "Symptom",
+  "canonical": "视力模糊"
+ },
+ "对强光敏感": {
+  "label": "Symptom",
+  "canonical": "对强光敏感"
+ },
+ "布加氏综合征": {
+  "label": "Disease",
+  "canonical": "布加氏综合征"
+ },
+ "肝肿大": {
+  "label": "Check",
+  "canonical": "肝肿大"
+ },
+ "肝衰竭": {
+  "label": "Check",
+  "canonical": "肝衰竭"
+ },
+ "或检测后仍无法明确病因的肝硬化": {
+  "label": "Check",
+  "canonical": "或检测后仍无法明确病因的肝硬化"
+ },
+ "为评估肝脏以及增加血栓风险的疾病而进行的血液检测结果异常": {
+  "label": "Check",
+  "canonical": "为评估肝脏以及增加血栓风险的疾病而进行的血液检测结果异常"
+ },
+ "常年过敏": {
+  "label": "Disease",
+  "canonical": "常年过敏"
+ },
+ "鼻塞或流鼻涕": {
+  "label": "Symptom",
+  "canonical": "鼻塞或流鼻涕"
+ },
+ "鼻": {
+  "label": "Symptom",
+  "canonical": "鼻"
+ },
+ "口或喉咙发痒": {
+  "label": "Symptom",
+  "canonical": "口或喉咙发痒"
+ },
+ "发痒": {
+  "label": "Symptom",
+  "canonical": "发痒"
+ },
+ "听力问题或持续耳部感染（尤其是儿童）": {
+  "label": "Symptom",
+  "canonical": "听力问题或持续耳部感染（尤其是儿童）"
+ },
+ "反复鼻窦感染或鼻息肉（鼻内增生）": {
+  "label": "Symptom",
+  "canonical": "反复鼻窦感染或鼻息肉（鼻内增生）"
+ },
+ "小装饰物": {
+  "label": "Symptom",
+  "canonical": "小装饰物"
+ },
+ "杂志和书籍": {
+  "label": "Symptom",
+  "canonical": "杂志和书籍"
+ },
+ "布覆盖的家具": {
+  "label": "Symptom",
+  "canonical": "布覆盖的家具"
+ },
+ "窗帘和百叶窗": {
+  "label": "Symptom",
+  "canonical": "窗帘和百叶窗"
+ },
+ "地毯": {
+  "label": "Symptom",
+  "canonical": "地毯"
+ },
+ "除尘": {
+  "label": "Symptom",
+  "canonical": "除尘"
+ },
+ "用真空吸尘器清扫和用湿拖把擦拭地板和表面": {
+  "label": "Symptom",
+  "canonical": "用真空吸尘器清扫和用湿拖把擦拭地板和表面"
+ },
+ "定期用热水清洗床单": {
+  "label": "Symptom",
+  "canonical": "定期用热水清洗床单"
+ },
+ "枕套和毯子": {
+  "label": "Symptom",
+  "canonical": "枕套和毯子"
+ },
+ "用热气熏蒸房间": {
+  "label": "Symptom",
+  "canonical": "用热气熏蒸房间"
+ },
+ "杀灭蟑螂": {
+  "label": "Symptom",
+  "canonical": "杀灭蟑螂"
+ },
+ "采用细密织物的垫子和枕套": {
+  "label": "Symptom",
+  "canonical": "采用细密织物的垫子和枕套"
+ },
+ "合成纤维枕头": {
+  "label": "Symptom",
+  "canonical": "合成纤维枕头"
+ },
+ "空调和除湿器": {
+  "label": "Symptom",
+  "canonical": "空调和除湿器"
+ },
+ "以减少空气中的湿气": {
+  "label": "Symptom",
+  "canonical": "以减少空气中的湿气"
+ },
+ "真空吸尘器和带有 HEPA 标记的过滤器（高效颗粒空气过滤器）": {
+  "label": "Symptom",
+  "canonical": "真空吸尘器和带有 HEPA 标记的过滤器（高效颗粒空气过滤器）"
+ },
+ "将您的家庭宠物限制在家里的某些房间": {
+  "label": "Symptom",
+  "canonical": "将您的家庭宠物限制在家里的某些房间"
+ },
+ "不让动物待在室内": {
+  "label": "Symptom",
+  "canonical": "不让动物待在室内"
+ },
+ "包括宠物": {
+  "label": "Symptom",
+  "canonical": "包括宠物"
+ },
+ "眼睛非常干燥": {
+  "label": "Symptom",
+  "canonical": "眼睛非常干燥"
+ },
+ "可能会损坏角膜（眼前透明区域）并造成视力障碍": {
+  "label": "Symptom",
+  "canonical": "可能会损坏角膜（眼前透明区域）并造成视力障碍"
+ },
+ "口腔非常干燥": {
+  "label": "Symptom",
+  "canonical": "口腔非常干燥"
+ },
+ "可能导致进食和吞咽问题": {
+  "label": "Symptom",
+  "canonical": "可能导致进食和吞咽问题"
+ },
+ "龋齿和口腔中的酵母菌感染": {
+  "label": "Symptom",
+  "canonical": "龋齿和口腔中的酵母菌感染"
+ },
+ "唾液腺（分泌唾液的腺体": {
+  "label": "Symptom",
+  "canonical": "唾液腺（分泌唾液的腺体"
+ },
+ "帮助你分解食物和吞咽）比通常更大": {
+  "label": "Symptom",
+  "canonical": "帮助你分解食物和吞咽）比通常更大"
+ },
+ "关节炎": {
+  "label": "Symptom",
+  "canonical": "关节炎"
+ },
+ "其他黏膜也会干燥": {
+  "label": "Symptom",
+  "canonical": "其他黏膜也会干燥"
+ },
+ "如外阴": {
+  "label": "Symptom",
+  "canonical": "如外阴"
+ },
+ "阴道和气管": {
+  "label": "Symptom",
+  "canonical": "阴道和气管"
+ },
+ "广场恐惧症": {
+  "label": "Disease",
+  "canonical": "广场恐惧症"
+ },
+ "医生根据标准精神病诊断标准进行评估": {
+  "label": "Check",
+  "canonical": "医生根据标准精神病诊断标准进行评估"
+ },
+ "使用公共交通工具": {
+  "label": "Check",
+  "canonical": "使用公共交通工具"
+ },
+ "处于一个开放的空间": {
+  "label": "Check",
+  "canonical": "处于一个开放的空间"
+ },
+ "如停车场或市场": {
+  "label": "Check",
+  "canonical": "如停车场或市场"
+ },
+ "处于封闭空间": {
+  "label": "Check",
+  "canonical": "处于封闭空间"
+ },
+ "如某商店或剧院": {
+  "label": "Check",
+  "canonical": "如某商店或剧院"
+ },
+ "站在队列中或身处人群中": {
+  "label": "Check",
+  "canonical": "站在队列中或身处人群中"
+ },
+ "独自外出": {
+  "label": "Check",
+  "canonical": "独自外出"
+ },
+ "症状几乎总是由同一种情境触发": {
+  "label": "Check",
+  "canonical": "症状几乎总是由同一种情境触发"
+ },
+ "患者改变其行为以回避情境": {
+  "label": "Check",
+  "canonical": "患者改变其行为以回避情境"
+ },
+ "或需要同伴帮助他们忍受": {
+  "label": "Check",
+  "canonical": "或需要同伴帮助他们忍受"
+ },
+ "症状与实际危险不成比例": {
+  "label": "Check",
+  "canonical": "症状与实际危险不成比例"
+ },
+ "症状导致严重的痛苦或严重影响功能": {
+  "label": "Check",
+  "canonical": "症状导致严重的痛苦或严重影响功能"
+ },
+ "症状不是由其他精神健康疾病引起": {
+  "label": "Check",
+  "canonical": "症状不是由其他精神健康疾病引起"
+ },
+ "如社交焦虑或一般疾病": {
+  "label": "Check",
+  "canonical": "如社交焦虑或一般疾病"
+ },
+ "例如炎症性肠病": {
+  "label": "Check",
+  "canonical": "例如炎症性肠病"
+ },
+ "库欣综合征": {
+  "label": "Disease",
+  "canonical": "库欣综合征"
+ },
+ "腹部大量脂肪": {
+  "label": "Symptom",
+  "canonical": "腹部大量脂肪"
+ },
+ "后背上方有脂肪（称为“水牛背”）": {
+  "label": "Symptom",
+  "canonical": "后背上方有脂肪（称为“水牛背”）"
+ },
+ "脸圆": {
+  "label": "Symptom",
+  "canonical": "脸圆"
+ },
+ "皮肤变薄": {
+  "label": "Symptom",
+  "canonical": "皮肤变薄"
+ },
+ "容易淤青且愈合缓慢": {
+  "label": "Symptom",
+  "canonical": "容易淤青且愈合缓慢"
+ },
+ "胸部和腹部有紫纹": {
+  "label": "Symptom",
+  "canonical": "胸部和腹部有紫纹"
+ },
+ "看起来像妊娠纹": {
+  "label": "Symptom",
+  "canonical": "看起来像妊娠纹"
+ },
+ "容易疲倦": {
+  "label": "Symptom",
+  "canonical": "容易疲倦"
+ },
+ "面部和身体毛发过多": {
+  "label": "Symptom",
+  "canonical": "面部和身体毛发过多"
+ },
+ "有些情况下": {
+  "label": "Symptom",
+  "canonical": "有些情况下"
+ },
+ "女性会脱发": {
+  "label": "Symptom",
+  "canonical": "女性会脱发"
+ },
+ "感染概率增加": {
+  "label": "Symptom",
+  "canonical": "感染概率增加"
+ },
+ "异常心律概述": {
+  "label": "Disease",
+  "canonical": "异常心律概述"
+ },
+ "泵血量充足": {
+  "label": "Symptom",
+  "canonical": "泵血量充足"
+ },
+ "泵血量不足": {
+  "label": "Symptom",
+  "canonical": "泵血量不足"
+ },
+ "锻炼问题": {
+  "label": "Symptom",
+  "canonical": "锻炼问题"
+ },
+ "头重脚轻感或头晕": {
+  "label": "Symptom",
+  "canonical": "头重脚轻感或头晕"
+ },
+ "昏厥": {
+  "label": "Symptom",
+  "canonical": "昏厥"
+ },
+ "弥散性肺泡出血": {
+  "label": "Disease",
+  "canonical": "弥散性肺泡出血"
+ },
+ "胸腔成像": {
+  "label": "Check",
+  "canonical": "胸腔成像"
+ },
+ "有时将一根柔性显像管插入肺部（支气管镜检查）并用液体冲洗（支气管肺泡灌洗）": {
+  "label": "Check",
+  "canonical": "有时将一根柔性显像管插入肺部（支气管镜检查）并用液体冲洗（支气管肺泡灌洗）"
+ },
+ "有时做血液检查": {
+  "label": "Check",
+  "canonical": "有时做血液检查"
+ },
+ "弥散性血管内凝血": {
+  "label": "Disease",
+  "canonical": "弥散性血管内凝血"
+ },
+ "针刺和静脉输液时引起出血": {
+  "label": "Symptom",
+  "canonical": "针刺和静脉输液时引起出血"
+ },
+ "皮肤青紫": {
+  "label": "Symptom",
+  "canonical": "皮肤青紫"
+ },
+ "呕血或便血": {
+  "label": "Symptom",
+  "canonical": "呕血或便血"
+ },
+ "腿部血栓可引起肿胀": {
+  "label": "Symptom",
+  "canonical": "腿部血栓可引起肿胀"
+ },
+ "疼痛或发红": {
+  "label": "Symptom",
+  "canonical": "疼痛或发红"
+ },
+ "肺部血栓可引起呼吸困难": {
+  "label": "Symptom",
+  "canonical": "肺部血栓可引起呼吸困难"
+ },
+ "心房颤动和心房扑动": {
+  "label": "Disease",
+  "canonical": "心房颤动和心房扑动"
+ },
+ "感觉心跳令人不舒服（心悸）": {
+  "label": "Symptom",
+  "canonical": "感觉心跳令人不舒服（心悸）"
+ },
+ "可能感觉心脏怦怦直跳": {
+  "label": "Symptom",
+  "canonical": "可能感觉心脏怦怦直跳"
+ },
+ "扑动": {
+  "label": "Symptom",
+  "canonical": "扑动"
+ },
+ "急速跳动或跳过一些搏动": {
+  "label": "Symptom",
+  "canonical": "急速跳动或跳过一些搏动"
+ },
+ "心房内形成血栓": {
+  "label": "Symptom",
+  "canonical": "心房内形成血栓"
+ },
+ "血栓可从心脏运动到脑部并导致中风": {
+  "label": "Symptom",
+  "canonical": "血栓可从心脏运动到脑部并导致中风"
+ },
+ "心率加快": {
+  "label": "Symptom",
+  "canonical": "心率加快"
+ },
+ "可导致血压下降和心力衰竭": {
+  "label": "Symptom",
+  "canonical": "可导致血压下降和心力衰竭"
+ },
+ "心脏离子通道病": {
+  "label": "Disease",
+  "canonical": "心脏离子通道病"
+ },
+ "念珠菌病": {
+  "label": "Disease",
+  "canonical": "念珠菌病"
+ },
+ "在您的皮肤上：鲜红色": {
+  "label": "Symptom",
+  "canonical": "在您的皮肤上：鲜红色"
+ },
+ "擦伤皮疹": {
+  "label": "Symptom",
+  "canonical": "擦伤皮疹"
+ },
+ "阴道内：白色斑片和白色奶酪样阴道分泌物": {
+  "label": "Symptom",
+  "canonical": "阴道内：白色斑片和白色奶酪样阴道分泌物"
+ },
+ "口腔内：白色斑片（鹅口疮）": {
+  "label": "Symptom",
+  "canonical": "口腔内：白色斑片（鹅口疮）"
+ },
+ "嘴角：皮肤裂纹": {
+  "label": "Symptom",
+  "canonical": "嘴角：皮肤裂纹"
+ },
+ "急性肝炎": {
+  "label": "Disease",
+  "canonical": "急性肝炎"
+ },
+ "或感到胃部不适": {
+  "label": "Symptom",
+  "canonical": "或感到胃部不适"
+ },
+ "右上腹疼痛": {
+  "label": "Symptom",
+  "canonical": "右上腹疼痛"
+ },
+ "这是肝脏部位": {
+  "label": "Symptom",
+  "canonical": "这是肝脏部位"
+ },
+ "皮肤和眼白变黄（黄疸）": {
+  "label": "Symptom",
+  "canonical": "皮肤和眼白变黄（黄疸）"
+ },
+ "尿色深": {
+  "label": "Symptom",
+  "canonical": "尿色深"
+ },
+ "如果你吸烟": {
+  "label": "Symptom",
+  "canonical": "如果你吸烟"
+ },
+ "会厌恶吸烟": {
+  "label": "Symptom",
+  "canonical": "会厌恶吸烟"
+ },
+ "如果患有甲型或乙型肝炎": {
+  "label": "Symptom",
+  "canonical": "如果患有甲型或乙型肝炎"
+ },
+ "肝脏会停止工作（肝衰竭）": {
+  "label": "Symptom",
+  "canonical": "肝脏会停止工作（肝衰竭）"
+ },
+ "如果患有乙型": {
+  "label": "Symptom",
+  "canonical": "如果患有乙型"
+ },
+ "丙型或丁型肝炎": {
+  "label": "Symptom",
+  "canonical": "丙型或丁型肝炎"
+ },
+ "肝炎会变成慢性": {
+  "label": "Symptom",
+  "canonical": "肝炎会变成慢性"
+ },
+ "可能在数年后出现肝癌": {
+  "label": "Symptom",
+  "canonical": "可能在数年后出现肝癌"
+ },
+ "触摸食物前彻底清洗双手": {
+  "label": "Prevent",
+  "canonical": "触摸食物前彻底清洗双手"
+ },
+ "不共用牙刷": {
+  "label": "Prevent",
+  "canonical": "不共用牙刷"
+ },
+ "剃刀": {
+  "label": "Prevent",
+  "canonical": "剃刀"
+ },
+ "或其他有可能有他人血液残留的物品": {
+  "label": "Prevent",
+  "canonical": "或其他有可能有他人血液残留的物品"
+ },
+ "进行安全性行为": {
+  "label": "Prevent",
+  "canonical": "进行安全性行为"
+ },
+ "如使用安全套": {
+  "label": "Prevent",
+  "canonical": "如使用安全套"
+ },
+ "限制与你发生性关系的人数": {
+  "label": "Prevent",
+  "canonical": "限制与你发生性关系的人数"
+ },
+ "杜绝共用针头注射药物": {
+  "label": "Prevent",
+  "canonical": "杜绝共用针头注射药物"
+ },
+ "感染性关节炎": {
+  "label": "Disease",
+  "canonical": "感染性关节炎"
+ },
+ "非常疼痛": {
+  "label": "Symptom",
+  "canonical": "非常疼痛"
+ },
+ "发红发热": {
+  "label": "Symptom",
+  "canonical": "发红发热"
+ },
+ "肿胀而僵硬": {
+  "label": "Symptom",
+  "canonical": "肿胀而僵硬"
+ },
+ "不会活动感染的关节": {
+  "label": "Symptom",
+  "canonical": "不会活动感染的关节"
+ },
+ "易激惹": {
+  "label": "Symptom",
+  "canonical": "易激惹"
+ },
+ "如果感染的关节在腿上": {
+  "label": "Symptom",
+  "canonical": "如果感染的关节在腿上"
+ },
+ "则拒绝行走": {
+  "label": "Symptom",
+  "canonical": "则拒绝行走"
+ },
+ "感染性结膜炎": {
+  "label": "Disease",
+  "canonical": "感染性结膜炎"
+ },
+ "眼睛变成粉红色或红色": {
+  "label": "Symptom",
+  "canonical": "眼睛变成粉红色或红色"
+ },
+ "眼睛受刺激": {
+  "label": "Symptom",
+  "canonical": "眼睛受刺激"
+ },
+ "光线会让眼睛不舒服": {
+  "label": "Symptom",
+  "canonical": "光线会让眼睛不舒服"
+ },
+ "您视物模糊": {
+  "label": "Symptom",
+  "canonical": "您视物模糊"
+ },
+ "因为您眼中充满液体": {
+  "label": "Symptom",
+  "canonical": "因为您眼中充满液体"
+ },
+ "眼睛分泌脓液": {
+  "label": "Symptom",
+  "canonical": "眼睛分泌脓液"
+ },
+ "眼睑肿胀": {
+  "label": "Symptom",
+  "canonical": "眼睑肿胀"
+ },
+ "慢性病贫血": {
+  "label": "Disease",
+  "canonical": "慢性病贫血"
+ },
+ "慢性耳部感染": {
+  "label": "Disease",
+  "canonical": "慢性耳部感染"
+ },
+ "耳内流出粘稠液体或脓液": {
+  "label": "Symptom",
+  "canonical": "耳内流出粘稠液体或脓液"
+ },
+ "不会好转的听力损失": {
+  "label": "Symptom",
+  "canonical": "不会好转的听力损失"
+ },
+ "耳内其它部位": {
+  "label": "Symptom",
+  "canonical": "耳内其它部位"
+ },
+ "颅骨骨骼或脑部的感染": {
+  "label": "Symptom",
+  "canonical": "颅骨骨骼或脑部的感染"
+ },
+ "控制面部运动的神经受损": {
+  "label": "Symptom",
+  "canonical": "控制面部运动的神经受损"
+ },
+ "慢性肝炎": {
+  "label": "Disease",
+  "canonical": "慢性肝炎"
+ },
+ "感觉轻微不适": {
+  "label": "Symptom",
+  "canonical": "感觉轻微不适"
+ },
+ "疲倦且不容易有饥饿感": {
+  "label": "Symptom",
+  "canonical": "疲倦且不容易有饥饿感"
+ },
+ "有时候": {
+  "label": "Symptom",
+  "canonical": "有时候"
+ },
+ "有轻微发烧": {
+  "label": "Symptom",
+  "canonical": "有轻微发烧"
+ },
+ "并且上腹部有轻微疼痛": {
+  "label": "Symptom",
+  "canonical": "并且上腹部有轻微疼痛"
+ },
+ "腹部区域积聚液体导致肿胀（腹水）": {
+  "label": "Symptom",
+  "canonical": "腹部区域积聚液体导致肿胀（腹水）"
+ },
+ "皮肤上可见小蜘蛛状的血管（蜘蛛痣）": {
+  "label": "Symptom",
+  "canonical": "皮肤上可见小蜘蛛状的血管（蜘蛛痣）"
+ },
+ "肝掌": {
+  "label": "Symptom",
+  "canonical": "肝掌"
+ },
+ "思维不清晰": {
+  "label": "Symptom",
+  "canonical": "思维不清晰"
+ },
+ "容易出血": {
+  "label": "Symptom",
+  "canonical": "容易出血"
+ },
+ "气味难闻": {
+  "label": "Symptom",
+  "canonical": "气味难闻"
+ },
+ "油腻的": {
+  "label": "Symptom",
+  "canonical": "油腻的"
+ },
+ "浅色的粪便": {
+  "label": "Symptom",
+  "canonical": "浅色的粪便"
+ },
+ "自身免疫症状": {
+  "label": "Symptom",
+  "canonical": "自身免疫症状"
+ },
+ "如关节疼痛": {
+  "label": "Symptom",
+  "canonical": "如关节疼痛"
+ },
+ "女性没有月经": {
+  "label": "Symptom",
+  "canonical": "女性没有月经"
+ },
+ "轻度咳嗽": {
+  "label": "Symptom",
+  "canonical": "轻度咳嗽"
+ },
+ "会咳出清痰（来自您肺部的黏液）": {
+  "label": "Symptom",
+  "canonical": "会咳出清痰（来自您肺部的黏液）"
+ },
+ "通常在早上出现": {
+  "label": "Symptom",
+  "canonical": "通常在早上出现"
+ },
+ "锻炼或走动时呼吸短促": {
+  "label": "Symptom",
+  "canonical": "锻炼或走动时呼吸短促"
+ },
+ "呼吸更困难": {
+  "label": "Symptom",
+  "canonical": "呼吸更困难"
+ },
+ "尤其在您抽烟时": {
+  "label": "Symptom",
+  "canonical": "尤其在您抽烟时"
+ },
+ "肺炎或其他需要住院治疗的肺部感染": {
+  "label": "Symptom",
+  "canonical": "肺炎或其他需要住院治疗的肺部感染"
+ },
+ "早上头痛": {
+  "label": "Symptom",
+  "canonical": "早上头痛"
+ },
+ "有时腿部肿胀": {
+  "label": "Symptom",
+  "canonical": "有时腿部肿胀"
+ },
+ "有时咳血": {
+  "label": "Symptom",
+  "canonical": "有时咳血"
+ },
+ "您的胸部更大": {
+  "label": "Symptom",
+  "canonical": "您的胸部更大"
+ },
+ "因为空气滞留在肺部": {
+  "label": "Symptom",
+  "canonical": "因为空气滞留在肺部"
+ },
+ "您的皮肤发青": {
+  "label": "Symptom",
+  "canonical": "您的皮肤发青"
+ },
+ "因为血液中的氧气含量低": {
+  "label": "Symptom",
+  "canonical": "因为血液中的氧气含量低"
+ },
+ "即使您没有做任何事情": {
+  "label": "Symptom",
+  "canonical": "即使您没有做任何事情"
+ },
+ "您也会呼吸短促": {
+  "label": "Symptom",
+  "canonical": "您也会呼吸短促"
+ },
+ "可能会产生更多黄色或绿色痰液的咳嗽": {
+  "label": "Symptom",
+  "canonical": "可能会产生更多黄色或绿色痰液的咳嗽"
+ },
+ "即使在您休息时也会出现呼吸短促": {
+  "label": "Symptom",
+  "canonical": "即使在您休息时也会出现呼吸短促"
+ },
+ "有时会发烧或全身酸痛": {
+  "label": "Symptom",
+  "canonical": "有时会发烧或全身酸痛"
+ },
+ "严重的呼吸短促（感觉像溺水）": {
+  "label": "Symptom",
+  "canonical": "严重的呼吸短促（感觉像溺水）"
+ },
+ "焦虑或意识模糊": {
+  "label": "Symptom",
+  "canonical": "焦虑或意识模糊"
+ },
+ "血液中低氧造成的皮肤发青": {
+  "label": "Symptom",
+  "canonical": "血液中低氧造成的皮肤发青"
+ },
+ "成年人黄疸": {
+  "label": "Disease",
+  "canonical": "成年人黄疸"
+ },
+ "皮肤发黄": {
+  "label": "Symptom",
+  "canonical": "皮肤发黄"
+ },
+ "眼睛发黄（通常是眼白）": {
+  "label": "Symptom",
+  "canonical": "眼睛发黄（通常是眼白）"
+ },
+ "全身瘙痒": {
+  "label": "Symptom",
+  "canonical": "全身瘙痒"
+ },
+ "深色尿和浅色大便": {
+  "label": "Symptom",
+  "canonical": "深色尿和浅色大便"
+ },
+ "疲倦": {
+  "label": "Symptom",
+  "canonical": "疲倦"
+ },
+ "房室传导阻滞": {
+  "label": "Disease",
+  "canonical": "房室传导阻滞"
+ },
+ "抗肾小球基底膜疾病": {
+  "label": "Disease",
+  "canonical": "抗肾小球基底膜疾病"
+ },
+ "血液": {
+  "label": "Symptom",
+  "canonical": "血液"
+ },
+ "尿液": {
+  "label": "Symptom",
+  "canonical": "尿液"
+ },
+ "咳血（咯血）": {
+  "label": "Symptom",
+  "canonical": "咳血（咯血）"
+ },
+ "体重突然下降": {
+  "label": "Symptom",
+  "canonical": "体重突然下降"
+ },
+ "胸部影像检查": {
+  "label": "Check",
+  "canonical": "胸部影像检查"
+ },
+ "血液和尿液检测": {
+  "label": "Check",
+  "canonical": "血液和尿液检测"
+ },
+ "肾组织活检": {
+  "label": "Check",
+  "canonical": "肾组织活检"
+ },
+ "拇囊炎": {
+  "label": "Disease",
+  "canonical": "拇囊炎"
+ },
+ "穿窄脚鞋或鞋过紧时": {
+  "label": "Symptom",
+  "canonical": "穿窄脚鞋或鞋过紧时"
+ },
+ "大脚趾关节疼痛": {
+  "label": "Symptom",
+  "canonical": "大脚趾关节疼痛"
+ },
+ "发红和发热": {
+  "label": "Symptom",
+  "canonical": "发红和发热"
+ },
+ "脚趾关节活动受限": {
+  "label": "Symptom",
+  "canonical": "脚趾关节活动受限"
+ },
+ "提肛肌综合征": {
+  "label": "Disease",
+  "canonical": "提肛肌综合征"
+ },
+ "支气管镜": {
+  "label": "Disease",
+  "canonical": "支气管镜"
+ },
+ "查看您的肺部何处出血": {
+  "label": "Check",
+  "canonical": "查看您的肺部何处出血"
+ },
+ "获取黏液样本以检查是否感染": {
+  "label": "Check",
+  "canonical": "获取黏液样本以检查是否感染"
+ },
+ "取一小块组织以检查癌细胞": {
+  "label": "Check",
+  "canonical": "取一小块组织以检查癌细胞"
+ },
+ "从肺部取出异物": {
+  "label": "Check",
+  "canonical": "从肺部取出异物"
+ },
+ "医生在喉咙内喷洒麻醉药": {
+  "label": "Check",
+  "canonical": "医生在喉咙内喷洒麻醉药"
+ },
+ "医生将一个小的柔性内镜通过您的鼻腔或口腔进入您的肺": {
+  "label": "Check",
+  "canonical": "医生将一个小的柔性内镜通过您的鼻腔或口腔进入您的肺"
+ },
+ "将盐水注入肺部": {
+  "label": "Check",
+  "canonical": "将盐水注入肺部"
+ },
+ "然后将其抽出以查找感染或癌细胞": {
+  "label": "Check",
+  "canonical": "然后将其抽出以查找感染或癌细胞"
+ },
+ "用镊子或穿过内镜的针取活检（在显微镜下观察的组织样本）": {
+  "label": "Check",
+  "canonical": "用镊子或穿过内镜的针取活检（在显微镜下观察的组织样本）"
+ },
+ "肺出血": {
+  "label": "Check",
+  "canonical": "肺出血"
+ },
+ "肺癌": {
+  "label": "Check",
+  "canonical": "肺癌"
+ },
+ "吸烟引起的肺损伤": {
+  "label": "Check",
+  "canonical": "吸烟引起的肺损伤"
+ },
+ "被异物噎住": {
+  "label": "Check",
+  "canonical": "被异物噎住"
+ },
+ "如花生": {
+  "label": "Check",
+  "canonical": "如花生"
+ },
+ "昏睡和昏迷": {
+  "label": "Disease",
+  "canonical": "昏睡和昏迷"
+ },
+ "貌似睡着": {
+  "label": "Symptom",
+  "canonical": "貌似睡着"
+ },
+ "很难醒来": {
+  "label": "Symptom",
+  "canonical": "很难醒来"
+ },
+ "醒来时": {
+  "label": "Symptom",
+  "canonical": "醒来时"
+ },
+ "不回答问题或词不达意": {
+  "label": "Symptom",
+  "canonical": "不回答问题或词不达意"
+ },
+ "没有受到刺激时又会睡着": {
+  "label": "Symptom",
+  "canonical": "没有受到刺激时又会睡着"
+ },
+ "即使进行任何刺激": {
+  "label": "Symptom",
+  "canonical": "即使进行任何刺激"
+ },
+ "也不会醒来": {
+  "label": "Symptom",
+  "canonical": "也不会醒来"
+ },
+ "有时呼吸不正常(例如不规则或过快或过慢)": {
+  "label": "Symptom",
+  "canonical": "有时呼吸不正常(例如不规则或过快或过慢)"
+ },
+ "有时眼睛会出现异常": {
+  "label": "Symptom",
+  "canonical": "有时眼睛会出现异常"
+ },
+ "例如瞳孔变大或变小": {
+  "label": "Symptom",
+  "canonical": "例如瞳孔变大或变小"
+ },
+ "眼睛不动": {
+  "label": "Symptom",
+  "canonical": "眼睛不动"
+ },
+ "或者眼睛以奇怪的方式运动": {
+  "label": "Symptom",
+  "canonical": "或者眼睛以奇怪的方式运动"
+ },
+ "暴食性障碍": {
+  "label": "Disease",
+  "canonical": "暴食性障碍"
+ },
+ "暴饮暴食": {
+  "label": "Symptom",
+  "canonical": "暴饮暴食"
+ },
+ "感觉失控": {
+  "label": "Symptom",
+  "canonical": "感觉失控"
+ },
+ "过度进食直到感到胃部不适": {
+  "label": "Symptom",
+  "canonical": "过度进食直到感到胃部不适"
+ },
+ "非饥饿状态下进食大量食物": {
+  "label": "Symptom",
+  "canonical": "非饥饿状态下进食大量食物"
+ },
+ "因为羞耻而独自吃饭": {
+  "label": "Symptom",
+  "canonical": "因为羞耻而独自吃饭"
+ },
+ "暴食后常感到自责": {
+  "label": "Symptom",
+  "canonical": "暴食后常感到自责"
+ },
+ "抑郁或自罪": {
+  "label": "Symptom",
+  "canonical": "抑郁或自罪"
+ },
+ "汉坦病毒感染": {
+  "label": "Disease",
+  "canonical": "汉坦病毒感染"
+ },
+ "头痛和肌肉酸痛": {
+  "label": "Symptom",
+  "canonical": "头痛和肌肉酸痛"
+ },
+ "有时会出现腹部疼痛": {
+  "label": "Symptom",
+  "canonical": "有时会出现腹部疼痛"
+ },
+ "呕吐或腹泻": {
+  "label": "Symptom",
+  "canonical": "呕吐或腹泻"
+ },
+ "咳嗽和呼吸困难几个小时后会恶化": {
+  "label": "Symptom",
+  "canonical": "咳嗽和呼吸困难几个小时后会恶化"
+ },
+ "低血压": {
+  "label": "Symptom",
+  "canonical": "低血压"
+ },
+ "患者可出现尿液或大便带血": {
+  "label": "Symptom",
+  "canonical": "患者可出现尿液或大便带血"
+ },
+ "或皮肤可出现瘀青": {
+  "label": "Symptom",
+  "canonical": "或皮肤可出现瘀青"
+ },
+ "有时身体停止产尿": {
+  "label": "Symptom",
+  "canonical": "有时身体停止产尿"
+ },
+ "神智错乱导致昏迷": {
+  "label": "Symptom",
+  "canonical": "神智错乱导致昏迷"
+ },
+ "沃": {
+  "label": "Disease",
+  "canonical": "沃"
+ },
+ "呼吸问题": {
+  "label": "Symptom",
+  "canonical": "呼吸问题"
+ },
+ "过度疲倦": {
+  "label": "Symptom",
+  "canonical": "过度疲倦"
+ },
+ "进食不佳": {
+  "label": "Symptom",
+  "canonical": "进食不佳"
+ },
+ "感觉心跳飞快": {
+  "label": "Symptom",
+  "canonical": "感觉心跳飞快"
+ },
+ "有时晕厥": {
+  "label": "Symptom",
+  "canonical": "有时晕厥"
+ },
+ "有时胸痛": {
+  "label": "Symptom",
+  "canonical": "有时胸痛"
+ },
+ "沙眼": {
+  "label": "Disease",
+  "canonical": "沙眼"
+ },
+ "受刺激": {
+  "label": "Symptom",
+  "canonical": "受刺激"
+ },
+ "视力问题恶化（您的视力被角膜上生长的血管阻挡）": {
+  "label": "Symptom",
+  "canonical": "视力问题恶化（您的视力被角膜上生长的血管阻挡）"
+ },
+ "视力丧失或失明": {
+  "label": "Symptom",
+  "canonical": "视力丧失或失明"
+ },
+ "用清水洗手和洗脸": {
+  "label": "Prevent",
+  "canonical": "用清水洗手和洗脸"
+ },
+ "请勿与他人共用毛巾": {
+  "label": "Prevent",
+  "canonical": "请勿与他人共用毛巾"
+ },
+ "洗脸巾": {
+  "label": "Prevent",
+  "canonical": "洗脸巾"
+ },
+ "床上用品或眼部化妆品": {
+  "label": "Prevent",
+  "canonical": "床上用品或眼部化妆品"
+ },
+ "清除苍蝇可能会繁殖的区域": {
+  "label": "Prevent",
+  "canonical": "清除苍蝇可能会繁殖的区域"
+ },
+ "灼口综合征": {
+  "label": "Disease",
+  "canonical": "灼口综合征"
+ },
+ "口干（与口渴感增强有关）": {
+  "label": "Symptom",
+  "canonical": "口干（与口渴感增强有关）"
+ },
+ "味觉异常": {
+  "label": "Symptom",
+  "canonical": "味觉异常"
+ },
+ "做检查以确定可能病因": {
+  "label": "Check",
+  "canonical": "做检查以确定可能病因"
+ },
+ "牙周炎": {
+  "label": "Disease",
+  "canonical": "牙周炎"
+ },
+ "牙龈酸痛": {
+  "label": "Symptom",
+  "canonical": "牙龈酸痛"
+ },
+ "牙龈肿胀": {
+  "label": "Symptom",
+  "canonical": "牙龈肿胀"
+ },
+ "牙龈出血和发红": {
+  "label": "Symptom",
+  "canonical": "牙龈出血和发红"
+ },
+ "牙齿松动": {
+  "label": "Symptom",
+  "canonical": "牙齿松动"
+ },
+ "咀嚼时疼痛": {
+  "label": "Symptom",
+  "canonical": "咀嚼时疼痛"
+ },
+ "前牙向外倾斜": {
+  "label": "Symptom",
+  "canonical": "前牙向外倾斜"
+ },
+ "牙脓肿": {
+  "label": "Disease",
+  "canonical": "牙脓肿"
+ },
+ "持续性牙痛": {
+  "label": "Symptom",
+  "canonical": "持续性牙痛"
+ },
+ "咀嚼食物时加剧": {
+  "label": "Symptom",
+  "canonical": "咀嚼食物时加剧"
+ },
+ "对热或冷食物敏感": {
+  "label": "Symptom",
+  "canonical": "对热或冷食物敏感"
+ },
+ "有时发烧": {
+  "label": "Symptom",
+  "canonical": "有时发烧"
+ },
+ "有时下颌": {
+  "label": "Symptom",
+  "canonical": "有时下颌"
+ },
+ "口腔底部或脸颊肿胀": {
+  "label": "Symptom",
+  "canonical": "口腔底部或脸颊肿胀"
+ },
+ "有时开口或吞咽困难": {
+  "label": "Symptom",
+  "canonical": "有时开口或吞咽困难"
+ },
+ "牙龈炎": {
+  "label": "Disease",
+  "canonical": "牙龈炎"
+ },
+ "红色牙龈（而不是粉红色）": {
+  "label": "Symptom",
+  "canonical": "红色牙龈（而不是粉红色）"
+ },
+ "牙龈易出血": {
+  "label": "Symptom",
+  "canonical": "牙龈易出血"
+ },
+ "每天刷牙和用牙线清洁牙齿": {
+  "label": "Prevent",
+  "canonical": "每天刷牙和用牙线清洁牙齿"
+ },
+ "使用有助于减少菌斑的漱口液": {
+  "label": "Prevent",
+  "canonical": "使用有助于减少菌斑的漱口液"
+ },
+ "每 6 到 12 个月请牙医清洁牙齿": {
+  "label": "Prevent",
+  "canonical": "每 6 到 12 个月请牙医清洁牙齿"
+ },
+ "如果需要": {
+  "label": "Prevent",
+  "canonical": "如果需要"
+ },
+ "可以更频繁地清洁": {
+  "label": "Prevent",
+  "canonical": "可以更频繁地清洁"
+ },
+ "物理过敏": {
+  "label": "Disease",
+  "canonical": "物理过敏"
+ },
+ "特发性肺含铁血黄素沉着症": {
+  "label": "Disease",
+  "canonical": "特发性肺含铁血黄素沉着症"
+ },
+ "支气管肺泡灌洗": {
+  "label": "Check",
+  "canonical": "支气管肺泡灌洗"
+ },
+ "偶尔活检": {
+  "label": "Check",
+  "canonical": "偶尔活检"
+ },
+ "狂犬病": {
+  "label": "Disease",
+  "canonical": "狂犬病"
+ },
+ "被咬的地方疼痛和麻木": {
+  "label": "Symptom",
+  "canonical": "被咬的地方疼痛和麻木"
+ },
+ "发热和头痛": {
+  "label": "Symptom",
+  "canonical": "发热和头痛"
+ },
+ "生病": {
+  "label": "Symptom",
+  "canonical": "生病"
+ },
+ "不安": {
+  "label": "Symptom",
+  "canonical": "不安"
+ },
+ "困惑": {
+  "label": "Symptom",
+  "canonical": "困惑"
+ },
+ "无法控制的兴奋": {
+  "label": "Symptom",
+  "canonical": "无法控制的兴奋"
+ },
+ "好像嘴里有太多的唾液": {
+  "label": "Symptom",
+  "canonical": "好像嘴里有太多的唾液"
+ },
+ "肌肉痉挛": {
+  "label": "Symptom",
+  "canonical": "肌肉痉挛"
+ },
+ "吞咽": {
+  "label": "Symptom",
+  "canonical": "吞咽"
+ },
+ "说话和呼吸困难": {
+  "label": "Symptom",
+  "canonical": "说话和呼吸困难"
+ },
+ "不要走近不认识的野生动物或宠物": {
+  "label": "Prevent",
+  "canonical": "不要走近不认识的野生动物或宠物"
+ },
+ "以免被动物咬伤": {
+  "label": "Prevent",
+  "canonical": "以免被动物咬伤"
+ },
+ "如果和动物一起工作": {
+  "label": "Prevent",
+  "canonical": "如果和动物一起工作"
+ },
+ "接种狂犬病疫苗以防接触狂犬病病毒": {
+  "label": "Prevent",
+  "canonical": "接种狂犬病疫苗以防接触狂犬病病毒"
+ },
+ "野生动物": {
+  "label": "Prevent",
+  "canonical": "野生动物"
+ },
+ "尤指蝙蝠": {
+  "label": "Prevent",
+  "canonical": "尤指蝙蝠"
+ },
+ "狐狸": {
+  "label": "Prevent",
+  "canonical": "狐狸"
+ },
+ "臭鼬或浣熊": {
+  "label": "Prevent",
+  "canonical": "臭鼬或浣熊"
+ },
+ "动物生病或行为怪异": {
+  "label": "Prevent",
+  "canonical": "动物生病或行为怪异"
+ },
+ "没有注射过疫苗或找不到主人的宠物": {
+  "label": "Prevent",
+  "canonical": "没有注射过疫苗或找不到主人的宠物"
+ },
+ "所在地区许多野生动物患狂犬病": {
+  "label": "Prevent",
+  "canonical": "所在地区许多野生动物患狂犬病"
+ },
+ "在咬伤周围注射狂犬病免疫球蛋白": {
+  "label": "Prevent",
+  "canonical": "在咬伤周围注射狂犬病免疫球蛋白"
+ },
+ "注射狂犬病疫苗": {
+  "label": "Prevent",
+  "canonical": "注射狂犬病疫苗"
+ },
+ "一剂马上注射": {
+  "label": "Prevent",
+  "canonical": "一剂马上注射"
+ },
+ "几周后再注射几剂": {
+  "label": "Prevent",
+  "canonical": "几周后再注射几剂"
+ },
+ "环境性肺疾病概述": {
+  "label": "Disease",
+  "canonical": "环境性肺疾病概述"
+ },
+ "突发喘息": {
+  "label": "Symptom",
+  "canonical": "突发喘息"
+ },
+ "环癣": {
+  "label": "Disease",
+  "canonical": "环癣"
+ },
+ "轻度瘙痒": {
+  "label": "Symptom",
+  "canonical": "轻度瘙痒"
+ },
+ "皮肤上有红色环形鳞屑性斑片": {
+  "label": "Symptom",
+  "canonical": "皮肤上有红色环形鳞屑性斑片"
+ },
+ "边缘稍微凸起": {
+  "label": "Symptom",
+  "canonical": "边缘稍微凸起"
+ },
+ "严重情况下有充满液体的肿块或肿胀性斑片": {
+  "label": "Symptom",
+  "canonical": "严重情况下有充满液体的肿块或肿胀性斑片"
+ },
+ "由药物引起的耳部疾病": {
+  "label": "Disease",
+  "canonical": "由药物引起的耳部疾病"
+ },
+ "耳鸣（耳中异响或铃声）": {
+  "label": "Symptom",
+  "canonical": "耳鸣（耳中异响或铃声）"
+ },
+ "行走和平衡有问题": {
+  "label": "Symptom",
+  "canonical": "行走和平衡有问题"
+ },
+ "男性化": {
+  "label": "Disease",
+  "canonical": "男性化"
+ },
+ "秃顶": {
+  "label": "Symptom",
+  "canonical": "秃顶"
+ },
+ "声音变得深沉": {
+  "label": "Symptom",
+  "canonical": "声音变得深沉"
+ },
+ "肌肉增多": {
+  "label": "Symptom",
+  "canonical": "肌肉增多"
+ },
+ "性欲增强": {
+  "label": "Symptom",
+  "canonical": "性欲增强"
+ },
+ "子宫缩小": {
+  "label": "Symptom",
+  "canonical": "子宫缩小"
+ },
+ "阴蒂增大": {
+  "label": "Symptom",
+  "canonical": "阴蒂增大"
+ },
+ "乳房变小": {
+  "label": "Symptom",
+  "canonical": "乳房变小"
+ },
+ "月经停止": {
+  "label": "Symptom",
+  "canonical": "月经停止"
+ },
+ "疱疹样皮炎": {
+  "label": "Disease",
+  "canonical": "疱疹样皮炎"
+ },
+ "疱疹样皮炎与疱疹病毒无关": {
+  "label": "Symptom",
+  "canonical": "疱疹样皮炎与疱疹病毒无关"
+ },
+ "肛门上有肿块": {
+  "label": "Symptom",
+  "canonical": "肛门上有肿块"
+ },
+ "可能引起疼痛或肿胀": {
+  "label": "Symptom",
+  "canonical": "可能引起疼痛或肿胀"
+ },
+ "肛门或直肠出血": {
+  "label": "Symptom",
+  "canonical": "肛门或直肠出血"
+ },
+ "有疼痛或无疼痛": {
+  "label": "Symptom",
+  "canonical": "有疼痛或无疼痛"
+ },
+ "特别是排便时": {
+  "label": "Symptom",
+  "canonical": "特别是排便时"
+ },
+ "直肠内有黏液（粘稠的液体）可能使您有排便不尽感": {
+  "label": "Symptom",
+  "canonical": "直肠内有黏液（粘稠的液体）可能使您有排便不尽感"
+ },
+ "多吃纤维类食物": {
+  "label": "Prevent",
+  "canonical": "多吃纤维类食物"
+ },
+ "多喝水": {
+  "label": "Prevent",
+  "canonical": "多喝水"
+ },
+ "锻炼": {
+  "label": "Prevent",
+  "canonical": "锻炼"
+ },
+ "当有排便意愿时立即去厕所": {
+  "label": "Prevent",
+  "canonical": "当有排便意愿时立即去厕所"
+ },
+ "不要长时间坐在马桶上": {
+  "label": "Prevent",
+  "canonical": "不要长时间坐在马桶上"
+ },
+ "也不要用力排便": {
+  "label": "Prevent",
+  "canonical": "也不要用力排便"
+ },
+ "保持肛门清洁": {
+  "label": "Prevent",
+  "canonical": "保持肛门清洁"
+ },
+ "黑头": {
+  "label": "Symptom",
+  "canonical": "黑头"
+ },
+ "白头": {
+  "label": "Symptom",
+  "canonical": "白头"
+ },
+ "更深含脓液的硬肿块（结节）": {
+  "label": "Symptom",
+  "canonical": "更深含脓液的硬肿块（结节）"
+ },
+ "充满脓液的红色": {
+  "label": "Symptom",
+  "canonical": "充满脓液的红色"
+ },
+ "疼痛大肿块（囊肿或脓肿）": {
+  "label": "Symptom",
+  "canonical": "疼痛大肿块（囊肿或脓肿）"
+ },
+ "瘀伤和出血": {
+  "label": "Disease",
+  "canonical": "瘀伤和出血"
+ },
+ "原因不明的鼻出血": {
+  "label": "Symptom",
+  "canonical": "原因不明的鼻出血"
+ },
+ "轻微划伤": {
+  "label": "Symptom",
+  "canonical": "轻微划伤"
+ },
+ "小手术或牙科手术": {
+  "label": "Symptom",
+  "canonical": "小手术或牙科手术"
+ },
+ "刷牙或用牙线清洁牙齿后持续出血": {
+  "label": "Symptom",
+  "canonical": "刷牙或用牙线清洁牙齿后持续出血"
+ },
+ "皮肤上有原因不明的标记": {
+  "label": "Symptom",
+  "canonical": "皮肤上有原因不明的标记"
+ },
+ "包括红色或紫色斑点": {
+  "label": "Symptom",
+  "canonical": "包括红色或紫色斑点"
+ },
+ "淤青以及皮肤内的小血管肉眼可见": {
+  "label": "Symptom",
+  "canonical": "淤青以及皮肤内的小血管肉眼可见"
+ },
+ "对于女性": {
+  "label": "Symptom",
+  "canonical": "对于女性"
+ },
+ "月经期过多或长时间出血": {
+  "label": "Symptom",
+  "canonical": "月经期过多或长时间出血"
+ },
+ "癌症诊断": {
+  "label": "Disease",
+  "canonical": "癌症诊断"
+ },
+ "您的症状": {
+  "label": "Check",
+  "canonical": "您的症状"
+ },
+ "癌症筛查检测的结果（在症状出现之前进行癌症检测）": {
+  "label": "Check",
+  "canonical": "癌症筛查检测的结果（在症状出现之前进行癌症检测）"
+ },
+ "活检（取组织样本）并在显微镜下查看样本": {
+  "label": "Check",
+  "canonical": "活检（取组织样本）并在显微镜下查看样本"
+ },
+ "肿瘤或肿瘤周围组织活检": {
+  "label": "Check",
+  "canonical": "肿瘤或肿瘤周围组织活检"
+ },
+ "血液检测": {
+  "label": "Check",
+  "canonical": "血液检测"
+ },
+ "了解肝脏": {
+  "label": "Check",
+  "canonical": "了解肝脏"
+ },
+ "骨骼和肾脏是否功能正常": {
+  "label": "Check",
+  "canonical": "骨骼和肾脏是否功能正常"
+ },
+ "登革热": {
+  "label": "Disease",
+  "canonical": "登革热"
+ },
+ "高热和寒战": {
+  "label": "Symptom",
+  "canonical": "高热和寒战"
+ },
+ "严重的头痛": {
+  "label": "Symptom",
+  "canonical": "严重的头痛"
+ },
+ "移动眼睛时疼痛": {
+  "label": "Symptom",
+  "canonical": "移动眼睛时疼痛"
+ },
+ "背部": {
+  "label": "Symptom",
+  "canonical": "背部"
+ },
+ "腿部和关节疼痛严重——这些疼痛很严重以至于登革热被称为“断骨热”": {
+  "label": "Symptom",
+  "canonical": "腿部和关节疼痛严重——这些疼痛很严重以至于登革热被称为“断骨热”"
+ },
+ "面部皮疹": {
+  "label": "Symptom",
+  "canonical": "面部皮疹"
+ },
+ "鼻腔": {
+  "label": "Symptom",
+  "canonical": "鼻腔"
+ },
+ "口腔": {
+  "label": "Symptom",
+  "canonical": "口腔"
+ },
+ "直肠和穿刺伤口出血": {
+  "label": "Symptom",
+  "canonical": "直肠和穿刺伤口出血"
+ },
+ "肚子疼": {
+  "label": "Symptom",
+  "canonical": "肚子疼"
+ },
+ "呕血": {
+  "label": "Symptom",
+  "canonical": "呕血"
+ },
+ "血便或血尿": {
+  "label": "Symptom",
+  "canonical": "血便或血尿"
+ },
+ "皮肤下的出血导致皮肤上出现紫斑": {
+  "label": "Symptom",
+  "canonical": "皮肤下的出血导致皮肤上出现紫斑"
+ },
+ "极度低血压（休克）": {
+  "label": "Symptom",
+  "canonical": "极度低血压（休克）"
+ },
+ "在发现蚊子的地区使用蚊帐": {
+  "label": "Prevent",
+  "canonical": "在发现蚊子的地区使用蚊帐"
+ },
+ "放置纱窗并修理任何孔洞": {
+  "label": "Prevent",
+  "canonical": "放置纱窗并修理任何孔洞"
+ },
+ "消除蚊子繁殖的房屋内和附近的积水": {
+  "label": "Prevent",
+  "canonical": "消除蚊子繁殖的房屋内和附近的积水"
+ },
+ "9 至 16 岁": {
+  "label": "Prevent",
+  "canonical": "9 至 16 岁"
+ },
+ "以前曾患登革热": {
+  "label": "Prevent",
+  "canonical": "以前曾患登革热"
+ },
+ "并且": {
+  "label": "Prevent",
+  "canonical": "并且"
+ },
+ "生活在登革热流行（经常或持续发生）的地区": {
+  "label": "Prevent",
+  "canonical": "生活在登革热流行（经常或持续发生）的地区"
+ },
+ "直肠内异物": {
+  "label": "Disease",
+  "canonical": "直肠内异物"
+ },
+ "有时对腹部和胸部进行影像学检查": {
+  "label": "Check",
+  "canonical": "有时对腹部和胸部进行影像学检查"
+ },
+ "眼粘膜类天疱疮": {
+  "label": "Disease",
+  "canonical": "眼粘膜类天疱疮"
+ },
+ "医生评估症状": {
+  "label": "Check",
+  "canonical": "医生评估症状"
+ },
+ "眼科检查": {
+  "label": "Check",
+  "canonical": "眼科检查"
+ },
+ "结膜活检": {
+  "label": "Check",
+  "canonical": "结膜活检"
+ },
+ "石棉肺": {
+  "label": "Disease",
+  "canonical": "石棉肺"
+ },
+ "感觉呼吸短促": {
+  "label": "Symptom",
+  "canonical": "感觉呼吸短促"
+ },
+ "活动或运动困难": {
+  "label": "Symptom",
+  "canonical": "活动或运动困难"
+ },
+ "如果您吸烟或患有慢性支气管炎": {
+  "label": "Symptom",
+  "canonical": "如果您吸烟或患有慢性支气管炎"
+ },
+ "则会出现咳嗽和喘息": {
+  "label": "Symptom",
+  "canonical": "则会出现咳嗽和喘息"
+ },
+ "呼吸更加困难": {
+  "label": "Symptom",
+  "canonical": "呼吸更加困难"
+ },
+ "杵状指（手指尖或脚趾尖变大": {
+  "label": "Symptom",
+  "canonical": "杵状指（手指尖或脚趾尖变大"
+ },
+ "甲床和指甲之间的角度变平或消失）": {
+  "label": "Symptom",
+  "canonical": "甲床和指甲之间的角度变平或消失）"
+ },
+ "心脏衰竭（心脏不能充分地将血液泵送到身体的其他部位）": {
+  "label": "Symptom",
+  "canonical": "心脏衰竭（心脏不能充分地将血液泵送到身体的其他部位）"
+ },
+ "破伤风": {
+  "label": "Disease",
+  "canonical": "破伤风"
+ },
+ "肌肉痉挛疼痛": {
+  "label": "Symptom",
+  "canonical": "肌肉痉挛疼痛"
+ },
+ "肌肉紧绷和僵硬": {
+  "label": "Symptom",
+  "canonical": "肌肉紧绷和僵硬"
+ },
+ "心跳快速": {
+  "label": "Symptom",
+  "canonical": "心跳快速"
+ },
+ "发热和大量出汗": {
+  "label": "Symptom",
+  "canonical": "发热和大量出汗"
+ },
+ "碘过量": {
+  "label": "Disease",
+  "canonical": "碘过量"
+ },
+ "影像学检查": {
+  "label": "Check",
+  "canonical": "影像学检查"
+ },
+ "碱中毒": {
+  "label": "Disease",
+  "canonical": "碱中毒"
+ },
+ "肌肉抽搐和抽筋": {
+  "label": "Symptom",
+  "canonical": "肌肉抽搐和抽筋"
+ },
+ "手指": {
+  "label": "Symptom",
+  "canonical": "手指"
+ },
+ "脚趾和嘴唇周围有麻刺感": {
+  "label": "Symptom",
+  "canonical": "脚趾和嘴唇周围有麻刺感"
+ },
+ "神经性厌食症": {
+  "label": "Disease",
+  "canonical": "神经性厌食症"
+ },
+ "尽管已经十分消瘦": {
+  "label": "Symptom",
+  "canonical": "尽管已经十分消瘦"
+ },
+ "但仍抱怨自己胖": {
+  "label": "Symptom",
+  "canonical": "但仍抱怨自己胖"
+ },
+ "热衷于研究食物": {
+  "label": "Symptom",
+  "canonical": "热衷于研究食物"
+ },
+ "测量食物": {
+  "label": "Symptom",
+  "canonical": "测量食物"
+ },
+ "计算卡路里": {
+  "label": "Symptom",
+  "canonical": "计算卡路里"
+ },
+ "囤积": {
+  "label": "Symptom",
+  "canonical": "囤积"
+ },
+ "隐藏或丢弃食物": {
+  "label": "Symptom",
+  "canonical": "隐藏或丢弃食物"
+ },
+ "漏餐": {
+  "label": "Symptom",
+  "canonical": "漏餐"
+ },
+ "假装进食或欺瞒真实的进食量": {
+  "label": "Symptom",
+  "canonical": "假装进食或欺瞒真实的进食量"
+ },
+ "比平时锻炼更多": {
+  "label": "Symptom",
+  "canonical": "比平时锻炼更多"
+ },
+ "穿着宽松或多层的衣物": {
+  "label": "Symptom",
+  "canonical": "穿着宽松或多层的衣物"
+ },
+ "一天内多次称量体重": {
+  "label": "Symptom",
+  "canonical": "一天内多次称量体重"
+ },
+ "根据自己觉得有多瘦来评价自己": {
+  "label": "Symptom",
+  "canonical": "根据自己觉得有多瘦来评价自己"
+ },
+ "神经性贪食症": {
+  "label": "Disease",
+  "canonical": "神经性贪食症"
+ },
+ "一次比大多数人吃更多的食物": {
+  "label": "Symptom",
+  "canonical": "一次比大多数人吃更多的食物"
+ },
+ "有时一天几次": {
+  "label": "Symptom",
+  "canonical": "有时一天几次"
+ },
+ "不饿的时候也吃东西": {
+  "label": "Symptom",
+  "canonical": "不饿的时候也吃东西"
+ },
+ "吃太多以至于肚子痛": {
+  "label": "Symptom",
+  "canonical": "吃太多以至于肚子痛"
+ },
+ "秘密进食": {
+  "label": "Symptom",
+  "canonical": "秘密进食"
+ },
+ "感觉自己饮食失控": {
+  "label": "Symptom",
+  "canonical": "感觉自己饮食失控"
+ },
+ "经常吃甜的": {
+  "label": "Symptom",
+  "canonical": "经常吃甜的"
+ },
+ "高脂肪的食物（如蛋糕和冰淇淋）": {
+  "label": "Symptom",
+  "canonical": "高脂肪的食物（如蛋糕和冰淇淋）"
+ },
+ "对吃太多感到非常内疚": {
+  "label": "Symptom",
+  "canonical": "对吃太多感到非常内疚"
+ },
+ "强迫自己呕吐": {
+  "label": "Symptom",
+  "canonical": "强迫自己呕吐"
+ },
+ "用泻药来促进排便": {
+  "label": "Symptom",
+  "canonical": "用泻药来促进排便"
+ },
+ "不吃东西（禁食）或过度节食": {
+  "label": "Symptom",
+  "canonical": "不吃东西（禁食）或过度节食"
+ },
+ "锻炼过多": {
+  "label": "Symptom",
+  "canonical": "锻炼过多"
+ },
+ "空气污染相关性疾病": {
+  "label": "Disease",
+  "canonical": "空气污染相关性疾病"
+ },
+ "突发性听力损失": {
+  "label": "Disease",
+  "canonical": "突发性听力损失"
+ },
+ "氨基糖苷类（例如庆大霉素和妥布霉素）": {
+  "label": "Check",
+  "canonical": "氨基糖苷类（例如庆大霉素和妥布霉素）"
+ },
+ "万古霉素": {
+  "label": "Check",
+  "canonical": "万古霉素"
+ },
+ "顺铂": {
+  "label": "Check",
+  "canonical": "顺铂"
+ },
+ "呋塞米": {
+  "label": "Check",
+  "canonical": "呋塞米"
+ },
+ "依他尼酸": {
+  "label": "Check",
+  "canonical": "依他尼酸"
+ },
+ "奎宁": {
+  "label": "Check",
+  "canonical": "奎宁"
+ },
+ "精液带血": {
+  "label": "Disease",
+  "canonical": "精液带血"
+ },
+ "流血持续时间超过 1 个月（除非最近进行过前列腺活检）": {
+  "label": "Check",
+  "canonical": "流血持续时间超过 1 个月（除非最近进行过前列腺活检）"
+ },
+ "阴囊处可触及肿块": {
+  "label": "Check",
+  "canonical": "阴囊处可触及肿块"
+ },
+ "去过血吸虫病盛行的地方": {
+  "label": "Check",
+  "canonical": "去过血吸虫病盛行的地方"
+ },
+ "男性何时首次发现出血": {
+  "label": "Check",
+  "canonical": "男性何时首次发现出血"
+ },
+ "他最近是否接受过尿路手术": {
+  "label": "Check",
+  "canonical": "他最近是否接受过尿路手术"
+ },
+ "如前列腺活检": {
+  "label": "Check",
+  "canonical": "如前列腺活检"
+ },
+ "损伤": {
+  "label": "Check",
+  "canonical": "损伤"
+ },
+ "其是否有过量出血的倾向或导致出血的疾病": {
+  "label": "Check",
+  "canonical": "其是否有过量出血的倾向或导致出血的疾病"
+ },
+ "其是否在使用抗血小板药物或血液稀释剂": {
+  "label": "Check",
+  "canonical": "其是否在使用抗血小板药物或血液稀释剂"
+ },
+ "其是否有前列腺疾病（如良性前列腺增生或前列腺癌的放射治疗）": {
+  "label": "Check",
+  "canonical": "其是否有前列腺疾病（如良性前列腺增生或前列腺癌的放射治疗）"
+ },
+ "糖尿病并发症": {
+  "label": "Disease",
+  "canonical": "糖尿病并发症"
+ },
+ "帮助您保持血糖受控": {
+  "label": "Prevent",
+  "canonical": "帮助您保持血糖受控"
+ },
+ "经常检查有无并发症的首发症状": {
+  "label": "Prevent",
+  "canonical": "经常检查有无并发症的首发症状"
+ },
+ "让您做一些事情来预防并发症": {
+  "label": "Prevent",
+  "canonical": "让您做一些事情来预防并发症"
+ },
+ "按照医嘱经常在家自测血糖": {
+  "label": "Prevent",
+  "canonical": "按照医嘱经常在家自测血糖"
+ },
+ "如果血糖过高或过低": {
+  "label": "Prevent",
+  "canonical": "如果血糖过高或过低"
+ },
+ "请联系您的医生": {
+  "label": "Prevent",
+  "canonical": "请联系您的医生"
+ },
+ "按照医嘱服用糖尿病药物": {
+  "label": "Prevent",
+  "canonical": "按照医嘱服用糖尿病药物"
+ },
+ "尽可能认真地坚持糖尿病饮食": {
+  "label": "Prevent",
+  "canonical": "尽可能认真地坚持糖尿病饮食"
+ },
+ "有规律地锻炼": {
+  "label": "Prevent",
+  "canonical": "有规律地锻炼"
+ },
+ "足部检查": {
+  "label": "Prevent",
+  "canonical": "足部检查"
+ },
+ "明确有无感觉丧失的问题": {
+  "label": "Prevent",
+  "canonical": "明确有无感觉丧失的问题"
+ },
+ "并查看有无循环不良的迹象": {
+  "label": "Prevent",
+  "canonical": "并查看有无循环不良的迹象"
+ },
+ "例如溃疡愈合不佳": {
+  "label": "Prevent",
+  "canonical": "例如溃疡愈合不佳"
+ },
+ "让眼科医生进行眼部检查": {
+  "label": "Prevent",
+  "canonical": "让眼科医生进行眼部检查"
+ },
+ "尿液和血液肾功能检查": {
+  "label": "Prevent",
+  "canonical": "尿液和血液肾功能检查"
+ },
+ "检测胆固醇水平": {
+  "label": "Prevent",
+  "canonical": "检测胆固醇水平"
+ },
+ "有时做心电图 (ECG)": {
+  "label": "Prevent",
+  "canonical": "有时做心电图 (ECG)"
+ },
+ "治疗高血压或高胆固醇等健康问题": {
+  "label": "Prevent",
+  "canonical": "治疗高血压或高胆固醇等健康问题"
+ },
+ "定期进行牙齿清洁和检查": {
+  "label": "Prevent",
+  "canonical": "定期进行牙齿清洁和检查"
+ },
+ "小心呵护双脚——穿合脚的鞋子": {
+  "label": "Prevent",
+  "canonical": "小心呵护双脚——穿合脚的鞋子"
+ },
+ "使用润肤霜": {
+  "label": "Prevent",
+  "canonical": "使用润肤霜"
+ },
+ "每天检查有无损伤": {
+  "label": "Prevent",
+  "canonical": "每天检查有无损伤"
+ },
+ "冒汗": {
+  "label": "Prevent",
+  "canonical": "冒汗"
+ },
+ "发抖": {
+  "label": "Prevent",
+  "canonical": "发抖"
+ },
+ "虚弱和思维不清晰": {
+  "label": "Prevent",
+  "canonical": "虚弱和思维不清晰"
+ },
+ "血糖过低会导致晕厥": {
+  "label": "Prevent",
+  "canonical": "血糖过低会导致晕厥"
+ },
+ "如果低血糖未快速治疗": {
+  "label": "Prevent",
+  "canonical": "如果低血糖未快速治疗"
+ },
+ "会造成脑损伤": {
+  "label": "Prevent",
+  "canonical": "会造成脑损伤"
+ },
+ "立即吃或喝一些含糖食品（如果汁或糖果）": {
+  "label": "Prevent",
+  "canonical": "立即吃或喝一些含糖食品（如果汁或糖果）"
+ },
+ "以使血糖水平升高": {
+  "label": "Prevent",
+  "canonical": "以使血糖水平升高"
+ },
+ "系统性硬化病": {
+  "label": "Disease",
+  "canonical": "系统性硬化病"
+ },
+ "皮肤肿胀": {
+  "label": "Symptom",
+  "canonical": "皮肤肿胀"
+ },
+ "增厚和紧绷": {
+  "label": "Symptom",
+  "canonical": "增厚和紧绷"
+ },
+ "通常发生在手指上": {
+  "label": "Symptom",
+  "canonical": "通常发生在手指上"
+ },
+ "感冒时手指发白": {
+  "label": "Symptom",
+  "canonical": "感冒时手指发白"
+ },
+ "刺痛和发麻（雷诺综合征）": {
+  "label": "Symptom",
+  "canonical": "刺痛和发麻（雷诺综合征）"
+ },
+ "关节酸痛": {
+  "label": "Symptom",
+  "canonical": "关节酸痛"
+ },
+ "肌肉疼痛和无力": {
+  "label": "Symptom",
+  "canonical": "肌肉疼痛和无力"
+ },
+ "关节疼痛或肿胀": {
+  "label": "Symptom",
+  "canonical": "关节疼痛或肿胀"
+ },
+ "疲倦和不适": {
+  "label": "Symptom",
+  "canonical": "疲倦和不适"
+ },
+ "鼻子和脸颊上出现红色皮疹": {
+  "label": "Symptom",
+  "canonical": "鼻子和脸颊上出现红色皮疹"
+ },
+ "有时被称为蝴蝶疹": {
+  "label": "Symptom",
+  "canonical": "有时被称为蝴蝶疹"
+ },
+ "因为它的形状像蝴蝶": {
+  "label": "Symptom",
+  "canonical": "因为它的形状像蝴蝶"
+ },
+ "颈部": {
+  "label": "Symptom",
+  "canonical": "颈部"
+ },
+ "上胸部或肘部出现红疹": {
+  "label": "Symptom",
+  "canonical": "上胸部或肘部出现红疹"
+ },
+ "在室外阳光下皮疹加重": {
+  "label": "Symptom",
+  "canonical": "在室外阳光下皮疹加重"
+ },
+ "雷诺综合征（感冒时手指变苍白": {
+  "label": "Symptom",
+  "canonical": "雷诺综合征（感冒时手指变苍白"
+ },
+ "刺痛和麻木）": {
+  "label": "Symptom",
+  "canonical": "刺痛和麻木）"
+ },
+ "片状脱发": {
+  "label": "Symptom",
+  "canonical": "片状脱发"
+ },
+ "由于心脏周围组织发炎而引起的胸痛（心包炎）": {
+  "label": "Symptom",
+  "canonical": "由于心脏周围组织发炎而引起的胸痛（心包炎）"
+ },
+ "思维问题或精神疾病": {
+  "label": "Symptom",
+  "canonical": "思维问题或精神疾病"
+ },
+ "肾脏问题和肾脏衰竭": {
+  "label": "Symptom",
+  "canonical": "肾脏问题和肾脏衰竭"
+ },
+ "感到胃不适或腹泻": {
+  "label": "Symptom",
+  "canonical": "感到胃不适或腹泻"
+ },
+ "暴露于阳光下": {
+  "label": "Symptom",
+  "canonical": "暴露于阳光下"
+ },
+ "妊娠": {
+  "label": "Symptom",
+  "canonical": "妊娠"
+ },
+ "感染": {
+  "label": "Symptom",
+  "canonical": "感染"
+ },
+ "某些药物": {
+  "label": "Symptom",
+  "canonical": "某些药物"
+ },
+ "手术": {
+  "label": "Symptom",
+  "canonical": "手术"
+ },
+ "组织和细胞取样": {
+  "label": "Disease",
+  "canonical": "组织和细胞取样"
+ },
+ "结缔组织自身免疫性疾病概述": {
+  "label": "Disease",
+  "canonical": "结缔组织自身免疫性疾病概述"
+ },
+ "关节疼痛及肿胀": {
+  "label": "Symptom",
+  "canonical": "关节疼痛及肿胀"
+ },
+ "皮疹": {
+  "label": "Symptom",
+  "canonical": "皮疹"
+ },
+ "肿胀或肿块": {
+  "label": "Symptom",
+  "canonical": "肿胀或肿块"
+ },
+ "肌肉疼痛": {
+  "label": "Symptom",
+  "canonical": "肌肉疼痛"
+ },
+ "结膜下出血": {
+  "label": "Disease",
+  "canonical": "结膜下出血"
+ },
+ "您的整只眼睛或部分区域看起来很红": {
+  "label": "Symptom",
+  "canonical": "您的整只眼睛或部分区域看起来很红"
+ },
+ "缺血性肝炎": {
+  "label": "Disease",
+  "canonical": "缺血性肝炎"
+ },
+ "肝脏血液检测和凝血检查": {
+  "label": "Check",
+  "canonical": "肝脏血液检测和凝血检查"
+ },
+ "有时需要影像学检查": {
+  "label": "Check",
+  "canonical": "有时需要影像学检查"
+ },
+ "缺血性胆管病": {
+  "label": "Disease",
+  "canonical": "缺血性胆管病"
+ },
+ "易患病史（例如": {
+  "label": "Check",
+  "canonical": "易患病史（例如"
+ },
+ "肝移植）": {
+  "label": "Check",
+  "canonical": "肝移植）"
+ },
+ "血检和影像学检查": {
+  "label": "Check",
+  "canonical": "血检和影像学检查"
+ },
+ "美尼尔氏病": {
+  "label": "Disease",
+  "canonical": "美尼尔氏病"
+ },
+ "突然出现严重头晕": {
+  "label": "Symptom",
+  "canonical": "突然出现严重头晕"
+ },
+ "原因不明": {
+  "label": "Symptom",
+  "canonical": "原因不明"
+ },
+ "持续数小时": {
+  "label": "Symptom",
+  "canonical": "持续数小时"
+ },
+ "只在一个耳朵有铃声（耳鸣）": {
+  "label": "Symptom",
+  "canonical": "只在一个耳朵有铃声（耳鸣）"
+ },
+ "同一只耳朵听力损失": {
+  "label": "Symptom",
+  "canonical": "同一只耳朵听力损失"
+ },
+ "耳朵饱胀感或压力感": {
+  "label": "Symptom",
+  "canonical": "耳朵饱胀感或压力感"
+ },
+ "有时在头晕之前感受到": {
+  "label": "Symptom",
+  "canonical": "有时在头晕之前感受到"
+ },
+ "老年人的步态障碍": {
+  "label": "Disease",
+  "canonical": "老年人的步态障碍"
+ },
+ "讨论患者的主诉": {
+  "label": "Check",
+  "canonical": "讨论患者的主诉"
+ },
+ "担忧和与活动能力相关的目标": {
+  "label": "Check",
+  "canonical": "担忧和与活动能力相关的目标"
+ },
+ "观察患者在有和无辅助装置（如扶杖或助行器）时的步态（如果安全的话）": {
+  "label": "Check",
+  "canonical": "观察患者在有和无辅助装置（如扶杖或助行器）时的步态（如果安全的话）"
+ },
+ "评估步态的所有组成部分（步态的起始": {
+  "label": "Check",
+  "canonical": "评估步态的所有组成部分（步态的起始"
+ },
+ "右步长和步高": {
+  "label": "Check",
+  "canonical": "右步长和步高"
+ },
+ "左步长和步高": {
+  "label": "Check",
+  "canonical": "左步长和步高"
+ },
+ "步频以及对称性）": {
+  "label": "Check",
+  "canonical": "步频以及对称性）"
+ },
+ "老年人跌倒": {
+  "label": "Disease",
+  "canonical": "老年人跌倒"
+ },
+ "头晕或眩晕": {
+  "label": "Symptom",
+  "canonical": "头晕或眩晕"
+ },
+ "头晕目眩": {
+  "label": "Symptom",
+  "canonical": "头晕目眩"
+ },
+ "不规则或快速": {
+  "label": "Symptom",
+  "canonical": "不规则或快速"
+ },
+ "砰砰的心跳（心悸）": {
+  "label": "Symptom",
+  "canonical": "砰砰的心跳（心悸）"
+ },
+ "脱水": {
+  "label": "Symptom",
+  "canonical": "脱水"
+ },
+ "体温过低（低体温）": {
+  "label": "Symptom",
+  "canonical": "体温过低（低体温）"
+ },
+ "肺炎": {
+  "label": "Symptom",
+  "canonical": "肺炎"
+ },
+ "横纹肌溶解（可导致肾脏损伤或衰竭的肌肉分解）": {
+  "label": "Symptom",
+  "canonical": "横纹肌溶解（可导致肾脏损伤或衰竭的肌肉分解）"
+ },
+ "褥疮": {
+  "label": "Symptom",
+  "canonical": "褥疮"
+ },
+ "进行检查": {
+  "label": "Check",
+  "canonical": "进行检查"
+ },
+ "血压测量：如果患者站立时血压降低": {
+  "label": "Check",
+  "canonical": "血压测量：如果患者站立时血压降低"
+ },
+ "跌倒可能是由于体位性低血压造成的": {
+  "label": "Check",
+  "canonical": "跌倒可能是由于体位性低血压造成的"
+ },
+ "肌肉力量和活动度的评估：医生应该评价背部及腿部肌肉以及足部的情况": {
+  "label": "Check",
+  "canonical": "肌肉力量和活动度的评估：医生应该评价背部及腿部肌肉以及足部的情况"
+ },
+ "视力评估和神经系统评估：医生检查神经系统功能": {
+  "label": "Check",
+  "canonical": "视力评估和神经系统评估：医生检查神经系统功能"
+ },
+ "如肌肉力量": {
+  "label": "Check",
+  "canonical": "如肌肉力量"
+ },
+ "协调": {
+  "label": "Check",
+  "canonical": "协调"
+ },
+ "位置感和平衡": {
+  "label": "Check",
+  "canonical": "位置感和平衡"
+ },
+ "选择合适的鞋子：最好选择坚固防滑并且为踝部提供支撑的低跟鞋": {
+  "label": "Prevent",
+  "canonical": "选择合适的鞋子：最好选择坚固防滑并且为踝部提供支撑的低跟鞋"
+ },
+ "耳部感染": {
+  "label": "Disease",
+  "canonical": "耳部感染"
+ },
+ "长期听力损失": {
+  "label": "Symptom",
+  "canonical": "长期听力损失"
+ },
+ "鼓膜上有孔": {
+  "label": "Symptom",
+  "canonical": "鼓膜上有孔"
+ },
+ "总有液体流出（慢性耳部感染）": {
+  "label": "Symptom",
+  "canonical": "总有液体流出（慢性耳部感染）"
+ },
+ "肛裂": {
+  "label": "Disease",
+  "canonical": "肛裂"
+ },
+ "肛门疼痛": {
+  "label": "Symptom",
+  "canonical": "肛门疼痛"
+ },
+ "出血（少量）": {
+  "label": "Symptom",
+  "canonical": "出血（少量）"
+ },
+ "有时瘙痒": {
+  "label": "Symptom",
+  "canonical": "有时瘙痒"
+ },
+ "肛门或肛周（瘘管）排出脓液": {
+  "label": "Check",
+  "canonical": "肛门或肛周（瘘管）排出脓液"
+ },
+ "痔疮膨出": {
+  "label": "Check",
+  "canonical": "痔疮膨出"
+ },
+ "肛周皮肤粘有粪便": {
+  "label": "Check",
+  "canonical": "肛周皮肤粘有粪便"
+ },
+ "肛周皮肤增厚或钝痛": {
+  "label": "Check",
+  "canonical": "肛周皮肤增厚或钝痛"
+ },
+ "摄入刺激性食物": {
+  "label": "Check",
+  "canonical": "摄入刺激性食物"
+ },
+ "尤其是酸性或辛辣性食物": {
+  "label": "Check",
+  "canonical": "尤其是酸性或辛辣性食物"
+ },
+ "排便习惯": {
+  "label": "Check",
+  "canonical": "排便习惯"
+ },
+ "包括使用湿巾": {
+  "label": "Check",
+  "canonical": "包括使用湿巾"
+ },
+ "软膏（即使是那些治疗瘙痒的）": {
+  "label": "Check",
+  "canonical": "软膏（即使是那些治疗瘙痒的）"
+ },
+ "喷雾剂和施加到肛门的肥皂": {
+  "label": "Check",
+  "canonical": "喷雾剂和施加到肛门的肥皂"
+ },
+ "卫生习惯": {
+  "label": "Check",
+  "canonical": "卫生习惯"
+ },
+ "特别是淋浴或盆浴的频率": {
+  "label": "Check",
+  "canonical": "特别是淋浴或盆浴的频率"
+ },
+ "已知的感染或疾病（如糖尿病": {
+  "label": "Check",
+  "canonical": "已知的感染或疾病（如糖尿病"
+ },
+ "痔疮或牛皮癣）": {
+  "label": "Check",
+  "canonical": "痔疮或牛皮癣）"
+ },
+ "近期使用抗生素": {
+  "label": "Check",
+  "canonical": "近期使用抗生素"
+ },
+ "钝度和厚度": {
+  "label": "Check",
+  "canonical": "钝度和厚度"
+ },
+ "搔抓所致感染的征象": {
+  "label": "Check",
+  "canonical": "搔抓所致感染的征象"
+ },
+ "病损": {
+  "label": "Check",
+  "canonical": "病损"
+ },
+ "瘘管和擦伤（由搔抓和摩擦引起）": {
+  "label": "Check",
+  "canonical": "瘘管和擦伤（由搔抓和摩擦引起）"
+ },
+ "疥疮或蛲虫": {
+  "label": "Check",
+  "canonical": "疥疮或蛲虫"
+ },
+ "肛门直肠疾病概述": {
+  "label": "Disease",
+  "canonical": "肛门直肠疾病概述"
+ },
+ "肛门镜检查或乙状结肠镜检查": {
+  "label": "Check",
+  "canonical": "肛门镜检查或乙状结肠镜检查"
+ },
+ "可能进行计算机断层扫描 (CT) 或磁共振成像 (MRI)": {
+  "label": "Check",
+  "canonical": "可能进行计算机断层扫描 (CT) 或磁共振成像 (MRI)"
+ },
+ "肛门直肠瘘": {
+  "label": "Disease",
+  "canonical": "肛门直肠瘘"
+ },
+ "有时进行肛门镜检查": {
+  "label": "Check",
+  "canonical": "有时进行肛门镜检查"
+ },
+ "乙状结肠镜或结肠镜检查": {
+  "label": "Check",
+  "canonical": "乙状结肠镜或结肠镜检查"
+ },
+ "肛门直肠脓肿": {
+  "label": "Disease",
+  "canonical": "肛门直肠脓肿"
+ },
+ "罕见情况下进行计算机断层扫描": {
+  "label": "Check",
+  "canonical": "罕见情况下进行计算机断层扫描"
+ },
+ "感觉疲倦和不适": {
+  "label": "Symptom",
+  "canonical": "感觉疲倦和不适"
+ },
+ "不感到饥饿和体重下降": {
+  "label": "Symptom",
+  "canonical": "不感到饥饿和体重下降"
+ },
+ "黄疸（皮肤和眼白黄染）": {
+  "label": "Symptom",
+  "canonical": "黄疸（皮肤和眼白黄染）"
+ },
+ "小点状或大斑块状的红紫色皮疹": {
+  "label": "Symptom",
+  "canonical": "小点状或大斑块状的红紫色皮疹"
+ },
+ "全身发痒": {
+  "label": "Symptom",
+  "canonical": "全身发痒"
+ },
+ "肌肉消瘦": {
+  "label": "Symptom",
+  "canonical": "肌肉消瘦"
+ },
+ "腹部肿胀（因为过多的液体）": {
+  "label": "Symptom",
+  "canonical": "腹部肿胀（因为过多的液体）"
+ },
+ "皮肤上的鲜红的小斑点": {
+  "label": "Symptom",
+  "canonical": "皮肤上的鲜红的小斑点"
+ },
+ "周围有细血管": {
+  "label": "Symptom",
+  "canonical": "周围有细血管"
+ },
+ "看起来像蜘蛛腿（蜘蛛痣）": {
+  "label": "Symptom",
+  "canonical": "看起来像蜘蛛腿（蜘蛛痣）"
+ },
+ "肿胀的唾液腺——分泌唾液（唾沫）的腺体": {
+  "label": "Symptom",
+  "canonical": "肿胀的唾液腺——分泌唾液（唾沫）的腺体"
+ },
+ "乳房肿大": {
+  "label": "Symptom",
+  "canonical": "乳房肿大"
+ },
+ "睾丸萎缩": {
+  "label": "Symptom",
+  "canonical": "睾丸萎缩"
+ },
+ "腋毛稀少（男性）": {
+  "label": "Symptom",
+  "canonical": "腋毛稀少（男性）"
+ },
+ "股癣": {
+  "label": "Disease",
+  "canonical": "股癣"
+ },
+ "您的大腿根出现红色发痒皮疹": {
+  "label": "Symptom",
+  "canonical": "您的大腿根出现红色发痒皮疹"
+ },
+ "有时在大腿上部": {
+  "label": "Symptom",
+  "canonical": "有时在大腿上部"
+ },
+ "皮疹可能有粉红色鳞屑性边缘": {
+  "label": "Symptom",
+  "canonical": "皮疹可能有粉红色鳞屑性边缘"
+ },
+ "严重股癣可能会疼痛": {
+  "label": "Symptom",
+  "canonical": "严重股癣可能会疼痛"
+ },
+ "肥大细胞增多症": {
+  "label": "Disease",
+  "canonical": "肥大细胞增多症"
+ },
+ "小红棕色斑点或可能发痒的肿块": {
+  "label": "Symptom",
+  "canonical": "小红棕色斑点或可能发痒的肿块"
+ },
+ "潮红（满脸通红）": {
+  "label": "Symptom",
+  "canonical": "潮红（满脸通红）"
+ },
+ "胃痛": {
+  "label": "Symptom",
+  "canonical": "胃痛"
+ },
+ "感觉胃部不适或呕吐": {
+  "label": "Symptom",
+  "canonical": "感觉胃部不适或呕吐"
+ },
+ "昏厥和血压严重下降": {
+  "label": "Symptom",
+  "canonical": "昏厥和血压严重下降"
+ },
+ "可能致命": {
+  "label": "Symptom",
+  "canonical": "可能致命"
+ },
+ "皮肤问题": {
+  "label": "Symptom",
+  "canonical": "皮肤问题"
+ },
+ "包括肥胖纹": {
+  "label": "Symptom",
+  "canonical": "包括肥胖纹"
+ },
+ "关节和背部疼痛": {
+  "label": "Symptom",
+  "canonical": "关节和背部疼痛"
+ },
+ "肺": {
+  "label": "Disease",
+  "canonical": "肺"
+ },
+ "身体肿胀（水肿）": {
+  "label": "Symptom",
+  "canonical": "身体肿胀（水肿）"
+ },
+ "咳嗽（通常咳血）": {
+  "label": "Symptom",
+  "canonical": "咳嗽（通常咳血）"
+ },
+ "将一根柔性显像管插入肺部（支气管镜检查）并用液体冲洗（支气管肺泡灌洗）": {
+  "label": "Check",
+  "canonical": "将一根柔性显像管插入肺部（支气管镜检查）并用液体冲洗（支气管肺泡灌洗）"
+ },
+ "有时进行需要切除一小块肺部或肾组织进行分析的程序操作（活检）": {
+  "label": "Check",
+  "canonical": "有时进行需要切除一小块肺部或肾组织进行分析的程序操作（活检）"
+ },
+ "肺脓肿": {
+  "label": "Disease",
+  "canonical": "肺脓肿"
+ },
+ "发热和发冷": {
+  "label": "Symptom",
+  "canonical": "发热和发冷"
+ },
+ "伴痰咳嗽": {
+  "label": "Symptom",
+  "canonical": "伴痰咳嗽"
+ },
+ "胸部 X 线检查": {
+  "label": "Check",
+  "canonical": "胸部 X 线检查"
+ },
+ "有时行胸部计算机断层扫描 (CT)": {
+  "label": "Check",
+  "canonical": "有时行胸部计算机断层扫描 (CT)"
+ },
+ "实验室样本检查": {
+  "label": "Check",
+  "canonical": "实验室样本检查"
+ },
+ "抗生素没有效果": {
+  "label": "Check",
+  "canonical": "抗生素没有效果"
+ },
+ "检测气道阻塞（例如支气管被肿瘤阻塞）": {
+  "label": "Check",
+  "canonical": "检测气道阻塞（例如支气管被肿瘤阻塞）"
+ },
+ "患者的免疫系统受损": {
+  "label": "Check",
+  "canonical": "患者的免疫系统受损"
+ },
+ "肾上腺功能不全": {
+  "label": "Disease",
+  "canonical": "肾上腺功能不全"
+ },
+ "肾上腺男性化": {
+  "label": "Disease",
+  "canonical": "肾上腺男性化"
+ },
+ "检测血液中的雄激素水平": {
+  "label": "Check",
+  "canonical": "检测血液中的雄激素水平"
+ },
+ "肾动脉阻塞": {
+  "label": "Disease",
+  "canonical": "肾动脉阻塞"
+ },
+ "腰部或下腹部疼痛": {
+  "label": "Symptom",
+  "canonical": "腰部或下腹部疼痛"
+ },
+ "肾癌": {
+  "label": "Disease",
+  "canonical": "肾癌"
+ },
+ "尿液中有血——您的尿液可能为红色或血液量可能很小": {
+  "label": "Symptom",
+  "canonical": "尿液中有血——您的尿液可能为红色或血液量可能很小"
+ },
+ "只能在显微镜下看到": {
+  "label": "Symptom",
+  "canonical": "只能在显微镜下看到"
+ },
+ "侧腰部和背部疼痛": {
+  "label": "Symptom",
+  "canonical": "侧腰部和背部疼痛"
+ },
+ "靠近胸腔（胁腹区域）": {
+  "label": "Symptom",
+  "canonical": "靠近胸腔（胁腹区域）"
+ },
+ "肾皮质坏死": {
+  "label": "Disease",
+  "canonical": "肾皮质坏死"
+ },
+ "肾静脉血栓形成": {
+  "label": "Disease",
+  "canonical": "肾静脉血栓形成"
+ },
+ "肺：胸痛": {
+  "label": "Symptom",
+  "canonical": "肺：胸痛"
+ },
+ "脑：卒中症状": {
+  "label": "Symptom",
+  "canonical": "脑：卒中症状"
+ },
+ "如虚弱和意识模糊": {
+  "label": "Symptom",
+  "canonical": "如虚弱和意识模糊"
+ },
+ "腿：腿部肿胀和疼痛": {
+  "label": "Symptom",
+  "canonical": "腿：腿部肿胀和疼痛"
+ },
+ "胆囊炎": {
+  "label": "Disease",
+  "canonical": "胆囊炎"
+ },
+ "呕吐并感到胃部不适": {
+  "label": "Symptom",
+  "canonical": "呕吐并感到胃部不适"
+ },
+ "感到疲惫或乏力": {
+  "label": "Symptom",
+  "canonical": "感到疲惫或乏力"
+ },
+ "越来越严重的疼痛": {
+  "label": "Symptom",
+  "canonical": "越来越严重的疼痛"
+ },
+ "高烧": {
+  "label": "Symptom",
+  "canonical": "高烧"
+ },
+ "眼睛或皮肤发黄": {
+  "label": "Symptom",
+  "canonical": "眼睛或皮肤发黄"
+ },
+ "深色的尿液或浅色的粪便": {
+  "label": "Symptom",
+  "canonical": "深色的尿液或浅色的粪便"
+ },
+ "急性胆囊炎反复发作": {
+  "label": "Symptom",
+  "canonical": "急性胆囊炎反复发作"
+ },
+ "疼痛可能不那么严重": {
+  "label": "Symptom",
+  "canonical": "疼痛可能不那么严重"
+ },
+ "可能不会持续与急性胆囊炎一样长的时间": {
+  "label": "Symptom",
+  "canonical": "可能不会持续与急性胆囊炎一样长的时间"
+ },
+ "上腹部区域（通常在右侧）严重疼痛": {
+  "label": "Symptom",
+  "canonical": "上腹部区域（通常在右侧）严重疼痛"
+ },
+ "黄疸（皮肤和眼白发黄）": {
+  "label": "Symptom",
+  "canonical": "黄疸（皮肤和眼白发黄）"
+ },
+ "胆囊炎或需要手术的胆管阻塞": {
+  "label": "Symptom",
+  "canonical": "胆囊炎或需要手术的胆管阻塞"
+ },
+ "胆囊壁穿孔": {
+  "label": "Symptom",
+  "canonical": "胆囊壁穿孔"
+ },
+ "腹部的肝脏": {
+  "label": "Symptom",
+  "canonical": "腹部的肝脏"
+ },
+ "胰腺或其他器官出现问题": {
+  "label": "Symptom",
+  "canonical": "胰腺或其他器官出现问题"
+ },
+ "胸主动脉瘤": {
+  "label": "Disease",
+  "canonical": "胸主动脉瘤"
+ },
+ "背部高位疼痛": {
+  "label": "Symptom",
+  "canonical": "背部高位疼痛"
+ },
+ "咳血": {
+  "label": "Symptom",
+  "canonical": "咳血"
+ },
+ "胸部有异常搏动感": {
+  "label": "Symptom",
+  "canonical": "胸部有异常搏动感"
+ },
+ "背部高位剧烈疼痛": {
+  "label": "Symptom",
+  "canonical": "背部高位剧烈疼痛"
+ },
+ "腹部区域": {
+  "label": "Symptom",
+  "canonical": "腹部区域"
+ },
+ "胸部和手臂疼痛": {
+  "label": "Symptom",
+  "canonical": "胸部和手臂疼痛"
+ },
+ "血压突然急剧下降（休克）": {
+  "label": "Symptom",
+  "canonical": "血压突然急剧下降（休克）"
+ },
+ "内出血": {
+  "label": "Symptom",
+  "canonical": "内出血"
+ },
+ "脑脓肿": {
+  "label": "Disease",
+  "canonical": "脑脓肿"
+ },
+ "可能会在早期开始": {
+  "label": "Symptom",
+  "canonical": "可能会在早期开始"
+ },
+ "然后消失": {
+  "label": "Symptom",
+  "canonical": "然后消失"
+ },
+ "感觉很困": {
+  "label": "Symptom",
+  "canonical": "感觉很困"
+ },
+ "在身体的一侧感到虚弱": {
+  "label": "Symptom",
+  "canonical": "在身体的一侧感到虚弱"
+ },
+ "难以思考": {
+  "label": "Symptom",
+  "canonical": "难以思考"
+ },
+ "癫痫发作或昏迷": {
+  "label": "Symptom",
+  "canonical": "癫痫发作或昏迷"
+ },
+ "脑部感染概述": {
+  "label": "Disease",
+  "canonical": "脑部感染概述"
+ },
+ "思维混乱和思考困难": {
+  "label": "Symptom",
+  "canonical": "思维混乱和思考困难"
+ },
+ "CT（计算机断层）扫描或 MRI（磁共振成像）": {
+  "label": "Check",
+  "canonical": "CT（计算机断层）扫描或 MRI（磁共振成像）"
+ },
+ "脊椎穿剌": {
+  "label": "Check",
+  "canonical": "脊椎穿剌"
+ },
+ "脓毒症和感染性休克": {
+  "label": "Disease",
+  "canonical": "脓毒症和感染性休克"
+ },
+ "寒战和虚弱": {
+  "label": "Symptom",
+  "canonical": "寒战和虚弱"
+ },
+ "快速心率": {
+  "label": "Symptom",
+  "canonical": "快速心率"
+ },
+ "呼吸加快": {
+  "label": "Symptom",
+  "canonical": "呼吸加快"
+ },
+ "神智错乱和虚弱": {
+  "label": "Symptom",
+  "canonical": "神智错乱和虚弱"
+ },
+ "摸上去很热的皮肤": {
+  "label": "Symptom",
+  "canonical": "摸上去很热的皮肤"
+ },
+ "快速": {
+  "label": "Symptom",
+  "canonical": "快速"
+ },
+ "冲击的脉搏": {
+  "label": "Symptom",
+  "canonical": "冲击的脉搏"
+ },
+ "呼吸急促或呼吸困难": {
+  "label": "Symptom",
+  "canonical": "呼吸急促或呼吸困难"
+ },
+ "少尿": {
+  "label": "Symptom",
+  "canonical": "少尿"
+ },
+ "X 射线检查": {
+  "label": "Check",
+  "canonical": "X 射线检查"
+ },
+ "CT 扫描（计算机断层扫描）": {
+  "label": "Check",
+  "canonical": "CT 扫描（计算机断层扫描）"
+ },
+ "MRI（磁共振成像）": {
+  "label": "Check",
+  "canonical": "MRI（磁共振成像）"
+ },
+ "腹主动脉瘤": {
+  "label": "Disease",
+  "canonical": "腹主动脉瘤"
+ },
+ "腹部有搏动感": {
+  "label": "Symptom",
+  "canonical": "腹部有搏动感"
+ },
+ "即使没有受伤": {
+  "label": "Symptom",
+  "canonical": "即使没有受伤"
+ },
+ "也感到背部剧烈疼痛": {
+  "label": "Symptom",
+  "canonical": "也感到背部剧烈疼痛"
+ },
+ "下腹部和背部剧烈疼痛": {
+  "label": "Symptom",
+  "canonical": "下腹部和背部剧烈疼痛"
+ },
+ "动脉瘤上方部位出现压痛": {
+  "label": "Symptom",
+  "canonical": "动脉瘤上方部位出现压痛"
+ },
+ "膀胱癌": {
+  "label": "Disease",
+  "canonical": "膀胱癌"
+ },
+ "尿液中有血": {
+  "label": "Symptom",
+  "canonical": "尿液中有血"
+ },
+ "排尿时有疼痛和烧灼感": {
+  "label": "Symptom",
+  "canonical": "排尿时有疼痛和烧灼感"
+ },
+ "尿急和尿频": {
+  "label": "Symptom",
+  "canonical": "尿急和尿频"
+ },
+ "自主神经系统疾病总览": {
+  "label": "Disease",
+  "canonical": "自主神经系统疾病总览"
+ },
+ "通过测试确定血压在某些动作中如何变化": {
+  "label": "Check",
+  "canonical": "通过测试确定血压在某些动作中如何变化"
+ },
+ "发汗试验": {
+  "label": "Check",
+  "canonical": "发汗试验"
+ },
+ "自身免疫性溶血性贫血": {
+  "label": "Disease",
+  "canonical": "自身免疫性溶血性贫血"
+ },
+ "自身免疫性疾病": {
+  "label": "Disease",
+  "canonical": "自身免疫性疾病"
+ },
+ "良性阵发性位置性眩晕": {
+  "label": "Disease",
+  "canonical": "良性阵发性位置性眩晕"
+ },
+ "短时间头晕（眩晕） - 你可能会觉得你或你的周围环境正在移动或旋转": {
+  "label": "Symptom",
+  "canonical": "短时间头晕（眩晕） - 你可能会觉得你或你的周围环境正在移动或旋转"
+ },
+ "良性高血压性小动脉性肾硬化": {
+  "label": "Disease",
+  "canonical": "良性高血压性小动脉性肾硬化"
+ },
+ "艰难拟梭菌": {
+  "label": "Disease",
+  "canonical": "艰难拟梭菌"
+ },
+ "罕见情况下": {
+  "label": "Symptom",
+  "canonical": "罕见情况下"
+ },
+ "会感到胃部不适或呕吐": {
+  "label": "Symptom",
+  "canonical": "会感到胃部不适或呕吐"
+ },
+ "脱水（体内的水分太少）": {
+  "label": "Symptom",
+  "canonical": "脱水（体内的水分太少）"
+ },
+ "危险的大肠肿胀": {
+  "label": "Symptom",
+  "canonical": "危险的大肠肿胀"
+ },
+ "大肠穿孔": {
+  "label": "Symptom",
+  "canonical": "大肠穿孔"
+ },
+ "使用抗生素后2个月内": {
+  "label": "Check",
+  "canonical": "使用抗生素后2个月内"
+ },
+ "入院72小时内": {
+  "label": "Check",
+  "canonical": "入院72小时内"
+ },
+ "粪便样本中艰难拟梭菌及其毒素": {
+  "label": "Check",
+  "canonical": "粪便样本中艰难拟梭菌及其毒素"
+ },
+ "通过用观察管查看大肠内的炎症（结肠炎）和其它变化": {
+  "label": "Check",
+  "canonical": "通过用观察管查看大肠内的炎症（结肠炎）和其它变化"
+ },
+ "艾迪生病": {
+  "label": "Disease",
+  "canonical": "艾迪生病"
+ },
+ "站起时感觉头晕": {
+  "label": "Symptom",
+  "canonical": "站起时感觉头晕"
+ },
+ "肤色变深": {
+  "label": "Symptom",
+  "canonical": "肤色变深"
+ },
+ "脸部和肩部有黑色雀斑": {
+  "label": "Symptom",
+  "canonical": "脸部和肩部有黑色雀斑"
+ },
+ "直肠或阴道有深蓝色斑点": {
+  "label": "Symptom",
+  "canonical": "直肠或阴道有深蓝色斑点"
+ },
+ "严重腹痛": {
+  "label": "Symptom",
+  "canonical": "严重腹痛"
+ },
+ "重度肌无力": {
+  "label": "Symptom",
+  "canonical": "重度肌无力"
+ },
+ "危险的低血压": {
+  "label": "Symptom",
+  "canonical": "危险的低血压"
+ },
+ "G6PD 活性的血液检查": {
+  "label": "Check",
+  "canonical": "G6PD 活性的血液检查"
+ },
+ "血涂片评估": {
+  "label": "Check",
+  "canonical": "血涂片评估"
+ },
+ "藏毛病": {
+  "label": "Disease",
+  "canonical": "藏毛病"
+ },
+ "蜂窝组织炎": {
+  "label": "Disease",
+  "canonical": "蜂窝组织炎"
+ },
+ "皮肤红肿热痛": {
+  "label": "Symptom",
+  "canonical": "皮肤红肿热痛"
+ },
+ "会出现有黄色液体的水疱": {
+  "label": "Symptom",
+  "canonical": "会出现有黄色液体的水疱"
+ },
+ "有时发热和淋巴结肿大（腺体肿大）": {
+  "label": "Symptom",
+  "canonical": "有时发热和淋巴结肿大（腺体肿大）"
+ },
+ "保持皮肤伤口清洁": {
+  "label": "Prevent",
+  "canonical": "保持皮肤伤口清洁"
+ },
+ "用绷带包扎": {
+  "label": "Prevent",
+  "canonical": "用绷带包扎"
+ },
+ "并涂抹抗生素乳膏进行保护": {
+  "label": "Prevent",
+  "canonical": "并涂抹抗生素乳膏进行保护"
+ },
+ "治疗真菌足部感染（如香港脚）和其他皮肤疾病": {
+  "label": "Prevent",
+  "canonical": "治疗真菌足部感染（如香港脚）和其他皮肤疾病"
+ },
+ "以使任何皮肤破损愈合": {
+  "label": "Prevent",
+  "canonical": "以使任何皮肤破损愈合"
+ },
+ "血友病": {
+  "label": "Disease",
+  "canonical": "血友病"
+ },
+ "大量出血和淤青": {
+  "label": "Symptom",
+  "canonical": "大量出血和淤青"
+ },
+ "出血量大于正常水平": {
+  "label": "Symptom",
+  "canonical": "出血量大于正常水平"
+ },
+ "但仅发生在手术": {
+  "label": "Symptom",
+  "canonical": "但仅发生在手术"
+ },
+ "牙科操作或损伤后": {
+  "label": "Symptom",
+  "canonical": "牙科操作或损伤后"
+ },
+ "从未被诊断": {
+  "label": "Symptom",
+  "canonical": "从未被诊断"
+ },
+ "有时会在无明显损伤的情况下出血": {
+  "label": "Symptom",
+  "canonical": "有时会在无明显损伤的情况下出血"
+ },
+ "手术期间或受伤后大量出血": {
+  "label": "Symptom",
+  "canonical": "手术期间或受伤后大量出血"
+ },
+ "很难止住并可能导致死亡": {
+  "label": "Symptom",
+  "canonical": "很难止住并可能导致死亡"
+ },
+ "轻微受伤后或无明确原因时常会严重出血": {
+  "label": "Symptom",
+  "canonical": "轻微受伤后或无明确原因时常会严重出血"
+ },
+ "头部轻微碰撞就会出现脑内严重出血": {
+  "label": "Symptom",
+  "canonical": "头部轻微碰撞就会出现脑内严重出血"
+ },
+ "导致脑部损伤或死亡": {
+  "label": "Symptom",
+  "canonical": "导致脑部损伤或死亡"
+ },
+ "血红蛋白 C、S": {
+  "label": "Disease",
+  "canonical": "血红蛋白 C、S"
+ },
+ "裂谷热": {
+  "label": "Disease",
+  "canonical": "裂谷热"
+ },
+ "给动物接种疫苗是保护家畜免受裂谷热影响的唯一有效方法": {
+  "label": "Prevent",
+  "canonical": "给动物接种疫苗是保护家畜免受裂谷热影响的唯一有效方法"
+ },
+ "感染暴发后": {
+  "label": "Prevent",
+  "canonical": "感染暴发后"
+ },
+ "减缓病毒在动物体内传播的努力通常通常效果不佳": {
+  "label": "Prevent",
+  "canonical": "减缓病毒在动物体内传播的努力通常通常效果不佳"
+ },
+ "角膜溃疡": {
+  "label": "Disease",
+  "canonical": "角膜溃疡"
+ },
+ "充血": {
+  "label": "Symptom",
+  "canonical": "充血"
+ },
+ "眼痛": {
+  "label": "Symptom",
+  "canonical": "眼痛"
+ },
+ "感觉眼睛里有东西": {
+  "label": "Symptom",
+  "canonical": "感觉眼睛里有东西"
+ },
+ "光线会导致眼睛疼痛": {
+  "label": "Symptom",
+  "canonical": "光线会导致眼睛疼痛"
+ },
+ "眼睛有白色或灰色斑点": {
+  "label": "Symptom",
+  "canonical": "眼睛有白色或灰色斑点"
+ },
+ "角膜炎症": {
+  "label": "Disease",
+  "canonical": "角膜炎症"
+ },
+ "眼睛疼痛或有灼烧感或沙砾感": {
+  "label": "Symptom",
+  "canonical": "眼睛疼痛或有灼烧感或沙砾感"
+ },
+ "光会刺伤眼睛": {
+  "label": "Symptom",
+  "canonical": "光会刺伤眼睛"
+ },
+ "全面眼科检查": {
+  "label": "Check",
+  "canonical": "全面眼科检查"
+ },
+ "包括检查您的视力": {
+  "label": "Check",
+  "canonical": "包括检查您的视力"
+ },
+ "贫血概述": {
+  "label": "Disease",
+  "canonical": "贫血概述"
+ },
+ "苍白": {
+  "label": "Symptom",
+  "canonical": "苍白"
+ },
+ "感觉头晕": {
+  "label": "Symptom",
+  "canonical": "感觉头晕"
+ },
+ "快要昏厥": {
+  "label": "Symptom",
+  "canonical": "快要昏厥"
+ },
+ "感觉口渴": {
+  "label": "Symptom",
+  "canonical": "感觉口渴"
+ },
+ "虚弱": {
+  "label": "Symptom",
+  "canonical": "虚弱"
+ },
+ "脉搏加快": {
+  "label": "Symptom",
+  "canonical": "脉搏加快"
+ },
+ "运动时小腿痉挛": {
+  "label": "Symptom",
+  "canonical": "运动时小腿痉挛"
+ },
+ "转移性骨肿瘤": {
+  "label": "Disease",
+  "canonical": "转移性骨肿瘤"
+ },
+ "体格检查和实验室检查": {
+  "label": "Check",
+  "canonical": "体格检查和实验室检查"
+ },
+ "骨扫描": {
+  "label": "Check",
+  "canonical": "骨扫描"
+ },
+ "其他成像检查": {
+  "label": "Check",
+  "canonical": "其他成像检查"
+ },
+ "有时进行活检": {
+  "label": "Check",
+  "canonical": "有时进行活检"
+ },
+ "输血": {
+  "label": "Disease",
+  "canonical": "输血"
+ },
+ "检测捐献的血液中是否存在可能导致感染的指定微生物": {
+  "label": "Prevent",
+  "canonical": "检测捐献的血液中是否存在可能导致感染的指定微生物"
+ },
+ "将你的一滴血与献血者的血混合在一起": {
+  "label": "Prevent",
+  "canonical": "将你的一滴血与献血者的血混合在一起"
+ },
+ "以确保它们相容（交叉配血）": {
+  "label": "Prevent",
+  "canonical": "以确保它们相容（交叉配血）"
+ },
+ "检查献血袋上的标签": {
+  "label": "Prevent",
+  "canonical": "检查献血袋上的标签"
+ },
+ "确保其正确无误": {
+  "label": "Prevent",
+  "canonical": "确保其正确无误"
+ },
+ "在进行输血的头 15 分钟后": {
+  "label": "Prevent",
+  "canonical": "在进行输血的头 15 分钟后"
+ },
+ "也会经常查看你的情况": {
+  "label": "Prevent",
+  "canonical": "也会经常查看你的情况"
+ },
+ "以便在发生任何问题时停止输血": {
+  "label": "Prevent",
+  "canonical": "以便在发生任何问题时停止输血"
+ },
+ "过度凝血": {
+  "label": "Disease",
+  "canonical": "过度凝血"
+ },
+ "腿内血栓（深静脉血栓形成）导致腿部疼痛和肿胀": {
+  "label": "Symptom",
+  "canonical": "腿内血栓（深静脉血栓形成）导致腿部疼痛和肿胀"
+ },
+ "血栓移动至肺内（肺栓塞）导致气短或胸痛": {
+  "label": "Symptom",
+  "canonical": "血栓移动至肺内（肺栓塞）导致气短或胸痛"
+ },
+ "过度失血引起的贫血": {
+  "label": "Disease",
+  "canonical": "过度失血引起的贫血"
+ },
+ "失血量有多大": {
+  "label": "Symptom",
+  "canonical": "失血量有多大"
+ },
+ "失血速度有多快": {
+  "label": "Symptom",
+  "canonical": "失血速度有多快"
+ },
+ "有时需要影像学或内窥镜检查": {
+  "label": "Check",
+  "canonical": "有时需要影像学或内窥镜检查"
+ },
+ "过敏反应概述": {
+  "label": "Disease",
+  "canonical": "过敏反应概述"
+ },
+ "流鼻涕和打喷嚏": {
+  "label": "Symptom",
+  "canonical": "流鼻涕和打喷嚏"
+ },
+ "有时会出现皮疹（荨麻疹）": {
+  "label": "Symptom",
+  "canonical": "有时会出现皮疹（荨麻疹）"
+ },
+ "眼睛": {
+  "label": "Symptom",
+  "canonical": "眼睛"
+ },
+ "嘴唇": {
+  "label": "Symptom",
+  "canonical": "嘴唇"
+ },
+ "舌头和喉咙肿胀": {
+  "label": "Symptom",
+  "canonical": "舌头和喉咙肿胀"
+ },
+ "喘息和呼吸困难": {
+  "label": "Symptom",
+  "canonical": "喘息和呼吸困难"
+ },
+ "腹部痉挛": {
+  "label": "Symptom",
+  "canonical": "腹部痉挛"
+ },
+ "胃部感觉不适和呕吐": {
+  "label": "Symptom",
+  "canonical": "胃部感觉不适和呕吐"
+ },
+ "由于血压下降导致头晕和昏厥": {
+  "label": "Symptom",
+  "canonical": "由于血压下降导致头晕和昏厥"
+ },
+ "死亡": {
+  "label": "Symptom",
+  "canonical": "死亡"
+ },
+ "过敏性支气管肺曲菌病": {
+  "label": "Disease",
+  "canonical": "过敏性支气管肺曲菌病"
+ },
+ "胸部 X 光或CT": {
+  "label": "Check",
+  "canonical": "胸部 X 光或CT"
+ },
+ "痰样本检查": {
+  "label": "Check",
+  "canonical": "痰样本检查"
+ },
+ "运动诱发的过敏反应": {
+  "label": "Disease",
+  "canonical": "运动诱发的过敏反应"
+ },
+ "运动激发试验": {
+  "label": "Check",
+  "canonical": "运动激发试验"
+ },
+ "适应障碍": {
+  "label": "Disease",
+  "canonical": "适应障碍"
+ },
+ "行为不当": {
+  "label": "Symptom",
+  "canonical": "行为不当"
+ },
+ "与压力源不成比例的明显痛苦（考虑文化和其他因素）": {
+  "label": "Check",
+  "canonical": "与压力源不成比例的明显痛苦（考虑文化和其他因素）"
+ },
+ "症状显著影响社会或职业功能": {
+  "label": "Check",
+  "canonical": "症状显著影响社会或职业功能"
+ },
+ "速发严重过敏反应": {
+  "label": "Disease",
+  "canonical": "速发严重过敏反应"
+ },
+ "皮肤上有红色斑块（荨麻疹）": {
+  "label": "Symptom",
+  "canonical": "皮肤上有红色斑块（荨麻疹）"
+ },
+ "遗传性和获得性 C1 抑制剂缺乏": {
+  "label": "Disease",
+  "canonical": "遗传性和获得性 C1 抑制剂缺乏"
+ },
+ "面部": {
+  "label": "Symptom",
+  "canonical": "面部"
+ },
+ "生殖器": {
+  "label": "Symptom",
+  "canonical": "生殖器"
+ },
+ "喉咙": {
+  "label": "Symptom",
+  "canonical": "喉咙"
+ },
+ "气道和消化道内膜": {
+  "label": "Symptom",
+  "canonical": "气道和消化道内膜"
+ },
+ "绞痛": {
+  "label": "Symptom",
+  "canonical": "绞痛"
+ },
+ "遗传性和获得性 C1 抑制剂缺乏和功能障碍": {
+  "label": "Disease",
+  "canonical": "遗传性和获得性 C1 抑制剂缺乏和功能障碍"
+ },
+ "患者脸": {
+  "label": "Check",
+  "canonical": "患者脸"
+ },
+ "舌头": {
+  "label": "Check",
+  "canonical": "舌头"
+ },
+ "手": {
+  "label": "Check",
+  "canonical": "手"
+ },
+ "脚": {
+  "label": "Check",
+  "canonical": "脚"
+ },
+ "生殖器和/或身体其他部位都肿胀": {
+  "label": "Check",
+  "canonical": "生殖器和/或身体其他部位都肿胀"
+ },
+ "但没有荨麻疹": {
+  "label": "Check",
+  "canonical": "但没有荨麻疹"
+ },
+ "肿胀复发": {
+  "label": "Check",
+  "canonical": "肿胀复发"
+ },
+ "没有明显的原因": {
+  "label": "Check",
+  "canonical": "没有明显的原因"
+ },
+ "酒精性酮症酸中毒": {
+  "label": "Disease",
+  "canonical": "酒精性酮症酸中毒"
+ },
+ "极度干渴": {
+  "label": "Symptom",
+  "canonical": "极度干渴"
+ },
+ "呼吸深且快": {
+  "label": "Symptom",
+  "canonical": "呼吸深且快"
+ },
+ "酒精相关性肝病": {
+  "label": "Disease",
+  "canonical": "酒精相关性肝病"
+ },
+ "酗酒史": {
+  "label": "Check",
+  "canonical": "酗酒史"
+ },
+ "酒精生物标志物": {
+  "label": "Check",
+  "canonical": "酒精生物标志物"
+ },
+ "肝功能检查和全血细胞计数 (CBC)": {
+  "label": "Check",
+  "canonical": "肝功能检查和全血细胞计数 (CBC)"
+ },
+ "有时进行肝活检": {
+  "label": "Check",
+  "canonical": "有时进行肝活检"
+ },
+ "酒糟鼻": {
+  "label": "Disease",
+  "canonical": "酒糟鼻"
+ },
+ "起初": {
+  "label": "Symptom",
+  "canonical": "起初"
+ },
+ "面颊和鼻子发红时间比正常情况长": {
+  "label": "Symptom",
+  "canonical": "面颊和鼻子发红时间比正常情况长"
+ },
+ "可能会有刺痛": {
+  "label": "Symptom",
+  "canonical": "可能会有刺痛"
+ },
+ "但其他方面正常": {
+  "label": "Symptom",
+  "canonical": "但其他方面正常"
+ },
+ "如果酒渣鼻进展": {
+  "label": "Symptom",
+  "canonical": "如果酒渣鼻进展"
+ },
+ "皮肤会在大部分时间变红肿": {
+  "label": "Symptom",
+  "canonical": "皮肤会在大部分时间变红肿"
+ },
+ "表皮下可见小血管": {
+  "label": "Symptom",
+  "canonical": "表皮下可见小血管"
+ },
+ "可能会出现小丘疹": {
+  "label": "Symptom",
+  "canonical": "可能会出现小丘疹"
+ },
+ "发生晚期酒渣鼻时": {
+  "label": "Symptom",
+  "canonical": "发生晚期酒渣鼻时"
+ },
+ "鼻子周围的皮肤增厚": {
+  "label": "Symptom",
+  "canonical": "鼻子周围的皮肤增厚"
+ },
+ "看起来发红和肿胀": {
+  "label": "Symptom",
+  "canonical": "看起来发红和肿胀"
+ },
+ "眼睑或眼睛肿胀": {
+  "label": "Symptom",
+  "canonical": "眼睑或眼睛肿胀"
+ },
+ "酸中毒": {
+  "label": "Disease",
+  "canonical": "酸中毒"
+ },
+ "瞌睡": {
+  "label": "Symptom",
+  "canonical": "瞌睡"
+ },
+ "醛固酮增多症": {
+  "label": "Disease",
+  "canonical": "醛固酮增多症"
+ },
+ "水潴留": {
+  "label": "Symptom",
+  "canonical": "水潴留"
+ },
+ "刺痛": {
+  "label": "Symptom",
+  "canonical": "刺痛"
+ },
+ "小便比平常更多": {
+  "label": "Symptom",
+  "canonical": "小便比平常更多"
+ },
+ "铁缺乏症": {
+  "label": "Disease",
+  "canonical": "铁缺乏症"
+ },
+ "偶尔需要骨髓检查": {
+  "label": "Check",
+  "canonical": "偶尔需要骨髓检查"
+ },
+ "铜缺乏": {
+  "label": "Disease",
+  "canonical": "铜缺乏"
+ },
+ "铜过量": {
+  "label": "Disease",
+  "canonical": "铜过量"
+ },
+ "血液或尿液检测": {
+  "label": "Check",
+  "canonical": "血液或尿液检测"
+ },
+ "镰状细胞病": {
+  "label": "Disease",
+  "canonical": "镰状细胞病"
+ },
+ "贫血症状（感觉疲惫无力": {
+  "label": "Symptom",
+  "canonical": "贫血症状（感觉疲惫无力"
+ },
+ "看起来苍白）": {
+  "label": "Symptom",
+  "canonical": "看起来苍白）"
+ },
+ "腹部": {
+  "label": "Symptom",
+  "canonical": "腹部"
+ },
+ "背部或者手臂和腿部的长骨疼痛": {
+  "label": "Symptom",
+  "canonical": "背部或者手臂和腿部的长骨疼痛"
+ },
+ "剧烈运动": {
+  "label": "Symptom",
+  "canonical": "剧烈运动"
+ },
+ "登山": {
+  "label": "Symptom",
+  "canonical": "登山"
+ },
+ "在高海拔缺氧地区飞行": {
+  "label": "Symptom",
+  "canonical": "在高海拔缺氧地区飞行"
+ },
+ "重度胸痛": {
+  "label": "Symptom",
+  "canonical": "重度胸痛"
+ },
+ "血液含氧量低导致呼吸问题": {
+  "label": "Symptom",
+  "canonical": "血液含氧量低导致呼吸问题"
+ },
+ "阴茎癌": {
+  "label": "Disease",
+  "canonical": "阴茎癌"
+ },
+ "只有一个小红斑": {
+  "label": "Symptom",
+  "canonical": "只有一个小红斑"
+ },
+ "不愈合的溃疡": {
+  "label": "Symptom",
+  "canonical": "不愈合的溃疡"
+ },
+ "难以触及的区域": {
+  "label": "Symptom",
+  "canonical": "难以触及的区域"
+ },
+ "疣状生长": {
+  "label": "Symptom",
+  "canonical": "疣状生长"
+ },
+ "阵发性室上性心动过速": {
+  "label": "Disease",
+  "canonical": "阵发性室上性心动过速"
+ },
+ "心跳飞快或怦怦直跳": {
+  "label": "Symptom",
+  "canonical": "心跳飞快或怦怦直跳"
+ },
+ "霍纳综合征": {
+  "label": "Disease",
+  "canonical": "霍纳综合征"
+ },
+ "滴眼液试验": {
+  "label": "Check",
+  "canonical": "滴眼液试验"
+ },
+ "磁共振成像或计算机断层扫描来确定原因": {
+  "label": "Check",
+  "canonical": "磁共振成像或计算机断层扫描来确定原因"
+ },
+ "非功能性肾上腺肿块": {
+  "label": "Disease",
+  "canonical": "非功能性肾上腺肿块"
+ },
+ "感觉虚弱或头晕": {
+  "label": "Symptom",
+  "canonical": "感觉虚弱或头晕"
+ },
+ "颞下颌关节疾病": {
+  "label": "Disease",
+  "canonical": "颞下颌关节疾病"
+ },
+ "咀嚼食物时下颌肌肉酸痛": {
+  "label": "Symptom",
+  "canonical": "咀嚼食物时下颌肌肉酸痛"
+ },
+ "颌骨发出咔哒声或绞锁": {
+  "label": "Symptom",
+  "canonical": "颌骨发出咔哒声或绞锁"
+ },
+ "关节附近疼痛": {
+  "label": "Symptom",
+  "canonical": "关节附近疼痛"
+ },
+ "颈部疼痛或僵硬蔓延到手臂": {
+  "label": "Symptom",
+  "canonical": "颈部疼痛或僵硬蔓延到手臂"
+ },
+ "耳痛或耳朵闷胀感": {
+  "label": "Symptom",
+  "canonical": "耳痛或耳朵闷胀感"
+ },
+ "睡眠问题": {
+  "label": "Symptom",
+  "canonical": "睡眠问题"
+ },
+ "难以张大嘴巴": {
+  "label": "Symptom",
+  "canonical": "难以张大嘴巴"
+ },
+ "香港脚": {
+  "label": "Disease",
+  "canonical": "香港脚"
+ },
+ "足部皮疹": {
+  "label": "Symptom",
+  "canonical": "足部皮疹"
+ },
+ "脚趾间的皮肤裂开": {
+  "label": "Symptom",
+  "canonical": "脚趾间的皮肤裂开"
+ },
+ "脱皮": {
+  "label": "Symptom",
+  "canonical": "脱皮"
+ },
+ "脚底皮肤变厚": {
+  "label": "Symptom",
+  "canonical": "脚底皮肤变厚"
+ },
+ "有鳞屑": {
+  "label": "Symptom",
+  "canonical": "有鳞屑"
+ },
+ "有充满液体的水疱": {
+  "label": "Symptom",
+  "canonical": "有充满液体的水疱"
+ },
+ "保持脚部干燥": {
+  "label": "Prevent",
+  "canonical": "保持脚部干燥"
+ },
+ "在健身房或其他公共淋浴室穿拖鞋或凉鞋": {
+  "label": "Prevent",
+  "canonical": "在健身房或其他公共淋浴室穿拖鞋或凉鞋"
+ },
+ "穿露脚趾鞋子或透气鞋子": {
+  "label": "Prevent",
+  "canonical": "穿露脚趾鞋子或透气鞋子"
+ },
+ "经常换袜子": {
+  "label": "Prevent",
+  "canonical": "经常换袜子"
+ },
+ "尤其是在温暖天气下": {
+  "label": "Prevent",
+  "canonical": "尤其是在温暖天气下"
+ },
+ "洗澡后用毛巾擦干脚趾中间部位": {
+  "label": "Prevent",
+  "canonical": "洗澡后用毛巾擦干脚趾中间部位"
+ },
+ "涂抹抗真菌粉（如咪康唑）": {
+  "label": "Prevent",
+  "canonical": "涂抹抗真菌粉（如咪康唑）"
+ },
+ "龙胆紫或氯化铝溶液或用 Burow 溶液里泡脚": {
+  "label": "Prevent",
+  "canonical": "龙胆紫或氯化铝溶液或用 Burow 溶液里泡脚"
+ },
+ "骨肿瘤概述": {
+  "label": "Disease",
+  "canonical": "骨肿瘤概述"
+ },
+ "有时行骨扫描": {
+  "label": "Check",
+  "canonical": "有时行骨扫描"
+ },
+ "细针穿刺活检": {
+  "label": "Check",
+  "canonical": "细针穿刺活检"
+ },
+ "空芯针穿刺活检": {
+  "label": "Check",
+  "canonical": "空芯针穿刺活检"
+ },
+ "开放性（切口或切除）活检": {
+  "label": "Check",
+  "canonical": "开放性（切口或切除）活检"
+ },
+ "骨髓炎": {
+  "label": "Disease",
+  "canonical": "骨髓炎"
+ },
+ "感染的骨骼疼痛": {
+  "label": "Symptom",
+  "canonical": "感染的骨骼疼痛"
+ },
+ "感染的骨骼上的皮肤出现疼痛": {
+  "label": "Symptom",
+  "canonical": "感染的骨骼上的皮肤出现疼痛"
+ },
+ "肿胀的区域": {
+  "label": "Symptom",
+  "canonical": "肿胀的区域"
+ },
+ "体重减轻并感到疲倦": {
+  "label": "Symptom",
+  "canonical": "体重减轻并感到疲倦"
+ },
+ "高胆固醇": {
+  "label": "Disease",
+  "canonical": "高胆固醇"
+ },
+ "皮肤上的多余脂肪形成微黄色的小肿块（黄色瘤）": {
+  "label": "Symptom",
+  "canonical": "皮肤上的多余脂肪形成微黄色的小肿块（黄色瘤）"
+ },
+ "高血压性小动脉性肾硬化症": {
+  "label": "Disease",
+  "canonical": "高血压性小动脉性肾硬化症"
+ },
+ "常规血液检查": {
+  "label": "Check",
+  "canonical": "常规血液检查"
+ },
+ "其他测试来检测对其他器官的损害和其他肾损伤的原因": {
+  "label": "Check",
+  "canonical": "其他测试来检测对其他器官的损害和其他肾损伤的原因"
+ },
+ "黄热病": {
+  "label": "Disease",
+  "canonical": "黄热病"
+ },
+ "突然头痛": {
+  "label": "Symptom",
+  "canonical": "突然头痛"
+ },
+ "寒战和肌肉酸痛": {
+  "label": "Symptom",
+  "canonical": "寒战和肌肉酸痛"
+ },
+ "感到虚弱和头晕": {
+  "label": "Symptom",
+  "canonical": "感到虚弱和头晕"
+ },
+ "皮肤和眼睛发黄（黄疸）": {
+  "label": "Symptom",
+  "canonical": "皮肤和眼睛发黄（黄疸）"
+ },
+ "鼻子": {
+  "label": "Symptom",
+  "canonical": "鼻子"
+ },
+ "口腔或肠道出血": {
+  "label": "Symptom",
+  "canonical": "口腔或肠道出血"
+ },
+ "癫痫发作和昏迷（重病患者）": {
+  "label": "Symptom",
+  "canonical": "癫痫发作和昏迷（重病患者）"
+ },
+ "衣服用含有氯菊酯的杀虫剂喷洒或浸泡": {
+  "label": "Prevent",
+  "canonical": "衣服用含有氯菊酯的杀虫剂喷洒或浸泡"
+ },
+ "挂蚊帐": {
+  "label": "Prevent",
+  "canonical": "挂蚊帐"
+ },
+ "如果不需要": {
+  "label": "Prevent",
+  "canonical": "如果不需要"
+ },
+ "避免外出": {
+  "label": "Prevent",
+  "canonical": "避免外出"
+ },
+ "在美国": {
+  "label": "Prevent",
+  "canonical": "在美国"
+ },
+ "全国各地的旅行医疗诊所可提供黄热病疫苗": {
+  "label": "Prevent",
+  "canonical": "全国各地的旅行医疗诊所可提供黄热病疫苗"
+ },
+ "黑肺": {
+  "label": "Disease",
+  "canonical": "黑肺"
+ },
+ "咳嗽并咳出黑色痰液": {
+  "label": "Symptom",
+  "canonical": "咳嗽并咳出黑色痰液"
+ },
+ "非常严重的呼吸短促": {
+  "label": "Symptom",
+  "canonical": "非常严重的呼吸短促"
+ },
+ "心脏衰竭（当您的心脏不能正常泵送血液时）": {
+  "label": "Symptom",
+  "canonical": "心脏衰竭（当您的心脏不能正常泵送血液时）"
+ },
+ "通风系统": {
+  "label": "Prevent",
+  "canonical": "通风系统"
+ },
+ "工人面罩": {
+  "label": "Prevent",
+  "canonical": "工人面罩"
+ },
+ "每年进行胸部 X 光片检查": {
+  "label": "Prevent",
+  "canonical": "每年进行胸部 X 光片检查"
+ },
+ "换成煤尘较少的工作": {
+  "label": "Prevent",
+  "canonical": "换成煤尘较少的工作"
+ },
+ "停止吸烟": {
+  "label": "Prevent",
+  "canonical": "停止吸烟"
+ },
+ "接种肺炎和流感疫苗": {
+  "label": "Prevent",
+  "canonical": "接种肺炎和流感疫苗"
+ },
+ "龋洞": {
+  "label": "Disease",
+  "canonical": "龋洞"
+ },
+ "用含有氟化物的牙膏刷牙（在早晚和吃含糖食物后）": {
+  "label": "Prevent",
+  "canonical": "用含有氟化物的牙膏刷牙（在早晚和吃含糖食物后）"
+ },
+ "每天用牙线清洁牙齿": {
+  "label": "Prevent",
+  "canonical": "每天用牙线清洁牙齿"
+ },
+ "定期接受牙齿护理": {
+  "label": "Prevent",
+  "canonical": "定期接受牙齿护理"
+ },
+ "吃健康的食物": {
+  "label": "Prevent",
+  "canonical": "吃健康的食物"
+ },
+ "并减少含有大量糖或酸的食物和饮料": {
+  "label": "Prevent",
+  "canonical": "并减少含有大量糖或酸的食物和饮料"
+ },
+ "要求使用抗菌漱口液来帮助杀死引起龋洞的细菌": {
+  "label": "Prevent",
+  "canonical": "要求使用抗菌漱口液来帮助杀死引起龋洞的细菌"
+ },
+ "alpha1": {
+  "label": "Disease",
+  "canonical": "alpha1"
+ },
+ "血清alpha1-抗胰蛋白酶水平": {
+  "label": "Check",
+  "canonical": "血清alpha1-抗胰蛋白酶水平"
+ },
+ "基因分型": {
+  "label": "Check",
+  "canonical": "基因分型"
+ },
+ "45 岁之前患肺气肿的吸烟者": {
+  "label": "Check",
+  "canonical": "45 岁之前患肺气肿的吸烟者"
+ },
+ "不吸烟且无职业暴露史": {
+  "label": "Check",
+  "canonical": "不吸烟且无职业暴露史"
+ },
+ "在任何年龄患肺气肿的人": {
+  "label": "Check",
+  "canonical": "在任何年龄患肺气肿的人"
+ },
+ "胸片主要表现为下肺气肿者": {
+  "label": "Check",
+  "canonical": "胸片主要表现为下肺气肿者"
+ },
+ "有肺气肿或无法解释的肝硬化家族史者": {
+  "label": "Check",
+  "canonical": "有肺气肿或无法解释的肝硬化家族史者"
+ },
+ "有alpha-1-抗胰蛋白酶缺乏症家族史者": {
+  "label": "Check",
+  "canonical": "有alpha-1-抗胰蛋白酶缺乏症家族史者"
+ },
+ "有脂膜炎者": {
+  "label": "Check",
+  "canonical": "有脂膜炎者"
+ },
+ "有黄疸或肝酶升高的新生儿": {
+  "label": "Check",
+  "canonical": "有黄疸或肝酶升高的新生儿"
+ },
+ "有无法解释的支气管扩张或肝脏疾病者": {
+  "label": "Check",
+  "canonical": "有无法解释的支气管扩张或肝脏疾病者"
+ },
+ "Brugada综合征": {
+  "label": "Disease",
+  "canonical": "Brugada综合征"
+ },
+ "心电图 （ECG）": {
+  "label": "Check",
+  "canonical": "心电图 （ECG）"
+ },
+ "家族史": {
+  "label": "Check",
+  "canonical": "家族史"
+ },
+ "诱发特征性心电图变化的激发性试验": {
+  "label": "Check",
+  "canonical": "诱发特征性心电图变化的激发性试验"
+ },
+ "基因检测": {
+  "label": "Check",
+  "canonical": "基因检测"
+ },
+ "Clostridioides difficile": {
+  "label": "Disease",
+  "canonical": "Clostridioides difficile"
+ },
+ "粪便谷氨酸脱氢酶（GDH）抗原检测": {
+  "label": "Check",
+  "canonical": "粪便谷氨酸脱氢酶（GDH）抗原检测"
+ },
+ "C. difficile（艰难梭菌）毒素粪便检测": {
+  "label": "Check",
+  "canonical": "C. difficile（艰难梭菌）毒素粪便检测"
+ },
+ "毒素基因的核酸扩增检测": {
+  "label": "Check",
+  "canonical": "毒素基因的核酸扩增检测"
+ },
+ "有时进行乙状结肠镜检查": {
+  "label": "Check",
+  "canonical": "有时进行乙状结肠镜检查"
+ },
+ "Clostridium perfringens产气荚膜梭菌性食物中毒": {
+  "label": "Disease",
+  "canonical": "Clostridium perfringens产气荚膜梭菌性食物中毒"
+ },
+ "鉴别食物或粪便中的微生物或粪便中的肠毒素": {
+  "label": "Check",
+  "canonical": "鉴别食物或粪便中的微生物或粪便中的肠毒素"
+ },
+ "Cushing综合征": {
+  "label": "Disease",
+  "canonical": "Cushing综合征"
+ },
+ "面部圆润（称为满月脸）伴多血质面容": {
+  "label": "Symptom",
+  "canonical": "面部圆润（称为满月脸）伴多血质面容"
+ },
+ "躯干肥胖": {
+  "label": "Symptom",
+  "canonical": "躯干肥胖"
+ },
+ "锁骨上和颈背部脂肪垫明显（水牛背）": {
+  "label": "Symptom",
+  "canonical": "锁骨上和颈背部脂肪垫明显（水牛背）"
+ },
+ "条纹（妊娠纹）": {
+  "label": "Symptom",
+  "canonical": "条纹（妊娠纹）"
+ },
+ "通常四肢远端与手指变细": {
+  "label": "Symptom",
+  "canonical": "通常四肢远端与手指变细"
+ },
+ "尿游离皮质醇": {
+  "label": "Check",
+  "canonical": "尿游离皮质醇"
+ },
+ "地塞米松抑制试验": {
+  "label": "Check",
+  "canonical": "地塞米松抑制试验"
+ },
+ "血清或唾液皮质醇夜间水平": {
+  "label": "Check",
+  "canonical": "血清或唾液皮质醇夜间水平"
+ },
+ "血浆ACTH水平": {
+  "label": "Check",
+  "canonical": "血浆ACTH水平"
+ },
+ "如果可以检测": {
+  "label": "Check",
+  "canonical": "如果可以检测"
+ },
+ "选择激发试验": {
+  "label": "Check",
+  "canonical": "选择激发试验"
+ },
+ "Horner综合征": {
+  "label": "Disease",
+  "canonical": "Horner综合征"
+ },
+ "可卡因或阿可乐定滴眼液试验": {
+  "label": "Check",
+  "canonical": "可卡因或阿可乐定滴眼液试验"
+ },
+ "MRI或CT明确病因": {
+  "label": "Check",
+  "canonical": "MRI或CT明确病因"
+ },
+ "Merkel细胞癌": {
+  "label": "Disease",
+  "canonical": "Merkel细胞癌"
+ },
+ "活组织检查": {
+  "label": "Check",
+  "canonical": "活组织检查"
+ },
+ "乳腺癌": {
+  "label": "Disease",
+  "canonical": "乳腺癌"
+ },
+ "肿块固定于胸壁或表面皮肤": {
+  "label": "Symptom",
+  "canonical": "肿块固定于胸壁或表面皮肤"
+ },
+ "皮肤上的卫星结节或溃疡": {
+  "label": "Symptom",
+  "canonical": "皮肤上的卫星结节或溃疡"
+ },
+ "包括雌激素及孕激素受体和HER2蛋白的分析": {
+  "label": "Check",
+  "canonical": "包括雌激素及孕激素受体和HER2蛋白的分析"
+ },
+ "年龄≤50岁诊断出乳腺癌": {
+  "label": "Check",
+  "canonical": "年龄≤50岁诊断出乳腺癌"
+ },
+ "三阴性乳腺癌（肿瘤没有 雌激素 或 孕激素 受体或 HER2 蛋白的过度表达）": {
+  "label": "Check",
+  "canonical": "三阴性乳腺癌（肿瘤没有 雌激素 或 孕激素 受体或 HER2 蛋白的过度表达）"
+ },
+ "多原发性乳腺癌（同时性或异时性）": {
+  "label": "Check",
+  "canonical": "多原发性乳腺癌（同时性或异时性）"
+ },
+ "小叶乳腺癌并有弥漫性胃癌的个人或家族史": {
+  "label": "Check",
+  "canonical": "小叶乳腺癌并有弥漫性胃癌的个人或家族史"
+ },
+ "男性乳腺癌": {
+  "label": "Check",
+  "canonical": "男性乳腺癌"
+ },
+ "德系犹太人血统": {
+  "label": "Check",
+  "canonical": "德系犹太人血统"
+ },
+ "≥ 3 名亲属患有乳腺癌或前列腺癌的家族史": {
+  "label": "Check",
+  "canonical": "≥ 3 名亲属患有乳腺癌或前列腺癌的家族史"
+ },
+ "骨痛": {
+  "label": "Check",
+  "canonical": "骨痛"
+ },
+ "血清碱性磷酸酶水平升高": {
+  "label": "Check",
+  "canonical": "血清碱性磷酸酶水平升高"
+ },
+ "III期或IV期癌症": {
+  "label": "Check",
+  "canonical": "III期或IV期癌症"
+ },
+ "肝脏检查结果异常": {
+  "label": "Check",
+  "canonical": "肝脏检查结果异常"
+ },
+ "腹腔或盆腔检查异常": {
+  "label": "Check",
+  "canonical": "腹腔或盆腔检查异常"
+ },
+ "肺部症状": {
+  "label": "Check",
+  "canonical": "肺部症状"
+ },
+ "如气促": {
+  "label": "Check",
+  "canonical": "如气促"
+ },
+ "如果结果阴性": {
+  "label": "Check",
+  "canonical": "如果结果阴性"
+ },
+ "可以改为进行前哨淋巴结活检": {
+  "label": "Check",
+  "canonical": "可以改为进行前哨淋巴结活检"
+ },
+ "这是一种侵袭性较小的手术": {
+  "label": "Check",
+  "canonical": "这是一种侵袭性较小的手术"
+ },
+ "预后分期模型基于肿瘤的解剖结构以及生物标志物的状态": {
+  "label": "Check",
+  "canonical": "预后分期模型基于肿瘤的解剖结构以及生物标志物的状态"
+ },
+ "主要在美国使用": {
+  "label": "Check",
+  "canonical": "主要在美国使用"
+ },
+ "扩散至经临床检查（cN2）检测到的固定的或融合的同侧低位或中位腋窝淋巴结": {
+  "label": "Check",
+  "canonical": "扩散至经临床检查（cN2）检测到的固定的或融合的同侧低位或中位腋窝淋巴结"
+ },
+ "病理发现扩散至4-9个腋窝淋巴结（pN2）": {
+  "label": "Check",
+  "canonical": "病理发现扩散至4-9个腋窝淋巴结（pN2）"
+ },
+ "转移至内乳淋巴结": {
+  "label": "Check",
+  "canonical": "转移至内乳淋巴结"
+ },
+ "但临床检查或影像学未发现腋窝淋巴结转移": {
+  "label": "Check",
+  "canonical": "但临床检查或影像学未发现腋窝淋巴结转移"
+ },
+ "扩散至经临床检查或影像学发现同侧内乳淋巴结及腋窝淋巴结转移": {
+  "label": "Check",
+  "canonical": "扩散至经临床检查或影像学发现同侧内乳淋巴结及腋窝淋巴结转移"
+ },
+ "乳腺癌筛查和预防": {
+  "label": "Disease",
+  "canonical": "乳腺癌筛查和预防"
+ },
+ "手术治疗": {
+  "label": "Prevent",
+  "canonical": "手术治疗"
+ },
+ "化学预防": {
+  "label": "Prevent",
+  "canonical": "化学预防"
+ },
+ "既往有小叶原位癌 (LCIS) 或非典型导管或小叶增生": {
+  "label": "Prevent",
+  "canonical": "既往有小叶原位癌 (LCIS) 或非典型导管或小叶增生"
+ },
+ "根据盖尔模型": {
+  "label": "Prevent",
+  "canonical": "根据盖尔模型"
+ },
+ "5年内患乳腺癌的风险 > 1.67%": {
+  "label": "Prevent",
+  "canonical": "5年内患乳腺癌的风险 > 1.67%"
+ },
+ "存在高风险突变（如BRCA1或BRCA2 突变": {
+  "label": "Prevent",
+  "canonical": "存在高风险突变（如BRCA1或BRCA2 突变"
+ },
+ "Li-Fraumeni综合征）": {
+  "label": "Prevent",
+  "canonical": "Li-Fraumeni综合征）"
+ },
+ "子宫内膜癌": {
+  "label": "Prevent",
+  "canonical": "子宫内膜癌"
+ },
+ "血栓栓塞并发症": {
+  "label": "Prevent",
+  "canonical": "血栓栓塞并发症"
+ },
+ "可能中风": {
+  "label": "Prevent",
+  "canonical": "可能中风"
+ },
+ "乳酸酸中毒": {
+  "label": "Disease",
+  "canonical": "乳酸酸中毒"
+ },
+ "动脉血气（ABG）及血清电解质测量": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）及血清电解质测量"
+ },
+ "计算阴离子间隙": {
+  "label": "Check",
+  "canonical": "计算阴离子间隙"
+ },
+ "delta间隙": {
+  "label": "Check",
+  "canonical": "delta间隙"
+ },
+ "血乳酸水平": {
+  "label": "Check",
+  "canonical": "血乳酸水平"
+ },
+ "人和哺乳动物咬伤": {
+  "label": "Disease",
+  "canonical": "人和哺乳动物咬伤"
+ },
+ "检查咬伤处及周围组织": {
+  "label": "Check",
+  "canonical": "检查咬伤处及周围组织"
+ },
+ "有时会进行影像学检查以评估深层神经": {
+  "label": "Check",
+  "canonical": "有时会进行影像学检查以评估深层神经"
+ },
+ "肌腱": {
+  "label": "Check",
+  "canonical": "肌腱"
+ },
+ "骨骼和血管的损伤情况以及异物残留": {
+  "label": "Check",
+  "canonical": "骨骼和血管的损伤情况以及异物残留"
+ },
+ "局部或全身感染的检查": {
+  "label": "Check",
+  "canonical": "局部或全身感染的检查"
+ },
+ "对于掌指关节附近的手背伤口需考虑被人咬伤": {
+  "label": "Check",
+  "canonical": "对于掌指关节附近的手背伤口需考虑被人咬伤"
+ },
+ "特别是在病史不明确时": {
+  "label": "Check",
+  "canonical": "特别是在病史不明确时"
+ },
+ "代谢功能障碍相关性肝病": {
+  "label": "Disease",
+  "canonical": "代谢功能障碍相关性肝病"
+ },
+ "肝脏脂肪变性（通过影像学": {
+  "label": "Check",
+  "canonical": "肝脏脂肪变性（通过影像学"
+ },
+ "生物标志物或活检诊断）": {
+  "label": "Check",
+  "canonical": "生物标志物或活检诊断）"
+ },
+ "至少存在1个心脏代谢风险因素": {
+  "label": "Check",
+  "canonical": "至少存在1个心脏代谢风险因素"
+ },
+ "饮酒史有限（女性每日不超过2杯": {
+  "label": "Check",
+  "canonical": "饮酒史有限（女性每日不超过2杯"
+ },
+ "男性每日不超过3杯）": {
+  "label": "Check",
+  "canonical": "男性每日不超过3杯）"
+ },
+ "血清学检查以排除乙型和丙型肝炎": {
+  "label": "Check",
+  "canonical": "血清学检查以排除乙型和丙型肝炎"
+ },
+ "血压>130/85mm/Hg或目前正在接受降压药治疗": {
+  "label": "Check",
+  "canonical": "血压>130/85mm/Hg或目前正在接受降压药治疗"
+ },
+ "甘油三酯>150或目前正在接受降脂治疗": {
+  "label": "Check",
+  "canonical": "甘油三酯>150或目前正在接受降脂治疗"
+ },
+ "高密度脂蛋白胆固醇（HDL-C）男性 或正在接受降脂治疗者（2）": {
+  "label": "Check",
+  "canonical": "高密度脂蛋白胆固醇（HDL-C）男性 或正在接受降脂治疗者（2）"
+ },
+ "代谢性碱中毒": {
+  "label": "Disease",
+  "canonical": "代谢性碱中毒"
+ },
+ "动脉血气（ABG）及血电解质检测": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）及血电解质检测"
+ },
+ "病因诊断（通常根据临床）": {
+  "label": "Check",
+  "canonical": "病因诊断（通常根据临床）"
+ },
+ "有时需测量尿中的Cl−和K+浓度": {
+  "label": "Check",
+  "canonical": "有时需测量尿中的Cl−和K+浓度"
+ },
+ "若尿Cl−的重吸收很强": {
+  "label": "Check",
+  "canonical": "若尿Cl−的重吸收很强"
+ },
+ "因而为氯反应阳性代谢性碱中毒（见表代谢性碱中毒的病因）": {
+  "label": "Check",
+  "canonical": "因而为氯反应阳性代谢性碱中毒（见表代谢性碱中毒的病因）"
+ },
+ "尿Cl>20mEq/L (> 20 mmol/L)则为氯反应阴性代谢性碱中毒": {
+  "label": "Check",
+  "canonical": "尿Cl>20mEq/L (> 20 mmol/L)则为氯反应阴性代谢性碱中毒"
+ },
+ "尿钾<30 mEq/d（低钾血症或泻药滥用": {
+  "label": "Check",
+  "canonical": "尿钾<30 mEq/d（低钾血症或泻药滥用"
+ },
+ "代谢性酸中毒": {
+  "label": "Disease",
+  "canonical": "代谢性酸中毒"
+ },
+ "代谢性酸中毒引发的过度通气不会引起呼吸困难的感觉": {
+  "label": "Symptom",
+  "canonical": "代谢性酸中毒引发的过度通气不会引起呼吸困难的感觉"
+ },
+ "动脉血气（ABG）和血清电解质测量": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）和血清电解质测量"
+ },
+ "Winter公式计算代偿性改变": {
+  "label": "Check",
+  "canonical": "Winter公式计算代偿性改变"
+ },
+ "病因诊断": {
+  "label": "Check",
+  "canonical": "病因诊断"
+ },
+ "BUN（血尿素氮）": {
+  "label": "Check",
+  "canonical": "BUN（血尿素氮）"
+ },
+ "肌酐": {
+  "label": "Check",
+  "canonical": "肌酐"
+ },
+ "乳酸盐": {
+  "label": "Check",
+  "canonical": "乳酸盐"
+ },
+ "可能的毒素": {
+  "label": "Check",
+  "canonical": "可能的毒素"
+ },
+ "低磷酸酯酶症": {
+  "label": "Disease",
+  "canonical": "低磷酸酯酶症"
+ },
+ "血清碱性磷酸酶降低和吡哆醛-5'-磷酸或维生素 B6 升高": {
+  "label": "Check",
+  "canonical": "血清碱性磷酸酶降低和吡哆醛-5'-磷酸或维生素 B6 升高"
+ },
+ "影像学研究（产前超声": {
+  "label": "Check",
+  "canonical": "影像学研究（产前超声"
+ },
+ "X光片）": {
+  "label": "Check",
+  "canonical": "X光片）"
+ },
+ "住院患者缺氧": {
+  "label": "Disease",
+  "canonical": "住院患者缺氧"
+ },
+ "颈静脉怒张伴肺野清晰": {
+  "label": "Check",
+  "canonical": "颈静脉怒张伴肺野清晰"
+ },
+ "或单侧呼吸音减弱伴气管移位": {
+  "label": "Check",
+  "canonical": "或单侧呼吸音减弱伴气管移位"
+ },
+ "提示张力性气胸": {
+  "label": "Check",
+  "canonical": "提示张力性气胸"
+ },
+ "双侧下肢水肿提示心力衰竭": {
+  "label": "Check",
+  "canonical": "双侧下肢水肿提示心力衰竭"
+ },
+ "而单侧水肿提示DVT及可能发生PE": {
+  "label": "Check",
+  "canonical": "而单侧水肿提示DVT及可能发生PE"
+ },
+ "喘鸣提示支气管痉挛（通常见于哮喘或过敏性反应": {
+  "label": "Check",
+  "canonical": "喘鸣提示支气管痉挛（通常见于哮喘或过敏性反应"
+ },
+ "PE或心力衰竭少见）": {
+  "label": "Check",
+  "canonical": "PE或心力衰竭少见）"
+ },
+ "意识水平下降提示通气不足": {
+  "label": "Check",
+  "canonical": "意识水平下降提示通气不足"
+ },
+ "胸部x光片（如评估肺炎": {
+  "label": "Check",
+  "canonical": "胸部x光片（如评估肺炎"
+ },
+ "胸腔积液": {
+  "label": "Check",
+  "canonical": "胸腔积液"
+ },
+ "气胸": {
+  "label": "Check",
+  "canonical": "气胸"
+ },
+ "心力衰竭或肺不张）": {
+  "label": "Check",
+  "canonical": "心力衰竭或肺不张）"
+ },
+ "心电图（评估心律失常或心肌缺血）": {
+  "label": "Check",
+  "canonical": "心电图（评估心律失常或心肌缺血）"
+ },
+ "动脉血气（确认低氧血症和评估通气）": {
+  "label": "Check",
+  "canonical": "动脉血气（确认低氧血症和评估通气）"
+ },
+ "儿童和青少年的暴力行为": {
+  "label": "Disease",
+  "canonical": "儿童和青少年的暴力行为"
+ },
+ "对幼儿实施无暴力管教": {
+  "label": "Prevent",
+  "canonical": "对幼儿实施无暴力管教"
+ },
+ "限制接触武器": {
+  "label": "Prevent",
+  "canonical": "限制接触武器"
+ },
+ "避免接触暴力影视和游戏": {
+  "label": "Prevent",
+  "canonical": "避免接触暴力影视和游戏"
+ },
+ "为学龄儿童创建并维持安全的学校环境": {
+  "label": "Prevent",
+  "canonical": "为学龄儿童创建并维持安全的学校环境"
+ },
+ "鼓励受害者与父母": {
+  "label": "Prevent",
+  "canonical": "鼓励受害者与父母"
+ },
+ "学校管理人员及医生讨论问题": {
+  "label": "Prevent",
+  "canonical": "学校管理人员及医生讨论问题"
+ },
+ "促进安全": {
+  "label": "Prevent",
+  "canonical": "促进安全"
+ },
+ "稳定且充满关爱的关系": {
+  "label": "Prevent",
+  "canonical": "稳定且充满关爱的关系"
+ },
+ "儿童行为问题概述": {
+  "label": "Disease",
+  "canonical": "儿童行为问题概述"
+ },
+ "身心发育": {
+  "label": "Check",
+  "canonical": "身心发育"
+ },
+ "一般健康": {
+  "label": "Check",
+  "canonical": "一般健康"
+ },
+ "气质": {
+  "label": "Check",
+  "canonical": "气质"
+ },
+ "与父母（或照顾者）的关系": {
+  "label": "Check",
+  "canonical": "与父母（或照顾者）的关系"
+ },
+ "典型的年龄相关行为": {
+  "label": "Check",
+  "canonical": "典型的年龄相关行为"
+ },
+ "对孩子的期望": {
+  "label": "Check",
+  "canonical": "对孩子的期望"
+ },
+ "他们的育儿方式": {
+  "label": "Check",
+  "canonical": "他们的育儿方式"
+ },
+ "父母与子女之间的互动质量差：例如": {
+  "label": "Check",
+  "canonical": "父母与子女之间的互动质量差：例如"
+ },
+ "父母不够关注的孩子可能会有行为问题": {
+  "label": "Check",
+  "canonical": "父母不够关注的孩子可能会有行为问题"
+ },
+ "儿茶酚胺能多形性室性心动过速": {
+  "label": "Disease",
+  "canonical": "儿茶酚胺能多形性室性心动过速"
+ },
+ "运动试验": {
+  "label": "Check",
+  "canonical": "运动试验"
+ },
+ "一级亲属筛查": {
+  "label": "Check",
+  "canonical": "一级亲属筛查"
+ },
+ "全身过敏反应": {
+  "label": "Disease",
+  "canonical": "全身过敏反应"
+ },
+ "有时测量血清类胰蛋白酶水平": {
+  "label": "Check",
+  "canonical": "有时测量血清类胰蛋白酶水平"
+ },
+ "休克": {
+  "label": "Check",
+  "canonical": "休克"
+ },
+ "呼吸道症状（如呼吸困难": {
+  "label": "Check",
+  "canonical": "呼吸道症状（如呼吸困难"
+ },
+ "喘鸣": {
+  "label": "Check",
+  "canonical": "喘鸣"
+ },
+ "哮鸣）": {
+  "label": "Check",
+  "canonical": "哮鸣）"
+ },
+ "有两种或两种以上其他可能的全身过敏反应表现（如血管性水肿": {
+  "label": "Check",
+  "canonical": "有两种或两种以上其他可能的全身过敏反应表现（如血管性水肿"
+ },
+ "胃肠道症状）": {
+  "label": "Check",
+  "canonical": "胃肠道症状）"
+ },
+ "如果卫生保健工作者出现不明原因的过敏症状": {
+  "label": "Check",
+  "canonical": "如果卫生保健工作者出现不明原因的过敏症状"
+ },
+ "考虑乳胶过敏": {
+  "label": "Check",
+  "canonical": "考虑乳胶过敏"
+ },
+ "关节症状患者的评估": {
+  "label": "Disease",
+  "canonical": "关节症状患者的评估"
+ },
+ "畏寒": {
+  "label": "Symptom",
+  "canonical": "畏寒"
+ },
+ "全身不适": {
+  "label": "Symptom",
+  "canonical": "全身不适"
+ },
+ "雷诺现象": {
+  "label": "Symptom",
+  "canonical": "雷诺现象"
+ },
+ "粘膜溃疡": {
+  "label": "Symptom",
+  "canonical": "粘膜溃疡"
+ },
+ "眼睛发红或疼痛": {
+  "label": "Symptom",
+  "canonical": "眼睛发红或疼痛"
+ },
+ "光敏性皮疹": {
+  "label": "Symptom",
+  "canonical": "光敏性皮疹"
+ },
+ "感觉异常": {
+  "label": "Symptom",
+  "canonical": "感觉异常"
+ },
+ "胃肠道症状": {
+  "label": "Symptom",
+  "canonical": "胃肠道症状"
+ },
+ "心肺症状": {
+  "label": "Symptom",
+  "canonical": "心肺症状"
+ },
+ "休息一段时间后试图活动关节时出现的不适": {
+  "label": "Symptom",
+  "canonical": "休息一段时间后试图活动关节时出现的不适"
+ },
+ "见于系统性风湿性疾病": {
+  "label": "Symptom",
+  "canonical": "见于系统性风湿性疾病"
+ },
+ "随着关节炎症的加重": {
+  "label": "Symptom",
+  "canonical": "随着关节炎症的加重"
+ },
+ "僵硬会更严重": {
+  "label": "Symptom",
+  "canonical": "僵硬会更严重"
+ },
+ "持续时间更长": {
+  "label": "Symptom",
+  "canonical": "持续时间更长"
+ },
+ "在腰部": {
+  "label": "Symptom",
+  "canonical": "在腰部"
+ },
+ "晨僵持续>1小时": {
+  "label": "Symptom",
+  "canonical": "晨僵持续>1小时"
+ },
+ "且活动后减轻": {
+  "label": "Symptom",
+  "canonical": "且活动后减轻"
+ },
+ "可能提示脊柱炎": {
+  "label": "Symptom",
+  "canonical": "可能提示脊柱炎"
+ },
+ "髋关节": {
+  "label": "Symptom",
+  "canonical": "髋关节"
+ },
+ "膝关节": {
+  "label": "Symptom",
+  "canonical": "膝关节"
+ },
+ "颈部和背部的关节": {
+  "label": "Symptom",
+  "canonical": "颈部和背部的关节"
+ },
+ "再生障碍性贫血": {
+  "label": "Disease",
+  "canonical": "再生障碍性贫血"
+ },
+ "全血细胞计数及网织红细胞计数": {
+  "label": "Check",
+  "canonical": "全血细胞计数及网织红细胞计数"
+ },
+ "流式细胞术检测阵发性睡眠性血红蛋白尿症 (PNH) 克隆": {
+  "label": "Check",
+  "canonical": "流式细胞术检测阵发性睡眠性血红蛋白尿症 (PNH) 克隆"
+ },
+ "中性粒细胞绝对计数9/L)": {
+  "label": "Check",
+  "canonical": "中性粒细胞绝对计数9/L)"
+ },
+ "网织红细胞绝对计数9/L)": {
+  "label": "Check",
+  "canonical": "网织红细胞绝对计数9/L)"
+ },
+ "血小板计数9/L)": {
+  "label": "Check",
+  "canonical": "血小板计数9/L)"
+ },
+ "创伤后应激障碍": {
+  "label": "Disease",
+  "canonical": "创伤后应激障碍"
+ },
+ "入侵": {
+  "label": "Symptom",
+  "canonical": "入侵"
+ },
+ "避免": {
+  "label": "Symptom",
+  "canonical": "避免"
+ },
+ "认知和情绪的负面改变": {
+  "label": "Symptom",
+  "canonical": "认知和情绪的负面改变"
+ },
+ "觉醒和反应性的改变": {
+  "label": "Symptom",
+  "canonical": "觉醒和反应性的改变"
+ },
+ "反复出现不自主": {
+  "label": "Check",
+  "canonical": "反复出现不自主"
+ },
+ "侵入性的痛苦记忆": {
+  "label": "Check",
+  "canonical": "侵入性的痛苦记忆"
+ },
+ "反复出现的创伤相关的令人痛苦的梦境（如噩梦）": {
+  "label": "Check",
+  "canonical": "反复出现的创伤相关的令人痛苦的梦境（如噩梦）"
+ },
+ "表现或感觉创伤事件仿佛再次发生": {
+  "label": "Check",
+  "canonical": "表现或感觉创伤事件仿佛再次发生"
+ },
+ "包括闪回发作": {
+  "label": "Check",
+  "canonical": "包括闪回发作"
+ },
+ "严重时可能完全丧失对当前环境的感知": {
+  "label": "Check",
+  "canonical": "严重时可能完全丧失对当前环境的感知"
+ },
+ "再次提起创伤事件时心理和生理的极大不适感（如周年或听到和创伤事件接近的声音）": {
+  "label": "Check",
+  "canonical": "再次提起创伤事件时心理和生理的极大不适感（如周年或听到和创伤事件接近的声音）"
+ },
+ "回避与创伤事件相关的想法": {
+  "label": "Check",
+  "canonical": "回避与创伤事件相关的想法"
+ },
+ "感受或回忆": {
+  "label": "Check",
+  "canonical": "感受或回忆"
+ },
+ "回避可能触发创伤记忆的活动": {
+  "label": "Check",
+  "canonical": "回避可能触发创伤记忆的活动"
+ },
+ "场所": {
+  "label": "Check",
+  "canonical": "场所"
+ },
+ "对话或人物": {
+  "label": "Check",
+  "canonical": "对话或人物"
+ },
+ "无法回忆创伤事件的重要部分（分离性失忆）": {
+  "label": "Check",
+  "canonical": "无法回忆创伤事件的重要部分（分离性失忆）"
+ },
+ "持久性和过度的消极信念或关于自己": {
+  "label": "Check",
+  "canonical": "持久性和过度的消极信念或关于自己"
+ },
+ "他人和世界的期望": {
+  "label": "Check",
+  "canonical": "他人和世界的期望"
+ },
+ "关于创伤原因或后果的持续扭曲观念": {
+  "label": "Check",
+  "canonical": "关于创伤原因或后果的持续扭曲观念"
+ },
+ "导致责备自己或他人": {
+  "label": "Check",
+  "canonical": "导致责备自己或他人"
+ },
+ "持续的消极情绪状态（如害怕": {
+  "label": "Check",
+  "canonical": "持续的消极情绪状态（如害怕"
+ },
+ "恐惧": {
+  "label": "Check",
+  "canonical": "恐惧"
+ },
+ "愤怒": {
+  "label": "Check",
+  "canonical": "愤怒"
+ },
+ "内疚": {
+  "label": "Check",
+  "canonical": "内疚"
+ },
+ "羞愧）": {
+  "label": "Check",
+  "canonical": "羞愧）"
+ },
+ "对重要活动的兴趣或参与度显著降低": {
+  "label": "Check",
+  "canonical": "对重要活动的兴趣或参与度显著降低"
+ },
+ "疏离或脱离人群": {
+  "label": "Check",
+  "canonical": "疏离或脱离人群"
+ },
+ "持续无法体验到积极情绪（如快乐": {
+  "label": "Check",
+  "canonical": "持续无法体验到积极情绪（如快乐"
+ },
+ "满足": {
+  "label": "Check",
+  "canonical": "满足"
+ },
+ "爱）": {
+  "label": "Check",
+  "canonical": "爱）"
+ },
+ "睡眠困难": {
+  "label": "Check",
+  "canonical": "睡眠困难"
+ },
+ "易激惹或情绪爆发": {
+  "label": "Check",
+  "canonical": "易激惹或情绪爆发"
+ },
+ "鲁莽或自毁行为": {
+  "label": "Check",
+  "canonical": "鲁莽或自毁行为"
+ },
+ "注意力集中困难": {
+  "label": "Check",
+  "canonical": "注意力集中困难"
+ },
+ "惊吓反应过度": {
+  "label": "Check",
+  "canonical": "惊吓反应过度"
+ },
+ "警觉性增高": {
+  "label": "Check",
+  "canonical": "警觉性增高"
+ },
+ "除非急性细菌性前列腺炎": {
+  "label": "Check",
+  "canonical": "除非急性细菌性前列腺炎"
+ },
+ "进行前列腺按摩": {
+  "label": "Check",
+  "canonical": "进行前列腺按摩"
+ },
+ "通常是排除性诊断": {
+  "label": "Check",
+  "canonical": "通常是排除性诊断"
+ },
+ "前列腺脓肿": {
+  "label": "Disease",
+  "canonical": "前列腺脓肿"
+ },
+ "尿潴留": {
+  "label": "Symptom",
+  "canonical": "尿潴留"
+ },
+ "会阴部压迫感或疼痛": {
+  "label": "Symptom",
+  "canonical": "会阴部压迫感或疼痛"
+ },
+ "前列腺超声": {
+  "label": "Check",
+  "canonical": "前列腺超声"
+ },
+ "膀胱镜": {
+  "label": "Check",
+  "canonical": "膀胱镜"
+ },
+ "化脓性汗腺炎": {
+  "label": "Disease",
+  "canonical": "化脓性汗腺炎"
+ },
+ "I期：脓肿形成": {
+  "label": "Check",
+  "canonical": "I期：脓肿形成"
+ },
+ "单个或多个": {
+  "label": "Check",
+  "canonical": "单个或多个"
+ },
+ "没有窦道或结疤": {
+  "label": "Check",
+  "canonical": "没有窦道或结疤"
+ },
+ "II期：单个或多个": {
+  "label": "Check",
+  "canonical": "II期：单个或多个"
+ },
+ "广泛分离": {
+  "label": "Check",
+  "canonical": "广泛分离"
+ },
+ "脓肿反复发作": {
+  "label": "Check",
+  "canonical": "脓肿反复发作"
+ },
+ "窦道形成或疤痕形成": {
+  "label": "Check",
+  "canonical": "窦道形成或疤痕形成"
+ },
+ "III期：弥漫性或接近弥漫性受累": {
+  "label": "Check",
+  "canonical": "III期：弥漫性或接近弥漫性受累"
+ },
+ "或整个区域多个互连窦道和脓肿": {
+  "label": "Check",
+  "canonical": "或整个区域多个互连窦道和脓肿"
+ },
+ "卡波西肉瘤": {
+  "label": "Disease",
+  "canonical": "卡波西肉瘤"
+ },
+ "影像学检查（胸部或腹部CT）": {
+  "label": "Check",
+  "canonical": "影像学检查（胸部或腹部CT）"
+ },
+ "很少情况下进行内镜检查": {
+  "label": "Check",
+  "canonical": "很少情况下进行内镜检查"
+ },
+ "危重病人的监护和检测": {
+  "label": "Disease",
+  "canonical": "危重病人的监护和检测"
+ },
+ "心包积液及由此导致的心脏压塞会因静脉回流和前负荷减少而降低心输出量": {
+  "label": "Check",
+  "canonical": "心包积液及由此导致的心脏压塞会因静脉回流和前负荷减少而降低心输出量"
+ },
+ "卵巢早衰": {
+  "label": "Disease",
+  "canonical": "卵巢早衰"
+ },
+ "检测卵泡刺激素（FSH）和雌二醇水平": {
+  "label": "Check",
+  "canonical": "检测卵泡刺激素（FSH）和雌二醇水平"
+ },
+ "排除闭经或月经不规则其他原因的检查（包括妊娠试验）": {
+  "label": "Check",
+  "canonical": "排除闭经或月经不规则其他原因的检查（包括妊娠试验）"
+ },
+ "评估相关自身免疫性疾病的检查（甲状腺功能测试": {
+  "label": "Check",
+  "canonical": "评估相关自身免疫性疾病的检查（甲状腺功能测试"
+ },
+ "电解质和肌酐）": {
+  "label": "Check",
+  "canonical": "电解质和肌酐）"
+ },
+ "有时需要进行基因检测": {
+  "label": "Check",
+  "canonical": "有时需要进行基因检测"
+ },
+ "原发性肾上腺皮质功能减退症": {
+  "label": "Disease",
+  "canonical": "原发性肾上腺皮质功能减退症"
+ },
+ "极度乏力（虚弱）": {
+  "label": "Symptom",
+  "canonical": "极度乏力（虚弱）"
+ },
+ "腰部或腿均出现的剧烈疼痛": {
+  "label": "Symptom",
+  "canonical": "腰部或腿均出现的剧烈疼痛"
+ },
+ "周围循环衰竭": {
+  "label": "Symptom",
+  "canonical": "周围循环衰竭"
+ },
+ "急性肾衰竭": {
+  "label": "Symptom",
+  "canonical": "急性肾衰竭"
+ },
+ "氮质血症": {
+  "label": "Symptom",
+  "canonical": "氮质血症"
+ },
+ "电解质水平": {
+  "label": "Check",
+  "canonical": "电解质水平"
+ },
+ "血皮质醇": {
+  "label": "Check",
+  "canonical": "血皮质醇"
+ },
+ "血浆促肾上腺皮质激素（ACTH）": {
+  "label": "Check",
+  "canonical": "血浆促肾上腺皮质激素（ACTH）"
+ },
+ "有时进行ACTH兴奋试验": {
+  "label": "Check",
+  "canonical": "有时进行ACTH兴奋试验"
+ },
+ "肾上腺钙化": {
+  "label": "Check",
+  "canonical": "肾上腺钙化"
+ },
+ "出血": {
+  "label": "Check",
+  "canonical": "出血"
+ },
+ "萎缩": {
+  "label": "Check",
+  "canonical": "萎缩"
+ },
+ "支气管肺癌": {
+  "label": "Check",
+  "canonical": "支气管肺癌"
+ },
+ "摄入重金属（如铁": {
+  "label": "Check",
+  "canonical": "摄入重金属（如铁"
+ },
+ "银）": {
+  "label": "Check",
+  "canonical": "银）"
+ },
+ "慢性皮肤病": {
+  "label": "Check",
+  "canonical": "慢性皮肤病"
+ },
+ "珀茨-杰格斯综合征": {
+  "label": "Check",
+  "canonical": "珀茨-杰格斯综合征"
+ },
+ "其特征是颊黏膜和直肠黏膜色素沉着": {
+  "label": "Check",
+  "canonical": "其特征是颊黏膜和直肠黏膜色素沉着"
+ },
+ "原发性醛固酮增多症": {
+  "label": "Disease",
+  "canonical": "原发性醛固酮增多症"
+ },
+ "血醛固酮": {
+  "label": "Check",
+  "canonical": "血醛固酮"
+ },
+ "血浆肾素活性（PRA）": {
+  "label": "Check",
+  "canonical": "血浆肾素活性（PRA）"
+ },
+ "肾上腺影像学检查": {
+  "label": "Check",
+  "canonical": "肾上腺影像学检查"
+ },
+ "双侧肾上腺静脉插管（测定皮质醇和醛固酮水平）": {
+  "label": "Check",
+  "canonical": "双侧肾上腺静脉插管（测定皮质醇和醛固酮水平）"
+ },
+ "变应性支气管肺曲菌病": {
+  "label": "Disease",
+  "canonical": "变应性支气管肺曲菌病"
+ },
+ "哮喘或囊性纤维化病史": {
+  "label": "Check",
+  "canonical": "哮喘或囊性纤维化病史"
+ },
+ "胸片或高分辨CT": {
+  "label": "Check",
+  "canonical": "胸片或高分辨CT"
+ },
+ "Aspergillus（曲霉菌）皮肤点刺试验": {
+  "label": "Check",
+  "canonical": "Aspergillus（曲霉菌）皮肤点刺试验"
+ },
+ "血清Aspergillus（曲霉菌）沉淀素": {
+  "label": "Check",
+  "canonical": "血清Aspergillus（曲霉菌）沉淀素"
+ },
+ "痰培养Aspergillus（曲霉菌）属（或其他罕见真菌）阳性": {
+  "label": "Check",
+  "canonical": "痰培养Aspergillus（曲霉菌）属（或其他罕见真菌）阳性"
+ },
+ "血清IgE水平": {
+  "label": "Check",
+  "canonical": "血清IgE水平"
+ },
+ "血嗜酸性粒细胞计数": {
+  "label": "Check",
+  "canonical": "血嗜酸性粒细胞计数"
+ },
+ "哮喘或囊性纤维化": {
+  "label": "Check",
+  "canonical": "哮喘或囊性纤维化"
+ },
+ "血清IgE升高（>1000ng/mL或 > 417 IU/mL）*": {
+  "label": "Check",
+  "canonical": "血清IgE升高（>1000ng/mL或 > 417 IU/mL）*"
+ },
+ "符合过敏性支气管肺曲霉病的放射影像学肺部混浊": {
+  "label": "Check",
+  "canonical": "符合过敏性支气管肺曲霉病的放射影像学肺部混浊"
+ },
+ "口周皮炎": {
+  "label": "Disease",
+  "canonical": "口周皮炎"
+ },
+ "呼吸性碱中毒": {
+  "label": "Disease",
+  "canonical": "呼吸性碱中毒"
+ },
+ "动脉血气（ABG）及血电解质测量": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）及血电解质测量"
+ },
+ "如存在缺氧": {
+  "label": "Check",
+  "canonical": "如存在缺氧"
+ },
+ "应积极寻找原因": {
+  "label": "Check",
+  "canonical": "应积极寻找原因"
+ },
+ "呼吸性酸中毒": {
+  "label": "Disease",
+  "canonical": "呼吸性酸中毒"
+ },
+ "动脉血气（ABG）和血清电解质测定": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）和血清电解质测定"
+ },
+ "病因诊断(通常为临床诊断)": {
+  "label": "Check",
+  "canonical": "病因诊断(通常为临床诊断)"
+ },
+ "确诊性肺功能检查": {
+  "label": "Check",
+  "canonical": "确诊性肺功能检查"
+ },
+ "有时需要其他检查": {
+  "label": "Check",
+  "canonical": "有时需要其他检查"
+ },
+ "一氧化碳弥散功能测定（DLCO）": {
+  "label": "Check",
+  "canonical": "一氧化碳弥散功能测定（DLCO）"
+ },
+ "胸部X光检查": {
+  "label": "Check",
+  "canonical": "胸部X光检查"
+ },
+ "过敏试验": {
+  "label": "Check",
+  "canonical": "过敏试验"
+ },
+ "呼出气一氧化氮分数（FeNO）": {
+  "label": "Check",
+  "canonical": "呼出气一氧化氮分数（FeNO）"
+ },
+ "有时呼气峰流速(PEF)测定": {
+  "label": "Check",
+  "canonical": "有时呼气峰流速(PEF)测定"
+ },
+ "FeNO": {
+  "label": "Check",
+  "canonical": "FeNO"
+ },
+ "嗅觉缺失症": {
+  "label": "Disease",
+  "canonical": "嗅觉缺失症"
+ },
+ "头部外伤": {
+  "label": "Check",
+  "canonical": "头部外伤"
+ },
+ "神经系统症状或征象": {
+  "label": "Check",
+  "canonical": "神经系统症状或征象"
+ },
+ "突然发病": {
+  "label": "Check",
+  "canonical": "突然发病"
+ },
+ "已知暴露史或未接种COVID-19疫苗": {
+  "label": "Check",
+  "canonical": "已知暴露史或未接种COVID-19疫苗"
+ },
+ "嗜铬细胞瘤": {
+  "label": "Disease",
+  "canonical": "嗜铬细胞瘤"
+ },
+ "发汗": {
+  "label": "Symptom",
+  "canonical": "发汗"
+ },
+ "体位性低血压": {
+  "label": "Symptom",
+  "canonical": "体位性低血压"
+ },
+ "呼吸急促": {
+  "label": "Symptom",
+  "canonical": "呼吸急促"
+ },
+ "皮肤湿冷": {
+  "label": "Symptom",
+  "canonical": "皮肤湿冷"
+ },
+ "剧烈头痛": {
+  "label": "Symptom",
+  "canonical": "剧烈头痛"
+ },
+ "恶心和呕吐": {
+  "label": "Symptom",
+  "canonical": "恶心和呕吐"
+ },
+ "濒死感": {
+  "label": "Symptom",
+  "canonical": "濒死感"
+ },
+ "血/尿游离间甲肾上腺素": {
+  "label": "Check",
+  "canonical": "血/尿游离间甲肾上腺素"
+ },
+ "儿茶酚胺筛查阳性": {
+  "label": "Check",
+  "canonical": "儿茶酚胺筛查阳性"
+ },
+ "则行胸腹部CT/MRI": {
+  "label": "Check",
+  "canonical": "则行胸腹部CT/MRI"
+ },
+ "利用68Ga-DOTATATE PET扫描进行核成像": {
+  "label": "Check",
+  "canonical": "利用68Ga-DOTATATE PET扫描进行核成像"
+ },
+ "甲氧基肾上腺素（甲氧基肾上腺素和去甲氧基肾上腺素）": {
+  "label": "Check",
+  "canonical": "甲氧基肾上腺素（甲氧基肾上腺素和去甲氧基肾上腺素）"
+ },
+ "香草扁桃酸 (VMA) 是 肾上腺素 和 去甲肾上腺素 的另一种代谢产物": {
+  "label": "Check",
+  "canonical": "香草扁桃酸 (VMA) 是 肾上腺素 和 去甲肾上腺素 的另一种代谢产物"
+ },
+ "高香草酸 (HVA) 是 多巴胺 的代谢产物": {
+  "label": "Check",
+  "canonical": "高香草酸 (HVA) 是 多巴胺 的代谢产物"
+ },
+ "3-甲氧基酪胺": {
+  "label": "Check",
+  "canonical": "3-甲氧基酪胺"
+ },
+ "是多巴胺的另一种代谢产物": {
+  "label": "Check",
+  "canonical": "是多巴胺的另一种代谢产物"
+ },
+ "游离肾上腺素和去甲肾上腺素 <100 mcg（< 582 nmol）": {
+  "label": "Check",
+  "canonical": "游离肾上腺素和去甲肾上腺素 <100 mcg（< 582 nmol）"
+ },
+ "VMA<10mg（<50微摩尔）": {
+  "label": "Check",
+  "canonical": "VMA<10mg（<50微摩尔）"
+ },
+ "现在很少使用": {
+  "label": "Check",
+  "canonical": "现在很少使用"
+ },
+ "HVA < 15毫克（< 82.4微摩尔）": {
+  "label": "Check",
+  "canonical": "HVA < 15毫克（< 82.4微摩尔）"
+ },
+ "主要用于检测儿童神经母细胞瘤": {
+  "label": "Check",
+  "canonical": "主要用于检测儿童神经母细胞瘤"
+ },
+ "其他疾病（例如": {
+  "label": "Check",
+  "canonical": "其他疾病（例如"
+ },
+ "神经母细胞瘤": {
+  "label": "Check",
+  "canonical": "神经母细胞瘤"
+ },
+ "昏迷": {
+  "label": "Check",
+  "canonical": "昏迷"
+ },
+ "睡眠呼吸暂停）": {
+  "label": "Check",
+  "canonical": "睡眠呼吸暂停）"
+ },
+ "极度应激状态": {
+  "label": "Check",
+  "canonical": "极度应激状态"
+ },
+ "使用某些非法或娱乐性药物的患者": {
+  "label": "Check",
+  "canonical": "使用某些非法或娱乐性药物的患者"
+ },
+ "摄入含有大量VMA的食物（例如巧克力": {
+  "label": "Check",
+  "canonical": "摄入含有大量VMA的食物（例如巧克力"
+ },
+ "咖啡": {
+  "label": "Check",
+  "canonical": "咖啡"
+ },
+ "茶": {
+  "label": "Check",
+  "canonical": "茶"
+ },
+ "香蕉": {
+  "label": "Check",
+  "canonical": "香蕉"
+ },
+ "含香草成分的食品）": {
+  "label": "Check",
+  "canonical": "含香草成分的食品）"
+ },
+ "使用组胺或酪胺的激发试验是危险的并且没有必要": {
+  "label": "Check",
+  "canonical": "使用组胺或酪胺的激发试验是危险的并且没有必要"
+ },
+ "场所恐惧症": {
+  "label": "Disease",
+  "canonical": "场所恐惧症"
+ },
+ "使用公共交通": {
+  "label": "Check",
+  "canonical": "使用公共交通"
+ },
+ "置身于开放空间（如停车场": {
+  "label": "Check",
+  "canonical": "置身于开放空间（如停车场"
+ },
+ "商场）": {
+  "label": "Check",
+  "canonical": "商场）"
+ },
+ "置身于一个封闭空间（如商店": {
+  "label": "Check",
+  "canonical": "置身于一个封闭空间（如商店"
+ },
+ "剧院）": {
+  "label": "Check",
+  "canonical": "剧院）"
+ },
+ "排队或在人群中": {
+  "label": "Check",
+  "canonical": "排队或在人群中"
+ },
+ "同样的场所几乎总是引起恐惧或焦虑": {
+  "label": "Check",
+  "canonical": "同样的场所几乎总是引起恐惧或焦虑"
+ },
+ "患者主动回避的场所和/或需要陪伴": {
+  "label": "Check",
+  "canonical": "患者主动回避的场所和/或需要陪伴"
+ },
+ "恐惧或焦虑与实际威胁不符（考虑到社会文化规范）": {
+  "label": "Check",
+  "canonical": "恐惧或焦虑与实际威胁不符（考虑到社会文化规范）"
+ },
+ "焦虑和/或回避造成显著的痛苦和/或显著损害社会或职业功能": {
+  "label": "Check",
+  "canonical": "焦虑和/或回避造成显著的痛苦和/或显著损害社会或职业功能"
+ },
+ "基底细胞癌": {
+  "label": "Disease",
+  "canonical": "基底细胞癌"
+ },
+ "混合型：此型包含不止一种亚型的组织病理学特征": {
+  "label": "Symptom",
+  "canonical": "混合型：此型包含不止一种亚型的组织病理学特征"
+ },
+ "活检和组织病理学检查": {
+  "label": "Check",
+  "canonical": "活检和组织病理学检查"
+ },
+ "外伤患者的诊治": {
+  "label": "Disease",
+  "canonical": "外伤患者的诊治"
+ },
+ "二次检查：患者相对稳定后进行从头到脚的体检": {
+  "label": "Check",
+  "canonical": "二次检查：患者相对稳定后进行从头到脚的体检"
+ },
+ "选择性使用 X 线片": {
+  "label": "Check",
+  "canonical": "选择性使用 X 线片"
+ },
+ "CT 和其他影像学检查": {
+  "label": "Check",
+  "canonical": "CT 和其他影像学检查"
+ },
+ "胸腰椎触诊": {
+  "label": "Check",
+  "canonical": "胸腰椎触诊"
+ },
+ "背部检查": {
+  "label": "Check",
+  "canonical": "背部检查"
+ },
+ "Allergies（过敏史）": {
+  "label": "Check",
+  "canonical": "Allergies（过敏史）"
+ },
+ "Medications（药物应用史）": {
+  "label": "Check",
+  "canonical": "Medications（药物应用史）"
+ },
+ "Past medical history（既往史）": {
+  "label": "Check",
+  "canonical": "Past medical history（既往史）"
+ },
+ "Last meal（最近一次食物史）": {
+  "label": "Check",
+  "canonical": "Last meal（最近一次食物史）"
+ },
+ "Events of the injury（外伤事件经过）": {
+  "label": "Check",
+  "canonical": "Events of the injury（外伤事件经过）"
+ },
+ "全血细胞计数以建立基线": {
+  "label": "Check",
+  "canonical": "全血细胞计数以建立基线"
+ },
+ "连续检测血红蛋白水平以评估出血": {
+  "label": "Check",
+  "canonical": "连续检测血红蛋白水平以评估出血"
+ },
+ "血气测定氧气分压": {
+  "label": "Check",
+  "canonical": "血气测定氧气分压"
+ },
+ "二氧化碳分压和碱缺乏": {
+  "label": "Check",
+  "canonical": "二氧化碳分压和碱缺乏"
+ },
+ "尿潜血": {
+  "label": "Check",
+  "canonical": "尿潜血"
+ },
+ "血糖检测排除低血糖": {
+  "label": "Check",
+  "canonical": "血糖检测排除低血糖"
+ },
+ "定血型和交叉配型": {
+  "label": "Check",
+  "canonical": "定血型和交叉配型"
+ },
+ "为可能的输血做准备": {
+  "label": "Check",
+  "canonical": "为可能的输血做准备"
+ },
+ "临床标准": {
+  "label": "Check",
+  "canonical": "临床标准"
+ },
+ "盆腔超声检查": {
+  "label": "Check",
+  "canonical": "盆腔超声检查"
+ },
+ "稀发排卵和/或无排卵": {
+  "label": "Check",
+  "canonical": "稀发排卵和/或无排卵"
+ },
+ "雄激素过多症的临床和/或生化证据": {
+  "label": "Check",
+  "canonical": "雄激素过多症的临床和/或生化证据"
+ },
+ "清晨血清17-羟孕酮检测以排除肾上腺源性高雄激素血症": {
+  "label": "Check",
+  "canonical": "清晨血清17-羟孕酮检测以排除肾上腺源性高雄激素血症"
+ },
+ "DHEAS": {
+  "label": "Check",
+  "canonical": "DHEAS"
+ },
+ "高水平（>800 mcg/dL）提示肾上腺雄激素分泌肿瘤": {
+  "label": "Check",
+  "canonical": "高水平（>800 mcg/dL）提示肾上腺雄激素分泌肿瘤"
+ },
+ "异常子宫出血模式（与年龄或妇科年龄[年龄减去初潮年龄]不符": {
+  "label": "Check",
+  "canonical": "异常子宫出血模式（与年龄或妇科年龄[年龄减去初潮年龄]不符"
+ },
+ "或症状持续1至2年）": {
+  "label": "Check",
+  "canonical": "或症状持续1至2年）"
+ },
+ "多系统萎缩": {
+  "label": "Disease",
+  "canonical": "多系统萎缩"
+ },
+ "帕金森综合征": {
+  "label": "Symptom",
+  "canonical": "帕金森综合征"
+ },
+ "对左旋多巴部分或无反应": {
+  "label": "Symptom",
+  "canonical": "对左旋多巴部分或无反应"
+ },
+ "小脑性共济失调": {
+  "label": "Symptom",
+  "canonical": "小脑性共济失调"
+ },
+ "自主神经功能障碍的症状": {
+  "label": "Symptom",
+  "canonical": "自主神经功能障碍的症状"
+ },
+ "头颅和可能包括脊髓的MRI": {
+  "label": "Check",
+  "canonical": "头颅和可能包括脊髓的MRI"
+ },
+ "自主神经测试": {
+  "label": "Check",
+  "canonical": "自主神经测试"
+ },
+ "MRI显示中脑": {
+  "label": "Check",
+  "canonical": "MRI显示中脑"
+ },
+ "脑桥或小脑的特征性改变": {
+  "label": "Check",
+  "canonical": "脑桥或小脑的特征性改变"
+ },
+ "MIBG（I-间碘苄胍）扫描显示心脏神经支配完整（因为多系统萎缩的病变位于节前）": {
+  "label": "Check",
+  "canonical": "MIBG（I-间碘苄胍）扫描显示心脏神经支配完整（因为多系统萎缩的病变位于节前）"
+ },
+ "自主神经测试显示广泛的自主神经功能衰竭": {
+  "label": "Check",
+  "canonical": "自主神经测试显示广泛的自主神经功能衰竭"
+ },
+ "组织或液体的生物标志物检测与多系统萎缩一致": {
+  "label": "Check",
+  "canonical": "组织或液体的生物标志物检测与多系统萎缩一致"
+ },
+ "婴儿型肉毒中毒": {
+  "label": "Disease",
+  "canonical": "婴儿型肉毒中毒"
+ },
+ "大便化验": {
+  "label": "Check",
+  "canonical": "大便化验"
+ },
+ "宫颈机能不全": {
+  "label": "Disease",
+  "canonical": "宫颈机能不全"
+ },
+ "宫颈缩短至≤2.5cm": {
+  "label": "Check",
+  "canonical": "宫颈缩短至≤2.5cm"
+ },
+ "且有宫颈机能不全病史": {
+  "label": "Check",
+  "canonical": "且有宫颈机能不全病史"
+ },
+ "宫颈扩张": {
+  "label": "Check",
+  "canonical": "宫颈扩张"
+ },
+ "胎膜进入宫颈管": {
+  "label": "Check",
+  "canonical": "胎膜进入宫颈管"
+ },
+ "对有鼻咽症状的患者的评估": {
+  "label": "Disease",
+  "canonical": "对有鼻咽症状的患者的评估"
+ },
+ "口腔和喉咙疼痛": {
+  "label": "Check",
+  "canonical": "口腔和喉咙疼痛"
+ },
+ "口腔和咽喉溃疡": {
+  "label": "Check",
+  "canonical": "口腔和咽喉溃疡"
+ },
+ "吞咽或说话困难": {
+  "label": "Check",
+  "canonical": "吞咽或说话困难"
+ },
+ "鼻塞（注意存在和持续时间）": {
+  "label": "Check",
+  "canonical": "鼻塞（注意存在和持续时间）"
+ },
+ "鼻腔分泌物（前鼻或后鼻/鼻后滴漏）": {
+  "label": "Check",
+  "canonical": "鼻腔分泌物（前鼻或后鼻/鼻后滴漏）"
+ },
+ "嗅觉或味觉丧失": {
+  "label": "Check",
+  "canonical": "嗅觉或味觉丧失"
+ },
+ "鼻出血": {
+  "label": "Check",
+  "canonical": "鼻出血"
+ },
+ "寻常型痤疮": {
+  "label": "Disease",
+  "canonical": "寻常型痤疮"
+ },
+ "评估诱发因素（如激素水平": {
+  "label": "Check",
+  "canonical": "评估诱发因素（如激素水平"
+ },
+ "物理机械因素或药物相关等）": {
+  "label": "Check",
+  "canonical": "物理机械因素或药物相关等）"
+ },
+ "明确严重程度分级（轻度": {
+  "label": "Check",
+  "canonical": "明确严重程度分级（轻度"
+ },
+ "中度": {
+  "label": "Check",
+  "canonical": "中度"
+ },
+ "重度）": {
+  "label": "Check",
+  "canonical": "重度）"
+ },
+ "评估心理社会影响": {
+  "label": "Check",
+  "canonical": "评估心理社会影响"
+ },
+ "FENa比率>2%通常提示急性肾小管坏死": {
+  "label": "Check",
+  "canonical": "FENa比率>2%通常提示急性肾小管坏死"
+ },
+ "FENa比率 50%通常提示急性肾小管坏死": {
+  "label": "Check",
+  "canonical": "FENa比率 50%通常提示急性肾小管坏死"
+ },
+ "FEUrea比率< 35% 通常表示肾前状态": {
+  "label": "Check",
+  "canonical": "FEUrea比率< 35% 通常表示肾前状态"
+ },
+ "FEUrea比率介于35%至50%之间": {
+  "label": "Check",
+  "canonical": "FEUrea比率介于35%至50%之间"
+ },
+ "可能符合急性肾小管坏死或肾前性状态": {
+  "label": "Check",
+  "canonical": "可能符合急性肾小管坏死或肾前性状态"
+ },
+ "巨幼细胞性贫血": {
+  "label": "Disease",
+  "canonical": "巨幼细胞性贫血"
+ },
+ "红细胞指数": {
+  "label": "Check",
+  "canonical": "红细胞指数"
+ },
+ "网织红细胞计数和外周血涂片": {
+  "label": "Check",
+  "canonical": "网织红细胞计数和外周血涂片"
+ },
+ "维生素B12 和叶酸水平": {
+  "label": "Check",
+  "canonical": "维生素B12 和叶酸水平"
+ },
+ "平衡异常感和眩晕": {
+  "label": "Disease",
+  "canonical": "平衡异常感和眩晕"
+ },
+ "发病初期的严重程度": {
+  "label": "Check",
+  "canonical": "发病初期的严重程度"
+ },
+ "后续发病的严重程度和特点": {
+  "label": "Check",
+  "canonical": "后续发病的严重程度和特点"
+ },
+ "症状持续性或发作性": {
+  "label": "Check",
+  "canonical": "症状持续性或发作性"
+ },
+ "如果是发作性发病": {
+  "label": "Check",
+  "canonical": "如果是发作性发病"
+ },
+ "发作频率和持续时间": {
+  "label": "Check",
+  "canonical": "发作频率和持续时间"
+ },
+ "诱发和缓解因素（如": {
+  "label": "Check",
+  "canonical": "诱发和缓解因素（如"
+ },
+ "由头部/身体姿势改变引起）": {
+  "label": "Check",
+  "canonical": "由头部/身体姿势改变引起）"
+ },
+ "相关耳部症状（如": {
+  "label": "Check",
+  "canonical": "相关耳部症状（如"
+ },
+ "耳闷": {
+  "label": "Check",
+  "canonical": "耳闷"
+ },
+ "耳鸣）": {
+  "label": "Check",
+  "canonical": "耳鸣）"
+ },
+ "严重程度及相关功能障碍": {
+  "label": "Check",
+  "canonical": "严重程度及相关功能障碍"
+ },
+ "头": {
+  "label": "Check",
+  "canonical": "头"
+ },
+ "颈部疼痛": {
+  "label": "Check",
+  "canonical": "颈部疼痛"
+ },
+ "共济失调": {
+  "label": "Check",
+  "canonical": "共济失调"
+ },
+ "局部神经功能损害": {
+  "label": "Check",
+  "canonical": "局部神经功能损害"
+ },
+ "严重的": {
+  "label": "Check",
+  "canonical": "严重的"
+ },
+ "持续的症状> 1小时": {
+  "label": "Check",
+  "canonical": "持续的症状> 1小时"
+ },
+ "中央性：很少有耳部症状": {
+  "label": "Check",
+  "canonical": "中央性：很少有耳部症状"
+ },
+ "但是步态和平衡障碍很常见。眼震无固视抑制现象": {
+  "label": "Check",
+  "canonical": "但是步态和平衡障碍很常见。眼震无固视抑制现象"
+ },
+ "广泛性焦虑障碍": {
+  "label": "Disease",
+  "canonical": "广泛性焦虑障碍"
+ },
+ "坐立不安或处于边缘状态的惴惴不安感": {
+  "label": "Check",
+  "canonical": "坐立不安或处于边缘状态的惴惴不安感"
+ },
+ "易疲劳": {
+  "label": "Check",
+  "canonical": "易疲劳"
+ },
+ "肌紧张": {
+  "label": "Check",
+  "canonical": "肌紧张"
+ },
+ "睡眠紊乱": {
+  "label": "Check",
+  "canonical": "睡眠紊乱"
+ },
+ "异常子宫出血": {
+  "label": "Disease",
+  "canonical": "异常子宫出血"
+ },
+ "月经频率增加（月经间隔": {
+  "label": "Symptom",
+  "canonical": "月经频率增加（月经间隔"
+ },
+ "月经周期不规则（周期频率变化 ≥ 8～10 天）": {
+  "label": "Symptom",
+  "canonical": "月经周期不规则（周期频率变化 ≥ 8～10 天）"
+ },
+ "长期出血（> 8天）": {
+  "label": "Symptom",
+  "canonical": "长期出血（> 8天）"
+ },
+ "月经期间出血量增加（> 80 mL [或患者报告的出血量]）（月经量过多）": {
+  "label": "Symptom",
+  "canonical": "月经期间出血量增加（> 80 mL [或患者报告的出血量]）（月经量过多）"
+ },
+ "激素血液检测": {
+  "label": "Check",
+  "canonical": "激素血液检测"
+ },
+ "贫血血液检查": {
+  "label": "Check",
+  "canonical": "贫血血液检查"
+ },
+ "会进行血液检查以排查出血性疾病": {
+  "label": "Check",
+  "canonical": "会进行血液检查以排查出血性疾病"
+ },
+ "盆腔影像学研究": {
+  "label": "Check",
+  "canonical": "盆腔影像学研究"
+ },
+ "通常为经阴道超声检查": {
+  "label": "Check",
+  "canonical": "通常为经阴道超声检查"
+ },
+ "有时需进行相关操作（如内膜取样或宫腔镜检查）": {
+  "label": "Check",
+  "canonical": "有时需进行相关操作（如内膜取样或宫腔镜检查）"
+ },
+ "若怀疑多内分泌代谢性卵巢综合征": {
+  "label": "Check",
+  "canonical": "若怀疑多内分泌代谢性卵巢综合征"
+ },
+ "应检测睾酮和硫酸脱氢表雄酮（DHEAS）水平": {
+  "label": "Check",
+  "canonical": "应检测睾酮和硫酸脱氢表雄酮（DHEAS）水平"
+ },
+ "若疑似多内分泌代谢性卵巢综合征": {
+  "label": "Check",
+  "canonical": "若疑似多内分泌代谢性卵巢综合征"
+ },
+ "应检测血清血糖和血脂水平": {
+  "label": "Check",
+  "canonical": "应检测血清血糖和血脂水平"
+ },
+ "血压及体重指数": {
+  "label": "Check",
+  "canonical": "血压及体重指数"
+ },
+ "如果可能存在原发性卵巢功能不全": {
+  "label": "Check",
+  "canonical": "如果可能存在原发性卵巢功能不全"
+ },
+ "则测卵泡刺激素和雌二醇水平": {
+  "label": "Check",
+  "canonical": "则测卵泡刺激素和雌二醇水平"
+ },
+ "如果怀疑患有盆腔炎或宫颈炎": {
+  "label": "Check",
+  "canonical": "如果怀疑患有盆腔炎或宫颈炎"
+ },
+ "则检测淋病奈瑟菌和衣原体菌种": {
+  "label": "Check",
+  "canonical": "则检测淋病奈瑟菌和衣原体菌种"
+ },
+ "根据出血模式": {
+  "label": "Check",
+  "canonical": "根据出血模式"
+ },
+ "其他症状或盆腔检查结果怀疑存在结构性病变": {
+  "label": "Check",
+  "canonical": "其他症状或盆腔检查结果怀疑存在结构性病变"
+ },
+ "盆腔检查不足": {
+  "label": "Check",
+  "canonical": "盆腔检查不足"
+ },
+ "绝经前女性 ≥45岁": {
+  "label": "Check",
+  "canonical": "绝经前女性 ≥45岁"
+ },
+ "绝经后妇女": {
+  "label": "Check",
+  "canonical": "绝经后妇女"
+ },
+ "即使使用经验性激素治疗后": {
+  "label": "Check",
+  "canonical": "即使使用经验性激素治疗后"
+ },
+ "出血仍持续": {
+  "label": "Check",
+  "canonical": "出血仍持续"
+ },
+ "月经期间：2 至 4 毫米": {
+  "label": "Check",
+  "canonical": "月经期间：2 至 4 毫米"
+ },
+ "早期增殖期（周期第 6 至 14 天）：5 至 7 毫米": {
+  "label": "Check",
+  "canonical": "早期增殖期（周期第 6 至 14 天）：5 至 7 毫米"
+ },
+ "晚期增殖期：≤ 11 mm": {
+  "label": "Check",
+  "canonical": "晚期增殖期：≤ 11 mm"
+ },
+ "分泌期：7 至 16 毫米": {
+  "label": "Check",
+  "canonical": "分泌期：7 至 16 毫米"
+ },
+ "心脏听诊": {
+  "label": "Disease",
+  "canonical": "心脏听诊"
+ },
+ "先天性二叶式主动脉瓣伴或不伴室间隔缺损": {
+  "label": "Check",
+  "canonical": "先天性二叶式主动脉瓣伴或不伴室间隔缺损"
+ },
+ "获得性或先天性瓣膜异常": {
+  "label": "Check",
+  "canonical": "获得性或先天性瓣膜异常"
+ },
+ "瓣环的扩张（例如 肺动脉高压": {
+  "label": "Check",
+  "canonical": "瓣环的扩张（例如 肺动脉高压"
+ },
+ "马方综合征）": {
+  "label": "Check",
+  "canonical": "马方综合征）"
+ },
+ "法洛四联症": {
+  "label": "Check",
+  "canonical": "法洛四联症"
+ },
+ "心脏病患者简介": {
+  "label": "Disease",
+  "canonical": "心脏病患者简介"
+ },
+ "心脏结节病": {
+  "label": "Disease",
+  "canonical": "心脏结节病"
+ },
+ "临床怀疑": {
+  "label": "Check",
+  "canonical": "临床怀疑"
+ },
+ "系统性结节病影响的非心脏组织活检": {
+  "label": "Check",
+  "canonical": "系统性结节病影响的非心脏组织活检"
+ },
+ "罕见情况下进行心脏活检": {
+  "label": "Check",
+  "canonical": "罕见情况下进行心脏活检"
+ },
+ "糖皮质激素反应性心肌病或心脏传导阻滞": {
+  "label": "Check",
+  "canonical": "糖皮质激素反应性心肌病或心脏传导阻滞"
+ },
+ "不明原因的左心室射血分数降低<40%": {
+  "label": "Check",
+  "canonical": "不明原因的左心室射血分数降低<40%"
+ },
+ "不明原因的自发性或诱发性室性心动过速": {
+  "label": "Check",
+  "canonical": "不明原因的自发性或诱发性室性心动过速"
+ },
+ "莫氏II型二度房室传导阻滞或三度房室传导阻滞": {
+  "label": "Check",
+  "canonical": "莫氏II型二度房室传导阻滞或三度房室传导阻滞"
+ },
+ "心脏 PET 扫描显示片状摄取": {
+  "label": "Check",
+  "canonical": "心脏 PET 扫描显示片状摄取"
+ },
+ "心脏 MRI 显示晚期钆增强": {
+  "label": "Check",
+  "canonical": "心脏 MRI 显示晚期钆增强"
+ },
+ "核扫描显示镓摄取阳性": {
+  "label": "Check",
+  "canonical": "核扫描显示镓摄取阳性"
+ },
+ "心血管检查": {
+  "label": "Disease",
+  "canonical": "心血管检查"
+ },
+ "心率和心律": {
+  "label": "Symptom",
+  "canonical": "心率和心律"
+ },
+ "呼吸频率": {
+  "label": "Symptom",
+  "canonical": "呼吸频率"
+ },
+ "体温": {
+  "label": "Symptom",
+  "canonical": "体温"
+ },
+ "外周血氧饱和度 (SpO2)": {
+  "label": "Symptom",
+  "canonical": "外周血氧饱和度 (SpO2)"
+ },
+ "坐在椅子上（不要在检查台上）超过5分钟": {
+  "label": "Symptom",
+  "canonical": "坐在椅子上（不要在检查台上）超过5分钟"
+ },
+ "双脚着地": {
+  "label": "Symptom",
+  "canonical": "双脚着地"
+ },
+ "背部支撑": {
+  "label": "Symptom",
+  "canonical": "背部支撑"
+ },
+ "将肢体支撑在心脏水平位置": {
+  "label": "Symptom",
+  "canonical": "将肢体支撑在心脏水平位置"
+ },
+ "且不覆盖袖带放置区域": {
+  "label": "Symptom",
+  "canonical": "且不覆盖袖带放置区域"
+ },
+ "在测量前至少 30 分钟": {
+  "label": "Symptom",
+  "canonical": "在测量前至少 30 分钟"
+ },
+ "停止运动": {
+  "label": "Symptom",
+  "canonical": "停止运动"
+ },
+ "饮用咖啡因或使用烟草": {
+  "label": "Symptom",
+  "canonical": "饮用咖啡因或使用烟草"
+ },
+ "心脏压塞（常见）": {
+  "label": "Symptom",
+  "canonical": "心脏压塞（常见）"
+ },
+ "缩窄性心包炎": {
+  "label": "Symptom",
+  "canonical": "缩窄性心包炎"
+ },
+ "限制型心肌病": {
+  "label": "Symptom",
+  "canonical": "限制型心肌病"
+ },
+ "慢性阻塞性肺病（偶尔）": {
+  "label": "Symptom",
+  "canonical": "慢性阻塞性肺病（偶尔）"
+ },
+ "严重哮喘": {
+  "label": "Symptom",
+  "canonical": "严重哮喘"
+ },
+ "严重肺栓塞": {
+  "label": "Symptom",
+  "canonical": "严重肺栓塞"
+ },
+ "低血容量休克（罕见）": {
+  "label": "Symptom",
+  "canonical": "低血容量休克（罕见）"
+ },
+ "左心室收缩功能障碍（伴有整体或局部室壁运动异常）": {
+  "label": "Check",
+  "canonical": "左心室收缩功能障碍（伴有整体或局部室壁运动异常）"
+ },
+ "左心室局部室壁运动异常（收缩功能降低或正常）": {
+  "label": "Check",
+  "canonical": "左心室局部室壁运动异常（收缩功能降低或正常）"
+ },
+ "左心充盈压升高（左心房扩大）": {
+  "label": "Check",
+  "canonical": "左心充盈压升高（左心房扩大）"
+ },
+ "瓣膜异常": {
+  "label": "Check",
+  "canonical": "瓣膜异常"
+ },
+ "肺水肿（肺野中的垂直 B 线）": {
+  "label": "Check",
+  "canonical": "肺水肿（肺野中的垂直 B 线）"
+ },
+ "全身静脉充血（下腔静脉扩张）": {
+  "label": "Check",
+  "canonical": "全身静脉充血（下腔静脉扩张）"
+ },
+ "心包积液和心脏填塞": {
+  "label": "Check",
+  "canonical": "心包积液和心脏填塞"
+ },
+ "心跳骤停": {
+  "label": "Disease",
+  "canonical": "心跳骤停"
+ },
+ "心脏监护和心电图（ECG）": {
+  "label": "Check",
+  "canonical": "心脏监护和心电图（ECG）"
+ },
+ "有时检查病因（例如": {
+  "label": "Check",
+  "canonical": "有时检查病因（例如"
+ },
+ "胸部成像 [X 射线": {
+  "label": "Check",
+  "canonical": "胸部成像 [X 射线"
+ },
+ "超声检查]": {
+  "label": "Check",
+  "canonical": "超声检查]"
+ },
+ "电解质测试）": {
+  "label": "Check",
+  "canonical": "电解质测试）"
+ },
+ "急性应激障碍": {
+  "label": "Disease",
+  "canonical": "急性应激障碍"
+ },
+ "侵入性的创伤事件痛苦回忆": {
+  "label": "Check",
+  "canonical": "侵入性的创伤事件痛苦回忆"
+ },
+ "反复出现的创伤事件的噩梦": {
+  "label": "Check",
+  "canonical": "反复出现的创伤事件的噩梦"
+ },
+ "分离性反应（如闪回发作": {
+  "label": "Check",
+  "canonical": "分离性反应（如闪回发作"
+ },
+ "患者感觉创伤事件仿佛再次发生）": {
+  "label": "Check",
+  "canonical": "患者感觉创伤事件仿佛再次发生）"
+ },
+ "对现实感知的改变（如发呆": {
+  "label": "Check",
+  "canonical": "对现实感知的改变（如发呆"
+ },
+ "时间变慢": {
+  "label": "Check",
+  "canonical": "时间变慢"
+ },
+ "感知觉变化）": {
+  "label": "Check",
+  "canonical": "感知觉变化）"
+ },
+ "无法回忆创伤事件的重要部分": {
+  "label": "Check",
+  "canonical": "无法回忆创伤事件的重要部分"
+ },
+ "努力回避导致不安的回忆": {
+  "label": "Check",
+  "canonical": "努力回避导致不安的回忆"
+ },
+ "观念": {
+  "label": "Check",
+  "canonical": "观念"
+ },
+ "或与该事件相关的情感": {
+  "label": "Check",
+  "canonical": "或与该事件相关的情感"
+ },
+ "努力回避与事件相关的外界环境提示（人物": {
+  "label": "Check",
+  "canonical": "努力回避与事件相关的外界环境提示（人物"
+ },
+ "地点": {
+  "label": "Check",
+  "canonical": "地点"
+ },
+ "谈话": {
+  "label": "Check",
+  "canonical": "谈话"
+ },
+ "活动": {
+  "label": "Check",
+  "canonical": "活动"
+ },
+ "对象": {
+  "label": "Check",
+  "canonical": "对象"
+ },
+ "场合）": {
+  "label": "Check",
+  "canonical": "场合）"
+ },
+ "过度的惊吓反应": {
+  "label": "Check",
+  "canonical": "过度的惊吓反应"
+ },
+ "有时需行胸部X线检查排除其他疾病": {
+  "label": "Check",
+  "canonical": "有时需行胸部X线检查排除其他疾病"
+ },
+ "急性细菌性结膜炎": {
+  "label": "Disease",
+  "canonical": "急性细菌性结膜炎"
+ },
+ "有时需结膜涂片或刮片培养": {
+  "label": "Check",
+  "canonical": "有时需结膜涂片或刮片培养"
+ },
+ "急性肝功能衰竭": {
+  "label": "Disease",
+  "canonical": "急性肝功能衰竭"
+ },
+ "全血细胞计数（CBC）": {
+  "label": "Check",
+  "canonical": "全血细胞计数（CBC）"
+ },
+ "INR": {
+  "label": "Check",
+  "canonical": "INR"
+ },
+ "血清电解质（包括钙": {
+  "label": "Check",
+  "canonical": "血清电解质（包括钙"
+ },
+ "磷和镁）": {
+  "label": "Check",
+  "canonical": "磷和镁）"
+ },
+ "肾功能检查": {
+  "label": "Check",
+  "canonical": "肾功能检查"
+ },
+ "自身免疫标志物（如抗核抗体": {
+  "label": "Check",
+  "canonical": "自身免疫标志物（如抗核抗体"
+ },
+ "抗平滑肌抗体": {
+  "label": "Check",
+  "canonical": "抗平滑肌抗体"
+ },
+ "免疫球蛋白水平）": {
+  "label": "Check",
+  "canonical": "免疫球蛋白水平）"
+ },
+ "近期前往卫生条件较差国家旅行：需扩大检测范围": {
+  "label": "Check",
+  "canonical": "近期前往卫生条件较差国家旅行：需扩大检测范围"
+ },
+ "排查丁型和戊型肝炎病毒感染": {
+  "label": "Check",
+  "canonical": "排查丁型和戊型肝炎病毒感染"
+ },
+ "育龄期女性": {
+  "label": "Check",
+  "canonical": "育龄期女性"
+ },
+ "妊娠检测": {
+  "label": "Check",
+  "canonical": "妊娠检测"
+ },
+ "急性肠系膜缺血": {
+  "label": "Disease",
+  "canonical": "急性肠系膜缺血"
+ },
+ "相比诊断性检查": {
+  "label": "Check",
+  "canonical": "相比诊断性检查"
+ },
+ "临床诊断更为重要": {
+  "label": "Check",
+  "canonical": "临床诊断更为重要"
+ },
+ "如果诊断不明": {
+  "label": "Check",
+  "canonical": "如果诊断不明"
+ },
+ "可行肠系膜血管造影或CT血管造影": {
+  "label": "Check",
+  "canonical": "可行肠系膜血管造影或CT血管造影"
+ },
+ "急性肾损伤": {
+  "label": "Disease",
+  "canonical": "急性肾损伤"
+ },
+ "无力": {
+  "label": "Symptom",
+  "canonical": "无力"
+ },
+ "肌阵挛": {
+  "label": "Symptom",
+  "canonical": "肌阵挛"
+ },
+ "精神错乱": {
+  "label": "Symptom",
+  "canonical": "精神错乱"
+ },
+ "包括审查处方药和非处方药的使用情况": {
+  "label": "Check",
+  "canonical": "包括审查处方药和非处方药的使用情况"
+ },
+ "以及静脉碘化造影剂的暴露史": {
+  "label": "Check",
+  "canonical": "以及静脉碘化造影剂的暴露史"
+ },
+ "实验室检查包括血清肌酐": {
+  "label": "Check",
+  "canonical": "实验室检查包括血清肌酐"
+ },
+ "血尿素氮（BUN）": {
+  "label": "Check",
+  "canonical": "血尿素氮（BUN）"
+ },
+ "尿液检查": {
+  "label": "Check",
+  "canonical": "尿液检查"
+ },
+ "包括尿常规": {
+  "label": "Check",
+  "canonical": "包括尿常规"
+ },
+ "尿沉渣": {
+  "label": "Check",
+  "canonical": "尿沉渣"
+ },
+ "尿钠": {
+  "label": "Check",
+  "canonical": "尿钠"
+ },
+ "尿素": {
+  "label": "Check",
+  "canonical": "尿素"
+ },
+ "蛋白质和肌酐浓度": {
+  "label": "Check",
+  "canonical": "蛋白质和肌酐浓度"
+ },
+ "尿液诊断指标（例如钠排泄分数）": {
+  "label": "Check",
+  "canonical": "尿液诊断指标（例如钠排泄分数）"
+ },
+ "若怀疑肾后性原因": {
+  "label": "Check",
+  "canonical": "若怀疑肾后性原因"
+ },
+ "检查膀胱残余尿量和/或肾超声检查": {
+  "label": "Check",
+  "canonical": "检查膀胱残余尿量和/或肾超声检查"
+ },
+ "48小时内血清肌酐值升高≥0.3 mg/dL (26.5μmol/L)": {
+  "label": "Check",
+  "canonical": "48小时内血清肌酐值升高≥0.3 mg/dL (26.5μmol/L)"
+ },
+ "前7天内血清肌酐升至≥基线的1.5倍": {
+  "label": "Check",
+  "canonical": "前7天内血清肌酐升至≥基线的1.5倍"
+ },
+ "持续6小时尿量<0.5mL/kg/h": {
+  "label": "Check",
+  "canonical": "持续6小时尿量<0.5mL/kg/h"
+ },
+ "贫血：典型的表现为红细胞压积在25%至30%的正色素正细胞性贫血": {
+  "label": "Check",
+  "canonical": "贫血：典型的表现为红细胞压积在25%至30%的正色素正细胞性贫血"
+ },
+ "多囊肾": {
+  "label": "Check",
+  "canonical": "多囊肾"
+ },
+ "HIV相关性肾病": {
+  "label": "Check",
+  "canonical": "HIV相关性肾病"
+ },
+ "结节病": {
+  "label": "Check",
+  "canonical": "结节病"
+ },
+ "浸润性淋巴瘤": {
+  "label": "Check",
+  "canonical": "浸润性淋巴瘤"
+ },
+ "急性腹痛": {
+  "label": "Disease",
+  "canonical": "急性腹痛"
+ },
+ "剧烈疼痛": {
+  "label": "Check",
+  "canonical": "剧烈疼痛"
+ },
+ "休克体征（如": {
+  "label": "Check",
+  "canonical": "休克体征（如"
+ },
+ "意识不清）": {
+  "label": "Check",
+  "canonical": "意识不清）"
+ },
+ "腹膜炎的体征": {
+  "label": "Check",
+  "canonical": "腹膜炎的体征"
+ },
+ "所有育龄妇女均应行尿妊娠试验": {
+  "label": "Check",
+  "canonical": "所有育龄妇女均应行尿妊娠试验"
+ },
+ "根据临床疑似诊断": {
+  "label": "Check",
+  "canonical": "根据临床疑似诊断"
+ },
+ "选择影像学检查": {
+  "label": "Check",
+  "canonical": "选择影像学检查"
+ },
+ "惊恐发作和惊恐障碍": {
+  "label": "Disease",
+  "canonical": "惊恐发作和惊恐障碍"
+ },
+ "进行一般医学评估": {
+  "label": "Check",
+  "canonical": "进行一般医学评估"
+ },
+ "以排除物质的生理效应或全身性躯体疾病所致影响": {
+  "label": "Check",
+  "canonical": "以排除物质的生理效应或全身性躯体疾病所致影响"
+ },
+ "多汗": {
+  "label": "Check",
+  "canonical": "多汗"
+ },
+ "震颤": {
+  "label": "Check",
+  "canonical": "震颤"
+ },
+ "呼吸短促感": {
+  "label": "Check",
+  "canonical": "呼吸短促感"
+ },
+ "窒息感": {
+  "label": "Check",
+  "canonical": "窒息感"
+ },
+ "恶心或腹痛": {
+  "label": "Check",
+  "canonical": "恶心或腹痛"
+ },
+ "寒战或潮热": {
+  "label": "Check",
+  "canonical": "寒战或潮热"
+ },
+ "脱现实化或脱人格化": {
+  "label": "Check",
+  "canonical": "脱现实化或脱人格化"
+ },
+ "害怕失去控制": {
+  "label": "Check",
+  "canonical": "害怕失去控制"
+ },
+ "对死亡的恐惧": {
+  "label": "Check",
+  "canonical": "对死亡的恐惧"
+ },
+ "持续担心再次发生惊恐发作": {
+  "label": "Check",
+  "canonical": "持续担心再次发生惊恐发作"
+ },
+ "或担心惊恐发作的后果（如失控": {
+  "label": "Check",
+  "canonical": "或担心惊恐发作的后果（如失控"
+ },
+ "发疯）和/或": {
+  "label": "Check",
+  "canonical": "发疯）和/或"
+ },
+ "存在适应不良的反应（如避免常规活动": {
+  "label": "Check",
+  "canonical": "存在适应不良的反应（如避免常规活动"
+ },
+ "回避运动或社交场合以防再次发作）": {
+  "label": "Check",
+  "canonical": "回避运动或社交场合以防再次发作）"
+ },
+ "慢性病性贫血": {
+  "label": "Disease",
+  "canonical": "慢性病性贫血"
+ },
+ "原发疾病的症状和体征": {
+  "label": "Check",
+  "canonical": "原发疾病的症状和体征"
+ },
+ "慢性阻塞性肺病": {
+  "label": "Disease",
+  "canonical": "慢性阻塞性肺病"
+ },
+ "发病于四五十岁的吸烟者": {
+  "label": "Symptom",
+  "canonical": "发病于四五十岁的吸烟者"
+ },
+ "最初的症状往往表现为咳嗽": {
+  "label": "Symptom",
+  "canonical": "最初的症状往往表现为咳嗽"
+ },
+ "在患者五六十岁时出现进行性": {
+  "label": "Symptom",
+  "canonical": "在患者五六十岁时出现进行性"
+ },
+ "持续性": {
+  "label": "Symptom",
+  "canonical": "持续性"
+ },
+ "活动性呼吸困难": {
+  "label": "Symptom",
+  "canonical": "活动性呼吸困难"
+ },
+ "呼吸道感染时加重": {
+  "label": "Symptom",
+  "canonical": "呼吸道感染时加重"
+ },
+ "胸部影像学表现": {
+  "label": "Check",
+  "canonical": "胸部影像学表现"
+ },
+ "FEV1：充分吸气后呼气": {
+  "label": "Check",
+  "canonical": "FEV1：充分吸气后呼气"
+ },
+ "第一秒内的用力呼气量": {
+  "label": "Check",
+  "canonical": "第一秒内的用力呼气量"
+ },
+ "用力肺活量（FVC）": {
+  "label": "Check",
+  "canonical": "用力肺活量（FVC）"
+ },
+ "即用力呼气时能呼出的最大气体量": {
+  "label": "Check",
+  "canonical": "即用力呼气时能呼出的最大气体量"
+ },
+ "流量循环": {
+  "label": "Check",
+  "canonical": "流量循环"
+ },
+ "即最大用力呼气和吸气时肺量计同步记录的空气流速和容量": {
+  "label": "Check",
+  "canonical": "即最大用力呼气和吸气时肺量计同步记录的空气流速和容量"
+ },
+ "轻度：≥ 预测值的 80%": {
+  "label": "Check",
+  "canonical": "轻度：≥ 预测值的 80%"
+ },
+ "中等：预测值的 50% 到 79%": {
+  "label": "Check",
+  "canonical": "中等：预测值的 50% 到 79%"
+ },
+ "严重：预测值的 30% 到 49%": {
+  "label": "Check",
+  "canonical": "严重：预测值的 30% 到 49%"
+ },
+ "非常严重：": {
+  "label": "Check",
+  "canonical": "非常严重："
+ },
+ "肺总量增加": {
+  "label": "Check",
+  "canonical": "肺总量增加"
+ },
+ "功能残气量增加": {
+  "label": "Check",
+  "canonical": "功能残气量增加"
+ },
+ "残气量增加": {
+  "label": "Check",
+  "canonical": "残气量增加"
+ },
+ "肺活量减少": {
+  "label": "Check",
+  "canonical": "肺活量减少"
+ },
+ "一氧化碳弥散量下降（DLCO）": {
+  "label": "Check",
+  "canonical": "一氧化碳弥散量下降（DLCO）"
+ },
+ "成人包涵体性结膜炎": {
+  "label": "Disease",
+  "canonical": "成人包涵体性结膜炎"
+ },
+ "手部评估": {
+  "label": "Disease",
+  "canonical": "手部评估"
+ },
+ "视诊": {
+  "label": "Check",
+  "canonical": "视诊"
+ },
+ "触诊": {
+  "label": "Check",
+  "canonical": "触诊"
+ },
+ "活动范围和强度测试": {
+  "label": "Check",
+  "canonical": "活动范围和强度测试"
+ },
+ "撞击试验": {
+  "label": "Check",
+  "canonical": "撞击试验"
+ },
+ "通过让患者对抗阻力外展食指": {
+  "label": "Check",
+  "canonical": "通过让患者对抗阻力外展食指"
+ },
+ "然后外展拇指": {
+  "label": "Check",
+  "canonical": "然后外展拇指"
+ },
+ "从而检测骨间后神经": {
+  "label": "Check",
+  "canonical": "从而检测骨间后神经"
+ },
+ "支气管扩张": {
+  "label": "Disease",
+  "canonical": "支气管扩张"
+ },
+ "胸部X线检查": {
+  "label": "Check",
+  "canonical": "胸部X线检查"
+ },
+ "高分辨率胸部计算机断层扫描（CT）": {
+  "label": "Check",
+  "canonical": "高分辨率胸部计算机断层扫描（CT）"
+ },
+ "肺功能检查用于基线评估和疾病进展监测": {
+  "label": "Check",
+  "canonical": "肺功能检查用于基线评估和疾病进展监测"
+ },
+ "细菌和分枝杆菌的痰培养以确定微生物定植情况": {
+  "label": "Check",
+  "canonical": "细菌和分枝杆菌的痰培养以确定微生物定植情况"
+ },
+ "疑似易患疾病的专项检查": {
+  "label": "Check",
+  "canonical": "疑似易患疾病的专项检查"
+ },
+ "排除获得性免疫缺陷的 HIV 检测": {
+  "label": "Check",
+  "canonical": "排除获得性免疫缺陷的 HIV 检测"
+ },
+ "呼吸困难和/或运动不耐症": {
+  "label": "Check",
+  "canonical": "呼吸困难和/或运动不耐症"
+ },
+ "疲劳和/或不适": {
+  "label": "Check",
+  "canonical": "疲劳和/或不适"
+ },
+ "痰液脓性程度加重": {
+  "label": "Check",
+  "canonical": "痰液脓性程度加重"
+ },
+ "痰量和/或粘稠度增加": {
+  "label": "Check",
+  "canonical": "痰量和/或粘稠度增加"
+ },
+ "放线菌病": {
+  "label": "Disease",
+  "canonical": "放线菌病"
+ },
+ "显微镜检查": {
+  "label": "Check",
+  "canonical": "显微镜检查"
+ },
+ "培养": {
+  "label": "Check",
+  "canonical": "培养"
+ },
+ "无功能性肾上腺肿瘤": {
+  "label": "Disease",
+  "canonical": "无功能性肾上腺肿瘤"
+ },
+ "红细胞比容下降": {
+  "label": "Symptom",
+  "canonical": "红细胞比容下降"
+ },
+ "急性肾上腺功能衰竭的症状（如腹痛": {
+  "label": "Symptom",
+  "canonical": "急性肾上腺功能衰竭的症状（如腹痛"
+ },
+ "脱水）": {
+  "label": "Symptom",
+  "canonical": "脱水）"
+ },
+ "CT或MRI上的肾上肿块": {
+  "label": "Symptom",
+  "canonical": "CT或MRI上的肾上肿块"
+ },
+ "肾上腺激素测定": {
+  "label": "Check",
+  "canonical": "肾上腺激素测定"
+ },
+ "细针活检": {
+  "label": "Check",
+  "canonical": "细针活检"
+ },
+ "早期复极综合征": {
+  "label": "Disease",
+  "canonical": "早期复极综合征"
+ },
+ "特征性临床和心电图表现": {
+  "label": "Check",
+  "canonical": "特征性临床和心电图表现"
+ },
+ "一级亲属的临床筛查": {
+  "label": "Check",
+  "canonical": "一级亲属的临床筛查"
+ },
+ "昆虫螫伤": {
+  "label": "Disease",
+  "canonical": "昆虫螫伤"
+ },
+ "机械性肠梗阻": {
+  "label": "Disease",
+  "canonical": "机械性肠梗阻"
+ },
+ "腹部X线系列检查": {
+  "label": "Check",
+  "canonical": "腹部X线系列检查"
+ },
+ "横纹肌溶解": {
+  "label": "Disease",
+  "canonical": "横纹肌溶解"
+ },
+ "血清肌酸激酶(CK)水平>正常上限的5倍": {
+  "label": "Check",
+  "canonical": "血清肌酸激酶(CK)水平>正常上限的5倍"
+ },
+ "泌尿系统影像学检查": {
+  "label": "Disease",
+  "canonical": "泌尿系统影像学检查"
+ },
+ "肾：肾积水": {
+  "label": "Check",
+  "canonical": "肾：肾积水"
+ },
+ "结石和肿瘤": {
+  "label": "Check",
+  "canonical": "结石和肿瘤"
+ },
+ "阴茎：为了帮助评估阴茎硬结病": {
+  "label": "Check",
+  "canonical": "阴茎：为了帮助评估阴茎硬结病"
+ },
+ "多普勒检测血流（评估勃起功能障碍时）": {
+  "label": "Check",
+  "canonical": "多普勒检测血流（评估勃起功能障碍时）"
+ },
+ "尿道：测量尿道狭窄的长度和口径": {
+  "label": "Check",
+  "canonical": "尿道：测量尿道狭窄的长度和口径"
+ },
+ "泌尿系统疾病患者的评估": {
+  "label": "Disease",
+  "canonical": "泌尿系统疾病患者的评估"
+ },
+ "年轻男孩尿道下裂或尿道上裂": {
+  "label": "Check",
+  "canonical": "年轻男孩尿道下裂或尿道上裂"
+ },
+ "成人Peyronie病": {
+  "label": "Check",
+  "canonical": "成人Peyronie病"
+ },
+ "两组均可出现阴茎异常勃起": {
+  "label": "Check",
+  "canonical": "两组均可出现阴茎异常勃起"
+ },
+ "溃疡和分泌物": {
+  "label": "Check",
+  "canonical": "溃疡和分泌物"
+ },
+ "消化道急性穿孔": {
+  "label": "Disease",
+  "canonical": "消化道急性穿孔"
+ },
+ "腹片": {
+  "label": "Check",
+  "canonical": "腹片"
+ },
+ "若诊断不明": {
+  "label": "Check",
+  "canonical": "若诊断不明"
+ },
+ "行腹部CT检查": {
+  "label": "Check",
+  "canonical": "行腹部CT检查"
+ },
+ "淀粉样变性": {
+  "label": "Disease",
+  "canonical": "淀粉样变性"
+ },
+ "淀粉样蛋白分型": {
+  "label": "Check",
+  "canonical": "淀粉样蛋白分型"
+ },
+ "器官受累的判定": {
+  "label": "Check",
+  "canonical": "器官受累的判定"
+ },
+ "肝脏：肝脏检查": {
+  "label": "Check",
+  "canonical": "肝脏：肝脏检查"
+ },
+ "肺部：胸部X光片": {
+  "label": "Check",
+  "canonical": "肺部：胸部X光片"
+ },
+ "胸部CT和肺功能检查": {
+  "label": "Check",
+  "canonical": "胸部CT和肺功能检查"
+ },
+ "混合厌氧菌感染": {
+  "label": "Disease",
+  "canonical": "混合厌氧菌感染"
+ },
+ "革兰染色和培养": {
+  "label": "Check",
+  "canonical": "革兰染色和培养"
+ },
+ "多出现在靠近有厌氧菌群落定植的黏膜处": {
+  "label": "Check",
+  "canonical": "多出现在靠近有厌氧菌群落定植的黏膜处"
+ },
+ "缺血": {
+  "label": "Check",
+  "canonical": "缺血"
+ },
+ "肿瘤": {
+  "label": "Check",
+  "canonical": "肿瘤"
+ },
+ "穿刺伤": {
+  "label": "Check",
+  "canonical": "穿刺伤"
+ },
+ "异物或内脏穿孔": {
+  "label": "Check",
+  "canonical": "异物或内脏穿孔"
+ },
+ "累及皮肤": {
+  "label": "Check",
+  "canonical": "累及皮肤"
+ },
+ "皮下组织": {
+  "label": "Check",
+  "canonical": "皮下组织"
+ },
+ "筋膜和肌肉的蔓延性坏疽": {
+  "label": "Check",
+  "canonical": "筋膜和肌肉的蔓延性坏疽"
+ },
+ "脓液或感染组织伴粪臭味": {
+  "label": "Check",
+  "canonical": "脓液或感染组织伴粪臭味"
+ },
+ "脓肿形成": {
+  "label": "Check",
+  "canonical": "脓肿形成"
+ },
+ "组织内积气": {
+  "label": "Check",
+  "canonical": "组织内积气"
+ },
+ "脓毒性血栓性静脉炎": {
+  "label": "Check",
+  "canonical": "脓毒性血栓性静脉炎"
+ },
+ "对厌氧菌没有显著活性的抗生素治疗无效": {
+  "label": "Check",
+  "canonical": "对厌氧菌没有显著活性的抗生素治疗无效"
+ },
+ "导泻": {
+  "label": "Prevent",
+  "canonical": "导泻"
+ },
+ "灌肠": {
+  "label": "Prevent",
+  "canonical": "灌肠"
+ },
+ "克林霉素联合庆大霉素": {
+  "label": "Prevent",
+  "canonical": "克林霉素联合庆大霉素"
+ },
+ "氨曲南或环丙沙星": {
+  "label": "Prevent",
+  "canonical": "氨曲南或环丙沙星"
+ },
+ "甲硝唑联合庆大霉素或环丙沙星": {
+  "label": "Prevent",
+  "canonical": "甲硝唑联合庆大霉素或环丙沙星"
+ },
+ "滑囊炎": {
+  "label": "Disease",
+  "canonical": "滑囊炎"
+ },
+ "主要是病史和体格检查": {
+  "label": "Check",
+  "canonical": "主要是病史和体格检查"
+ },
+ "有时对深部滑囊炎（例如肩部的肩峰下滑囊）进行超声或MRI检查": {
+  "label": "Check",
+  "canonical": "有时对深部滑囊炎（例如肩部的肩峰下滑囊）进行超声或MRI检查"
+ },
+ "怀疑感染": {
+  "label": "Check",
+  "canonical": "怀疑感染"
+ },
+ "出血（由于创伤或抗凝血药所致）或晶体诱导的滑囊炎时应行穿刺": {
+  "label": "Check",
+  "canonical": "出血（由于创伤或抗凝血药所致）或晶体诱导的滑囊炎时应行穿刺"
+ },
+ "焦虑障碍概述": {
+  "label": "Disease",
+  "canonical": "焦虑障碍概述"
+ },
+ "胃肠道：恶心": {
+  "label": "Symptom",
+  "canonical": "胃肠道：恶心"
+ },
+ "肺部：呼吸短促": {
+  "label": "Symptom",
+  "canonical": "肺部：呼吸短促"
+ },
+ "窒息": {
+  "label": "Symptom",
+  "canonical": "窒息"
+ },
+ "自主神经：头晕": {
+  "label": "Symptom",
+  "canonical": "自主神经：头晕"
+ },
+ "忽冷忽热": {
+  "label": "Symptom",
+  "canonical": "忽冷忽热"
+ },
+ "心脏：心悸": {
+  "label": "Symptom",
+  "canonical": "心脏：心悸"
+ },
+ "肌肉骨骼：肌肉紧张": {
+  "label": "Symptom",
+  "canonical": "肌肉骨骼：肌肉紧张"
+ },
+ "胸痛或紧绷": {
+  "label": "Symptom",
+  "canonical": "胸痛或紧绷"
+ },
+ "焦虑症状令人痛苦": {
+  "label": "Check",
+  "canonical": "焦虑症状令人痛苦"
+ },
+ "焦虑会影响正常功能运作": {
+  "label": "Check",
+  "canonical": "焦虑会影响正常功能运作"
+ },
+ "焦虑无法在数日内自行缓解": {
+  "label": "Check",
+  "canonical": "焦虑无法在数日内自行缓解"
+ },
+ "未发现其他致病原因": {
+  "label": "Check",
+  "canonical": "未发现其他致病原因"
+ },
+ "哪些情况会引起恐惧和焦虑？": {
+  "label": "Check",
+  "canonical": "哪些情况会引起恐惧和焦虑？"
+ },
+ "哪些想法与焦虑有关？": {
+  "label": "Check",
+  "canonical": "哪些想法与焦虑有关？"
+ },
+ "使用了哪些回避策略？": {
+  "label": "Check",
+  "canonical": "使用了哪些回避策略？"
+ },
+ "牙髓炎": {
+  "label": "Disease",
+  "canonical": "牙髓炎"
+ },
+ "必要时口腔X线检查": {
+  "label": "Check",
+  "canonical": "必要时口腔X线检查"
+ },
+ "测试牙齿敏感度和/或牙髓活力": {
+  "label": "Check",
+  "canonical": "测试牙齿敏感度和/或牙髓活力"
+ },
+ "玫瑰痤疮，酒渣鼻": {
+  "label": "Disease",
+  "canonical": "玫瑰痤疮，酒渣鼻"
+ },
+ "玫瑰痤疮前期": {
+  "label": "Symptom",
+  "canonical": "玫瑰痤疮前期"
+ },
+ "血管期": {
+  "label": "Symptom",
+  "canonical": "血管期"
+ },
+ "炎症期": {
+  "label": "Symptom",
+  "canonical": "炎症期"
+ },
+ "晚期": {
+  "label": "Symptom",
+  "canonical": "晚期"
+ },
+ "痛经开始的年龄": {
+  "label": "Check",
+  "canonical": "痛经开始的年龄"
+ },
+ "疼痛的性质和严重程度": {
+  "label": "Check",
+  "canonical": "疼痛的性质和严重程度"
+ },
+ "影响疼痛缓解和加重的因素（包括避孕药的影响）": {
+  "label": "Check",
+  "canonical": "影响疼痛缓解和加重的因素（包括避孕药的影响）"
+ },
+ "对日常生活的干扰程度": {
+  "label": "Check",
+  "canonical": "对日常生活的干扰程度"
+ },
+ "痛经对性生活的影响": {
+  "label": "Check",
+  "canonical": "痛经对性生活的影响"
+ },
+ "与月经无关的盆腔疼痛是否存在": {
+  "label": "Check",
+  "canonical": "与月经无关的盆腔疼痛是否存在"
+ },
+ "对非甾体抗炎药（NSAIDs）的反应": {
+  "label": "Check",
+  "canonical": "对非甾体抗炎药（NSAIDs）的反应"
+ },
+ "有性交困难或不孕症的历史（与子宫内膜异位症有关）": {
+  "label": "Check",
+  "canonical": "有性交困难或不孕症的历史（与子宫内膜异位症有关）"
+ },
+ "新的或突然发生的疼痛": {
+  "label": "Check",
+  "canonical": "新的或突然发生的疼痛"
+ },
+ "不缓解的疼痛": {
+  "label": "Check",
+  "canonical": "不缓解的疼痛"
+ },
+ "宫颈脓性分泌物": {
+  "label": "Check",
+  "canonical": "宫颈脓性分泌物"
+ },
+ "腹膜炎的迹象": {
+  "label": "Check",
+  "canonical": "腹膜炎的迹象"
+ },
+ "如果症状在初潮后不久或青春期发生": {
+  "label": "Check",
+  "canonical": "如果症状在初潮后不久或青春期发生"
+ },
+ "症状从青春期过后才开始": {
+  "label": "Check",
+  "canonical": "症状从青春期过后才开始"
+ },
+ "疼痛是弥漫性的": {
+  "label": "Check",
+  "canonical": "疼痛是弥漫性的"
+ },
+ "持续性的": {
+  "label": "Check",
+  "canonical": "持续性的"
+ },
+ "并不总是与月经来潮同步（1）": {
+  "label": "Check",
+  "canonical": "并不总是与月经来潮同步（1）"
+ },
+ "瘙痒症": {
+  "label": "Disease",
+  "canonical": "瘙痒症"
+ },
+ "烦躁易怒": {
+  "label": "Check",
+  "canonical": "烦躁易怒"
+ },
+ "体重减轻和心悸（甲状腺功能亢进症）": {
+  "label": "Check",
+  "canonical": "体重减轻和心悸（甲状腺功能亢进症）"
+ },
+ "抑郁": {
+  "label": "Check",
+  "canonical": "抑郁"
+ },
+ "皮肤干": {
+  "label": "Check",
+  "canonical": "皮肤干"
+ },
+ "体重增加（甲减）": {
+  "label": "Check",
+  "canonical": "体重增加（甲减）"
+ },
+ "异食癖": {
+  "label": "Check",
+  "canonical": "异食癖"
+ },
+ "头发稀疏和运动不耐受（缺铁性贫血）": {
+  "label": "Check",
+  "canonical": "头发稀疏和运动不耐受（缺铁性贫血）"
+ },
+ "乏力和夜间盗汗等全身症状（肿瘤）": {
+  "label": "Check",
+  "canonical": "乏力和夜间盗汗等全身症状（肿瘤）"
+ },
+ "间歇性无力": {
+  "label": "Check",
+  "canonical": "间歇性无力"
+ },
+ "麻木": {
+  "label": "Check",
+  "canonical": "麻木"
+ },
+ "视力障碍或丧失（多发性硬化症）": {
+  "label": "Check",
+  "canonical": "视力障碍或丧失（多发性硬化症）"
+ },
+ "脂肪泻": {
+  "label": "Check",
+  "canonical": "脂肪泻"
+ },
+ "右上腹疼痛（胆汁淤积）": {
+  "label": "Check",
+  "canonical": "右上腹疼痛（胆汁淤积）"
+ },
+ "体重减轻（糖尿病）": {
+  "label": "Check",
+  "canonical": "体重减轻（糖尿病）"
+ },
+ "乏力和夜间盗汗等全身症状": {
+  "label": "Check",
+  "canonical": "乏力和夜间盗汗等全身症状"
+ },
+ "四肢无力": {
+  "label": "Check",
+  "canonical": "四肢无力"
+ },
+ "麻木或刺痛": {
+  "label": "Check",
+  "canonical": "麻木或刺痛"
+ },
+ "腹痛及黄疸": {
+  "label": "Check",
+  "canonical": "腹痛及黄疸"
+ },
+ "眼底镜检查后行裂隙灯检查": {
+  "label": "Check",
+  "canonical": "眼底镜检查后行裂隙灯检查"
+ },
+ "皮损的描述": {
+  "label": "Disease",
+  "canonical": "皮损的描述"
+ },
+ "皮肤病患者评估": {
+  "label": "Disease",
+  "canonical": "皮肤病患者评估"
+ },
+ "皮肤癌概述": {
+  "label": "Disease",
+  "canonical": "皮肤癌概述"
+ },
+ "衣物保护：长袖衬衫": {
+  "label": "Prevent",
+  "canonical": "衣物保护：长袖衬衫"
+ },
+ "裤子和宽边帽": {
+  "label": "Prevent",
+  "canonical": "裤子和宽边帽"
+ },
+ "盆腔静脉疾病": {
+  "label": "Disease",
+  "canonical": "盆腔静脉疾病"
+ },
+ "用于检测卵巢静脉曲张的盆腔影像学检查": {
+  "label": "Check",
+  "canonical": "用于检测卵巢静脉曲张的盆腔影像学检查"
+ },
+ "眼黏膜类天疱疮": {
+  "label": "Disease",
+  "canonical": "眼黏膜类天疱疮"
+ },
+ "结膜下纤维化": {
+  "label": "Symptom",
+  "canonical": "结膜下纤维化"
+ },
+ "结膜萎缩伴下穹窿丧失": {
+  "label": "Symptom",
+  "canonical": "结膜萎缩伴下穹窿丧失"
+ },
+ "睑球粘连（睑结膜和球结膜之间的粘连）": {
+  "label": "Symptom",
+  "canonical": "睑球粘连（睑结膜和球结膜之间的粘连）"
+ },
+ "倒睫 （睫毛向内生长）": {
+  "label": "Symptom",
+  "canonical": "倒睫 （睫毛向内生长）"
+ },
+ "角膜上皮缺损和细菌性角膜感染": {
+  "label": "Symptom",
+  "canonical": "角膜上皮缺损和细菌性角膜感染"
+ },
+ "角膜新生血管形成": {
+  "label": "Symptom",
+  "canonical": "角膜新生血管形成"
+ },
+ "浑浊和角膜化及失明": {
+  "label": "Symptom",
+  "canonical": "浑浊和角膜化及失明"
+ },
+ "有时需活检": {
+  "label": "Check",
+  "canonical": "有时需活检"
+ },
+ "碘缺乏症": {
+  "label": "Disease",
+  "canonical": "碘缺乏症"
+ },
+ "甲状腺结构和功能的检查": {
+  "label": "Check",
+  "canonical": "甲状腺结构和功能的检查"
+ },
+ "社交焦虑障碍": {
+  "label": "Disease",
+  "canonical": "社交焦虑障碍"
+ },
+ "在可能被他人审视的一个或多个社交场合有显著的持续的（≥6个月）恐惧或焦虑": {
+  "label": "Check",
+  "canonical": "在可能被他人审视的一个或多个社交场合有显著的持续的（≥6个月）恐惧或焦虑"
+ },
+ "患者主动回避相应场所": {
+  "label": "Check",
+  "canonical": "患者主动回避相应场所"
+ },
+ "恐惧或焦虑不符合实际的威胁（考虑到社会文化规范）": {
+  "label": "Check",
+  "canonical": "恐惧或焦虑不符合实际的威胁（考虑到社会文化规范）"
+ },
+ "神经系统疾病患者的诊疗方法": {
+  "label": "Disease",
+  "canonical": "神经系统疾病患者的诊疗方法"
+ },
+ "精神状态": {
+  "label": "Check",
+  "canonical": "精神状态"
+ },
+ "颅神经": {
+  "label": "Check",
+  "canonical": "颅神经"
+ },
+ "运动系统": {
+  "label": "Check",
+  "canonical": "运动系统"
+ },
+ "肌力": {
+  "label": "Check",
+  "canonical": "肌力"
+ },
+ "步态": {
+  "label": "Check",
+  "canonical": "步态"
+ },
+ "姿势及协调性": {
+  "label": "Check",
+  "canonical": "姿势及协调性"
+ },
+ "感觉": {
+  "label": "Check",
+  "canonical": "感觉"
+ },
+ "反射": {
+  "label": "Check",
+  "canonical": "反射"
+ },
+ "自主神经系统": {
+  "label": "Check",
+  "canonical": "自主神经系统"
+ },
+ "纯红细胞再生障碍": {
+  "label": "Disease",
+  "canonical": "纯红细胞再生障碍"
+ },
+ "网织红细胞计数": {
+  "label": "Check",
+  "canonical": "网织红细胞计数"
+ },
+ "骨髓检查": {
+  "label": "Check",
+  "canonical": "骨髓检查"
+ },
+ "外周血涂片寻找大颗粒淋巴细胞": {
+  "label": "Check",
+  "canonical": "外周血涂片寻找大颗粒淋巴细胞"
+ },
+ "有时需要进行外周血流式细胞术检测和T细胞基因重排检测": {
+  "label": "Check",
+  "canonical": "有时需要进行外周血流式细胞术检测和T细胞基因重排检测"
+ },
+ "以诊断LGL综合征": {
+  "label": "Check",
+  "canonical": "以诊断LGL综合征"
+ },
+ "纯自主神经衰竭": {
+  "label": "Disease",
+  "canonical": "纯自主神经衰竭"
+ },
+ "病史和体格检查（包括直立位血压测量）": {
+  "label": "Check",
+  "canonical": "病史和体格检查（包括直立位血压测量）"
+ },
+ "经前期综合征": {
+  "label": "Disease",
+  "canonical": "经前期综合征"
+ },
+ "皮肤疾病（例如": {
+  "label": "Symptom",
+  "canonical": "皮肤疾病（例如"
+ },
+ "外阴瘙痒": {
+  "label": "Symptom",
+  "canonical": "外阴瘙痒"
+ },
+ "色素沉着过度": {
+  "label": "Symptom",
+  "canonical": "色素沉着过度"
+ },
+ "丘疹性皮疹和特应性皮炎的加重）": {
+  "label": "Symptom",
+  "canonical": "丘疹性皮疹和特应性皮炎的加重）"
+ },
+ "癫痫发作障碍（发作频率增加）": {
+  "label": "Symptom",
+  "canonical": "癫痫发作障碍（发作频率增加）"
+ },
+ "结缔组织疾病（例如": {
+  "label": "Symptom",
+  "canonical": "结缔组织疾病（例如"
+ },
+ "系统性红斑狼疮 [SLE": {
+  "label": "Symptom",
+  "canonical": "系统性红斑狼疮 [SLE"
+ },
+ "或狼疮]": {
+  "label": "Symptom",
+  "canonical": "或狼疮]"
+ },
+ "类风湿性关节炎突然发作）": {
+  "label": "Symptom",
+  "canonical": "类风湿性关节炎突然发作）"
+ },
+ "呼吸系统疾病（如过敏": {
+  "label": "Symptom",
+  "canonical": "呼吸系统疾病（如过敏"
+ },
+ "感染）": {
+  "label": "Symptom",
+  "canonical": "感染）"
+ },
+ "情绪障碍（如抑郁": {
+  "label": "Symptom",
+  "canonical": "情绪障碍（如抑郁"
+ },
+ "焦虑）": {
+  "label": "Symptom",
+  "canonical": "焦虑）"
+ },
+ "睡眠障碍（如失眠": {
+  "label": "Symptom",
+  "canonical": "睡眠障碍（如失眠"
+ },
+ "嗜睡）": {
+  "label": "Symptom",
+  "canonical": "嗜睡）"
+ },
+ "对PMS": {
+  "label": "Check",
+  "canonical": "对PMS"
+ },
+ "主要依靠患者主诉": {
+  "label": "Check",
+  "canonical": "主要依靠患者主诉"
+ },
+ "有时抑郁量表": {
+  "label": "Check",
+  "canonical": "有时抑郁量表"
+ },
+ "对PMDD": {
+  "label": "Check",
+  "canonical": "对PMDD"
+ },
+ "明显的情绪波动（如突然的悲伤）": {
+  "label": "Check",
+  "canonical": "明显的情绪波动（如突然的悲伤）"
+ },
+ "明显的易激惹": {
+  "label": "Check",
+  "canonical": "明显的易激惹"
+ },
+ "愤怒或人际冲突增加": {
+  "label": "Check",
+  "canonical": "愤怒或人际冲突增加"
+ },
+ "情绪明显压抑": {
+  "label": "Check",
+  "canonical": "情绪明显压抑"
+ },
+ "感到无助或有自我贬低想法": {
+  "label": "Check",
+  "canonical": "感到无助或有自我贬低想法"
+ },
+ "明显的焦虑": {
+  "label": "Check",
+  "canonical": "明显的焦虑"
+ },
+ "紧张": {
+  "label": "Check",
+  "canonical": "紧张"
+ },
+ "或烦躁不安感": {
+  "label": "Check",
+  "canonical": "或烦躁不安感"
+ },
+ "对日常活动缺乏兴趣": {
+  "label": "Check",
+  "canonical": "对日常活动缺乏兴趣"
+ },
+ "可能导致社交回避": {
+  "label": "Check",
+  "canonical": "可能导致社交回避"
+ },
+ "乏力或疲劳": {
+  "label": "Check",
+  "canonical": "乏力或疲劳"
+ },
+ "食欲明显变化": {
+  "label": "Check",
+  "canonical": "食欲明显变化"
+ },
+ "暴饮暴食或对特定食物的渴望": {
+  "label": "Check",
+  "canonical": "暴饮暴食或对特定食物的渴望"
+ },
+ "失眠或睡眠过度": {
+  "label": "Check",
+  "canonical": "失眠或睡眠过度"
+ },
+ "压倒感或失控感": {
+  "label": "Check",
+  "canonical": "压倒感或失控感"
+ },
+ "与PMS有关的躯体症状（如": {
+  "label": "Check",
+  "canonical": "与PMS有关的躯体症状（如"
+ },
+ "乳房胀痛": {
+  "label": "Check",
+  "canonical": "乳房胀痛"
+ },
+ "水肿）": {
+  "label": "Check",
+  "canonical": "水肿）"
+ },
+ "结膜炎概述": {
+  "label": "Disease",
+  "canonical": "结膜炎概述"
+ },
+ "有时需要病原学培养": {
+  "label": "Check",
+  "canonical": "有时需要病原学培养"
+ },
+ "继发性肾上腺皮质功能减退": {
+  "label": "Disease",
+  "canonical": "继发性肾上腺皮质功能减退"
+ },
+ "血清促肾上腺皮质激素（ACTH）": {
+  "label": "Check",
+  "canonical": "血清促肾上腺皮质激素（ACTH）"
+ },
+ "ACTH兴奋试验": {
+  "label": "Check",
+  "canonical": "ACTH兴奋试验"
+ },
+ "中枢神经系统成像": {
+  "label": "Check",
+  "canonical": "中枢神经系统成像"
+ },
+ "继发性醛固酮增多症": {
+  "label": "Disease",
+  "canonical": "继发性醛固酮增多症"
+ },
+ "血清电解质水平": {
+  "label": "Check",
+  "canonical": "血清电解质水平"
+ },
+ "缺血性结肠炎": {
+  "label": "Disease",
+  "canonical": "缺血性结肠炎"
+ },
+ "CT或结肠镜检查": {
+  "label": "Check",
+  "canonical": "CT或结肠镜检查"
+ },
+ "缺铁性贫血": {
+  "label": "Disease",
+  "canonical": "缺铁性贫血"
+ },
+ "男性": {
+  "label": "Check",
+  "canonical": "男性"
+ },
+ "女性": {
+  "label": "Check",
+  "canonical": "女性"
+ },
+ "老年人的生活质量": {
+  "label": "Disease",
+  "canonical": "老年人的生活质量"
+ },
+ "生活质量是主观的个体体验": {
+  "label": "Check",
+  "canonical": "生活质量是主观的个体体验"
+ },
+ "因此各因素的重要性因人而异": {
+  "label": "Check",
+  "canonical": "因此各因素的重要性因人而异"
+ },
+ "生活质量会受到文化因素的影响": {
+  "label": "Check",
+  "canonical": "生活质量会受到文化因素的影响"
+ },
+ "这些因素可能会影响患者的观念和偏好": {
+  "label": "Check",
+  "canonical": "这些因素可能会影响患者的观念和偏好"
+ },
+ "生活质量评估与沟通必须考虑患者的健康素养及其对临床医生所用语言的掌握程度": {
+  "label": "Check",
+  "canonical": "生活质量评估与沟通必须考虑患者的健康素养及其对临床医生所用语言的掌握程度"
+ },
+ "老年人的跌倒": {
+  "label": "Disease",
+  "canonical": "老年人的跌倒"
+ },
+ "性能测试": {
+  "label": "Check",
+  "canonical": "性能测试"
+ },
+ "有时需要实验室检查": {
+  "label": "Check",
+  "canonical": "有时需要实验室检查"
+ },
+ "以排除贫血或白细胞增多": {
+  "label": "Check",
+  "canonical": "以排除贫血或白细胞增多"
+ },
+ "血糖测量以排除低血糖或高血糖": {
+  "label": "Check",
+  "canonical": "血糖测量以排除低血糖或高血糖"
+ },
+ "电解质测量以排除脱水": {
+  "label": "Check",
+  "canonical": "电解质测量以排除脱水"
+ },
+ "对于周围神经病变": {
+  "label": "Check",
+  "canonical": "对于周围神经病变"
+ },
+ "应检测CBC": {
+  "label": "Check",
+  "canonical": "应检测CBC"
+ },
+ "血糖水平和电解质": {
+  "label": "Check",
+  "canonical": "血糖水平和电解质"
+ },
+ "以及叶酸": {
+  "label": "Check",
+  "canonical": "以及叶酸"
+ },
+ "B12和TSH水平": {
+  "label": "Check",
+  "canonical": "B12和TSH水平"
+ },
+ "针对老年人的缺陷情况制定": {
+  "label": "Prevent",
+  "canonical": "针对老年人的缺陷情况制定"
+ },
+ "由经培训的专业人员提供": {
+  "label": "Prevent",
+  "canonical": "由经培训的专业人员提供"
+ },
+ "有足够的平衡训练内容": {
+  "label": "Prevent",
+  "canonical": "有足够的平衡训练内容"
+ },
+ "可提供长期训练（例如≥4个月）": {
+  "label": "Prevent",
+  "canonical": "可提供长期训练（例如≥4个月）"
+ },
+ "与家人或朋友经常联系": {
+  "label": "Prevent",
+  "canonical": "与家人或朋友经常联系"
+ },
+ "可以从地板上接通电话": {
+  "label": "Prevent",
+  "canonical": "可以从地板上接通电话"
+ },
+ "远程报警": {
+  "label": "Prevent",
+  "canonical": "远程报警"
+ },
+ "一种可穿戴式警报装置": {
+  "label": "Prevent",
+  "canonical": "一种可穿戴式警报装置"
+ },
+ "运动检测器（监视不活动或不安全的运动转换）": {
+  "label": "Prevent",
+  "canonical": "运动检测器（监视不活动或不安全的运动转换）"
+ },
+ "老年患者的全面评估": {
+  "label": "Disease",
+  "canonical": "老年患者的全面评估"
+ },
+ "正常 = 3 ± 2": {
+  "label": "Check",
+  "canonical": "正常 = 3 ± 2"
+ },
+ "轻度抑郁＝ 7 ± 3": {
+  "label": "Check",
+  "canonical": "轻度抑郁＝ 7 ± 3"
+ },
+ "非常抑郁 = 12 ± 2": {
+  "label": "Check",
+  "canonical": "非常抑郁 = 12 ± 2"
+ },
+ "近期严重头部外伤": {
+  "label": "Check",
+  "canonical": "近期严重头部外伤"
+ },
+ "任何颅神经功能障碍（包括感音神经性听力损失或急性眩晕）": {
+  "label": "Check",
+  "canonical": "任何颅神经功能障碍（包括感音神经性听力损失或急性眩晕）"
+ },
+ "耳或耳周组织红斑": {
+  "label": "Check",
+  "canonical": "耳或耳周组织红斑"
+ },
+ "糖尿病或免疫功能低下": {
+  "label": "Check",
+  "canonical": "糖尿病或免疫功能低下"
+ },
+ "眩晕和耳鸣（内耳疾病）": {
+  "label": "Check",
+  "canonical": "眩晕和耳鸣（内耳疾病）"
+ },
+ "颅神经缺损（涉及颅底的疾病": {
+  "label": "Check",
+  "canonical": "颅神经缺损（涉及颅底的疾病"
+ },
+ "如感染或肿瘤）": {
+  "label": "Check",
+  "canonical": "如感染或肿瘤）"
+ },
+ "耳或耳周组织红斑和触痛（严重感染）": {
+  "label": "Check",
+  "canonical": "耳或耳周组织红斑和触痛（严重感染）"
+ },
+ "糖尿病或免疫功能低下状态 或慢性肾病": {
+  "label": "Check",
+  "canonical": "糖尿病或免疫功能低下状态 或慢性肾病"
+ },
+ "乳突区红肿及波动感和耳廓前突": {
+  "label": "Check",
+  "canonical": "乳突区红肿及波动感和耳廓前突"
+ },
+ "外耳道口严重肿胀": {
+  "label": "Check",
+  "canonical": "外耳道口严重肿胀"
+ },
+ "慢性疼痛": {
+  "label": "Check",
+  "canonical": "慢性疼痛"
+ },
+ "特别是伴有其他头颈部症状时": {
+  "label": "Check",
+  "canonical": "特别是伴有其他头颈部症状时"
+ },
+ "将患者从睡梦中惊醒的疼痛": {
+  "label": "Check",
+  "canonical": "将患者从睡梦中惊醒的疼痛"
+ },
+ "耳部疾病评估": {
+  "label": "Disease",
+  "canonical": "耳部疾病评估"
+ },
+ "耳部": {
+  "label": "Check",
+  "canonical": "耳部"
+ },
+ "头部或两者的外伤": {
+  "label": "Check",
+  "canonical": "头部或两者的外伤"
+ },
+ "慢性感染": {
+  "label": "Check",
+  "canonical": "慢性感染"
+ },
+ "耳鸣（持续性或搏动性）": {
+  "label": "Check",
+  "canonical": "耳鸣（持续性或搏动性）"
+ },
+ "眩晕": {
+  "label": "Check",
+  "canonical": "眩晕"
+ },
+ "面神经麻痹": {
+  "label": "Check",
+  "canonical": "面神经麻痹"
+ },
+ "原因不明的耳痛": {
+  "label": "Check",
+  "canonical": "原因不明的耳痛"
+ },
+ "耳鸣": {
+  "label": "Disease",
+  "canonical": "耳鸣"
+ },
+ "杂音": {
+  "label": "Check",
+  "canonical": "杂音"
+ },
+ "特别是耳或颅骨周围的": {
+  "label": "Check",
+  "canonical": "特别是耳或颅骨周围的"
+ },
+ "除听力损失以外的伴随的神经系统症状或体征": {
+  "label": "Check",
+  "canonical": "除听力损失以外的伴随的神经系统症状或体征"
+ },
+ "单侧耳鸣": {
+  "label": "Check",
+  "canonical": "单侧耳鸣"
+ },
+ "客观性耳鸣（检查者可听见）": {
+  "label": "Check",
+  "canonical": "客观性耳鸣（检查者可听见）"
+ },
+ "肉毒中毒": {
+  "label": "Disease",
+  "canonical": "肉毒中毒"
+ },
+ "模糊或复视": {
+  "label": "Symptom",
+  "canonical": "模糊或复视"
+ },
+ "眼睑下垂": {
+  "label": "Symptom",
+  "canonical": "眼睑下垂"
+ },
+ "言语不清": {
+  "label": "Symptom",
+  "canonical": "言语不清"
+ },
+ "膈肌麻痹引起的呼吸衰竭": {
+  "label": "Symptom",
+  "canonical": "膈肌麻痹引起的呼吸衰竭"
+ },
+ "肺部和其他院内感染": {
+  "label": "Symptom",
+  "canonical": "肺部和其他院内感染"
+ },
+ "毒素检测": {
+  "label": "Check",
+  "canonical": "毒素检测"
+ },
+ "有时使用肌电图": {
+  "label": "Check",
+  "canonical": "有时使用肌电图"
+ },
+ "肘关节评估": {
+  "label": "Disease",
+  "canonical": "肘关节评估"
+ },
+ "肝损伤": {
+  "label": "Disease",
+  "canonical": "肝损伤"
+ },
+ "影像学（CT或超声检查）": {
+  "label": "Check",
+  "canonical": "影像学（CT或超声检查）"
+ },
+ "肝脏疾病患者的评估": {
+  "label": "Disease",
+  "canonical": "肝脏疾病患者的评估"
+ },
+ "肥厚性心肌病心律失常": {
+  "label": "Disease",
+  "canonical": "肥厚性心肌病心律失常"
+ },
+ "包括三代家族史": {
+  "label": "Check",
+  "canonical": "包括三代家族史"
+ },
+ "通常还有心脏MRI": {
+  "label": "Check",
+  "canonical": "通常还有心脏MRI"
+ },
+ "动态心律监测": {
+  "label": "Check",
+  "canonical": "动态心律监测"
+ },
+ "对于其他儿童和青少年：最迟应自青春期开始": {
+  "label": "Check",
+  "canonical": "对于其他儿童和青少年：最迟应自青春期开始"
+ },
+ "此后每 2～3 年监测一次": {
+  "label": "Check",
+  "canonical": "此后每 2～3 年监测一次"
+ },
+ "对于成人：自家族成员确诊时开始": {
+  "label": "Check",
+  "canonical": "对于成人：自家族成员确诊时开始"
+ },
+ "此后每 3～5 年监测一次": {
+  "label": "Check",
+  "canonical": "此后每 3～5 年监测一次"
+ },
+ "肥大细胞增多症与肥大细胞活化综合征": {
+  "label": "Disease",
+  "canonical": "肥大细胞增多症与肥大细胞活化综合征"
+ },
+ "温度变化": {
+  "label": "Symptom",
+  "canonical": "温度变化"
+ },
+ "与衣服或其他材料接触": {
+  "label": "Symptom",
+  "canonical": "与衣服或其他材料接触"
+ },
+ "一些药物的使用": {
+  "label": "Symptom",
+  "canonical": "一些药物的使用"
+ },
+ "包括非甾体抗炎药（NSAIDs）": {
+  "label": "Symptom",
+  "canonical": "包括非甾体抗炎药（NSAIDs）"
+ },
+ "摄入热饮": {
+  "label": "Symptom",
+  "canonical": "摄入热饮"
+ },
+ "辛辣食物或酒精": {
+  "label": "Symptom",
+  "canonical": "辛辣食物或酒精"
+ },
+ "骨髓活检": {
+  "label": "Check",
+  "canonical": "骨髓活检"
+ },
+ "血清类胰蛋白酶水平（基线和症状期间": {
+  "label": "Check",
+  "canonical": "血清类胰蛋白酶水平（基线和症状期间"
+ },
+ "如果可能）": {
+  "label": "Check",
+  "canonical": "如果可能）"
+ },
+ "骨髓活检切片或抽吸液中>25%的肥大细胞有不典型的形态或纺锤形": {
+  "label": "Check",
+  "canonical": "骨髓活检切片或抽吸液中>25%的肥大细胞有不典型的形态或纺锤形"
+ },
+ "表达表面标志物CD2": {
+  "label": "Check",
+  "canonical": "表达表面标志物CD2"
+ },
+ "CD25或两者的骨髓或其他皮外肥大细胞": {
+  "label": "Check",
+  "canonical": "CD25或两者的骨髓或其他皮外肥大细胞"
+ },
+ "与肥大细胞脱颗粒和肥大细胞介质释放相符的症状": {
+  "label": "Check",
+  "canonical": "与肥大细胞脱颗粒和肥大细胞介质释放相符的症状"
+ },
+ "抗肥大细胞疗法临床反应阳性": {
+  "label": "Check",
+  "canonical": "抗肥大细胞疗法临床反应阳性"
+ },
+ "肩关节评估": {
+  "label": "Disease",
+  "canonical": "肩关节评估"
+ },
+ "触诊是否有压痛和皮温升高": {
+  "label": "Check",
+  "canonical": "触诊是否有压痛和皮温升高"
+ },
+ "运动范围和强度检查": {
+  "label": "Check",
+  "canonical": "运动范围和强度检查"
+ },
+ "肺不张": {
+  "label": "Disease",
+  "canonical": "肺不张"
+ },
+ "胸部X光片": {
+  "label": "Check",
+  "canonical": "胸部X光片"
+ },
+ "或者特别是在病情较轻的情况下": {
+  "label": "Check",
+  "canonical": "或者特别是在病情较轻的情况下"
+ },
+ "胸部CT": {
+  "label": "Check",
+  "canonical": "胸部CT"
+ },
+ "肺部疾病患者的评估": {
+  "label": "Disease",
+  "canonical": "肺部疾病患者的评估"
+ },
+ "呼吸困难和低氧血症的体征（如呼吸急促": {
+  "label": "Check",
+  "canonical": "呼吸困难和低氧血症的体征（如呼吸急促"
+ },
+ "发绀": {
+  "label": "Check",
+  "canonical": "发绀"
+ },
+ "辅助呼吸肌的使用等）": {
+  "label": "Check",
+  "canonical": "辅助呼吸肌的使用等）"
+ },
+ "可能为慢性肺部疾病的体征（如杵状指［趾］": {
+  "label": "Check",
+  "canonical": "可能为慢性肺部疾病的体征（如杵状指［趾］"
+ },
+ "颈静脉压升高": {
+  "label": "Check",
+  "canonical": "颈静脉压升高"
+ },
+ "足部水肿）": {
+  "label": "Check",
+  "canonical": "足部水肿）"
+ },
+ "胸壁畸形": {
+  "label": "Check",
+  "canonical": "胸壁畸形"
+ },
+ "异常呼吸模式（如呼气时间延长": {
+  "label": "Check",
+  "canonical": "异常呼吸模式（如呼气时间延长"
+ },
+ "陈-施呼吸": {
+  "label": "Check",
+  "canonical": "陈-施呼吸"
+ },
+ "库斯莫尔呼吸）": {
+  "label": "Check",
+  "canonical": "库斯莫尔呼吸）"
+ },
+ "库斯莫尔呼吸是代谢性酸中毒时发生的深而规则的呼吸": {
+  "label": "Check",
+  "canonical": "库斯莫尔呼吸是代谢性酸中毒时发生的深而规则的呼吸"
+ },
+ "呼吸音的性质和音量": {
+  "label": "Check",
+  "canonical": "呼吸音的性质和音量"
+ },
+ "有无语音传导": {
+  "label": "Check",
+  "canonical": "有无语音传导"
+ },
+ "胸膜摩擦音": {
+  "label": "Check",
+  "canonical": "胸膜摩擦音"
+ },
+ "吱鸣音是在呼吸吸气末期听到的高调": {
+  "label": "Check",
+  "canonical": "吱鸣音是在呼吸吸气末期听到的高调"
+ },
+ "乐性肺音": {
+  "label": "Check",
+  "canonical": "乐性肺音"
+ },
+ "见于间质性肺病": {
+  "label": "Check",
+  "canonical": "见于间质性肺病"
+ },
+ "肺炎及某些小气道疾病": {
+  "label": "Check",
+  "canonical": "肺炎及某些小气道疾病"
+ },
+ "肾上腺性男性化": {
+  "label": "Disease",
+  "canonical": "肾上腺性男性化"
+ },
+ "尿液中脱氢表雄酮（DHEA）及其硫酸盐（DHEAS）": {
+  "label": "Check",
+  "canonical": "尿液中脱氢表雄酮（DHEA）及其硫酸盐（DHEAS）"
+ },
+ "孕三醇和皮质醇的水平": {
+  "label": "Check",
+  "canonical": "孕三醇和皮质醇的水平"
+ },
+ "血浆激素水平检测": {
+  "label": "Check",
+  "canonical": "血浆激素水平检测"
+ },
+ "包括：睾酮": {
+  "label": "Check",
+  "canonical": "包括：睾酮"
+ },
+ "脱氢表雄酮": {
+  "label": "Check",
+  "canonical": "脱氢表雄酮"
+ },
+ "硫酸脱氢表雄酮": {
+  "label": "Check",
+  "canonical": "硫酸脱氢表雄酮"
+ },
+ "雄烯二酮和17-羟孕酮": {
+  "label": "Check",
+  "canonical": "雄烯二酮和17-羟孕酮"
+ },
+ "有时促肾上腺皮质激素 (ACTH) 刺激试验": {
+  "label": "Check",
+  "canonical": "有时促肾上腺皮质激素 (ACTH) 刺激试验"
+ },
+ "肾性贫血": {
+  "label": "Disease",
+  "canonical": "肾性贫血"
+ },
+ "网织红细胞计数和外周涂片": {
+  "label": "Check",
+  "canonical": "网织红细胞计数和外周涂片"
+ },
+ "肾脏疾病患者的评估": {
+  "label": "Disease",
+  "canonical": "肾脏疾病患者的评估"
+ },
+ "皮脂腺和外分泌汗腺萎缩导致的干燥症": {
+  "label": "Check",
+  "canonical": "皮脂腺和外分泌汗腺萎缩导致的干燥症"
+ },
+ "贫血导致的苍白": {
+  "label": "Check",
+  "canonical": "贫血导致的苍白"
+ },
+ "黑色素沉积导致的色素过度沉着": {
+  "label": "Check",
+  "canonical": "黑色素沉积导致的色素过度沉着"
+ },
+ "尿色素沉积导致的皮肤发黄或呈黄褐色": {
+  "label": "Check",
+  "canonical": "尿色素沉积导致的皮肤发黄或呈黄褐色"
+ },
+ "血小板功能障碍导致的瘀点瘀斑": {
+  "label": "Check",
+  "canonical": "血小板功能障碍导致的瘀点瘀斑"
+ },
+ "高磷血症或尿毒症所致瘙痒引起的抓痕": {
+  "label": "Check",
+  "canonical": "高磷血症或尿毒症所致瘙痒引起的抓痕"
+ },
+ "慢性肝衰竭": {
+  "label": "Check",
+  "canonical": "慢性肝衰竭"
+ },
+ "二氧化碳麻醉": {
+  "label": "Check",
+  "canonical": "二氧化碳麻醉"
+ },
+ "中毒性脑病": {
+  "label": "Check",
+  "canonical": "中毒性脑病"
+ },
+ "对疑似或确诊肾病患者的尿液分析和尿白蛋白排泄检测": {
+  "label": "Check",
+  "canonical": "对疑似或确诊肾病患者的尿液分析和尿白蛋白排泄检测"
+ },
+ "血清肌酐水平联合估算肾小球滤过率（eGFR）及电解质（基础代谢组套）": {
+  "label": "Check",
+  "canonical": "血清肌酐水平联合估算肾小球滤过率（eGFR）及电解质（基础代谢组套）"
+ },
+ "检查尿液的颜色和外观": {
+  "label": "Check",
+  "canonical": "检查尿液的颜色和外观"
+ },
+ "气味": {
+  "label": "Check",
+  "canonical": "气味"
+ },
+ "显微镜检查尿液管型": {
+  "label": "Check",
+  "canonical": "显微镜检查尿液管型"
+ },
+ "晶体和细胞（尿沉渣）": {
+  "label": "Check",
+  "canonical": "晶体和细胞（尿沉渣）"
+ },
+ "高pH（>9）": {
+  "label": "Check",
+  "canonical": "高pH（>9）"
+ },
+ "有细胞存在": {
+  "label": "Check",
+  "canonical": "有细胞存在"
+ },
+ "造影剂": {
+  "label": "Check",
+  "canonical": "造影剂"
+ },
+ "浓缩尿": {
+  "label": "Check",
+  "canonical": "浓缩尿"
+ },
+ "抗坏血酸（维生素C）": {
+  "label": "Check",
+  "canonical": "抗坏血酸（维生素C）"
+ },
+ "在饮食中或作为维生素补充剂": {
+  "label": "Check",
+  "canonical": "在饮食中或作为维生素补充剂"
+ },
+ "酮体": {
+  "label": "Check",
+  "canonical": "酮体"
+ },
+ "胎儿和新生儿溶血性疾病": {
+  "label": "Disease",
+  "canonical": "胎儿和新生儿溶血性疾病"
+ },
+ "母亲血型": {
+  "label": "Check",
+  "canonical": "母亲血型"
+ },
+ "Rh血型以及反射性抗体筛查": {
+  "label": "Check",
+  "canonical": "Rh血型以及反射性抗体筛查"
+ },
+ "对高危孕妇连续测定抗体并测定其胎儿大脑中动脉血流": {
+  "label": "Check",
+  "canonical": "对高危孕妇连续测定抗体并测定其胎儿大脑中动脉血流"
+ },
+ "无细胞胎儿DNA筛查": {
+  "label": "Check",
+  "canonical": "无细胞胎儿DNA筛查"
+ },
+ "妊娠 28 周（或 28 周和 34 周）": {
+  "label": "Prevent",
+  "canonical": "妊娠 28 周（或 28 周和 34 周）"
+ },
+ "妊娠丢失或终止妊娠后 72 小时内（妊娠": {
+  "label": "Prevent",
+  "canonical": "妊娠丢失或终止妊娠后 72 小时内（妊娠"
+ },
+ "任何阴道流血发生后": {
+  "label": "Prevent",
+  "canonical": "任何阴道流血发生后"
+ },
+ "羊膜穿刺术或绒毛取样后": {
+  "label": "Prevent",
+  "canonical": "羊膜穿刺术或绒毛取样后"
+ },
+ "孕龄≥12周且": {
+  "label": "Prevent",
+  "canonical": "孕龄≥12周且"
+ },
+ "异位妊娠": {
+  "label": "Prevent",
+  "canonical": "异位妊娠"
+ },
+ "绒毛膜取样或羊膜穿刺术": {
+  "label": "Prevent",
+  "canonical": "绒毛膜取样或羊膜穿刺术"
+ },
+ "妊娠中期或晚期胎儿死亡": {
+  "label": "Prevent",
+  "canonical": "妊娠中期或晚期胎儿死亡"
+ },
+ "妊娠中期或晚期（分娩前）阴道流血": {
+  "label": "Prevent",
+  "canonical": "妊娠中期或晚期（分娩前）阴道流血"
+ },
+ "腹部闭合性损伤": {
+  "label": "Prevent",
+  "canonical": "腹部闭合性损伤"
+ },
+ "外倒转术": {
+  "label": "Prevent",
+  "canonical": "外倒转术"
+ },
+ "脑炎": {
+  "label": "Disease",
+  "canonical": "脑炎"
+ },
+ "脑脊液（CSF）检测": {
+  "label": "Check",
+  "canonical": "脑脊液（CSF）检测"
+ },
+ "病情正在恶化": {
+  "label": "Check",
+  "canonical": "病情正在恶化"
+ },
+ "对阿昔洛韦或其他抗菌药物治疗反应不佳": {
+  "label": "Check",
+  "canonical": "对阿昔洛韦或其他抗菌药物治疗反应不佳"
+ },
+ "存在尚未确诊的病变": {
+  "label": "Check",
+  "canonical": "存在尚未确诊的病变"
+ },
+ "脾损伤": {
+  "label": "Disease",
+  "canonical": "脾损伤"
+ },
+ "腕关节评估": {
+  "label": "Disease",
+  "canonical": "腕关节评估"
+ },
+ "腹内脓肿": {
+  "label": "Disease",
+  "canonical": "腹内脓肿"
+ },
+ "很少用核素扫描": {
+  "label": "Check",
+  "canonical": "很少用核素扫描"
+ },
+ "腹壁疝": {
+  "label": "Disease",
+  "canonical": "腹壁疝"
+ },
+ "除非体格检查已明确诊断": {
+  "label": "Check",
+  "canonical": "除非体格检查已明确诊断"
+ },
+ "否则需进行超声或CT检查": {
+  "label": "Check",
+  "canonical": "否则需进行超声或CT检查"
+ },
+ "有时进行腹水实验室检测以确定腹水病因": {
+  "label": "Check",
+  "canonical": "有时进行腹水实验室检测以确定腹水病因"
+ },
+ "初次诊断的腹水": {
+  "label": "Check",
+  "canonical": "初次诊断的腹水"
+ },
+ "腹水病因不明": {
+  "label": "Check",
+  "canonical": "腹水病因不明"
+ },
+ "怀疑SBP": {
+  "label": "Check",
+  "canonical": "怀疑SBP"
+ },
+ "腹腔和盆腔梭状芽胞杆菌感染": {
+  "label": "Disease",
+  "canonical": "腹腔和盆腔梭状芽胞杆菌感染"
+ },
+ "腹部创伤概述": {
+  "label": "Disease",
+  "canonical": "腹部创伤概述"
+ },
+ "通常进行CT或超声检查": {
+  "label": "Check",
+  "canonical": "通常进行CT或超声检查"
+ },
+ "腹膜炎": {
+  "label": "Check",
+  "canonical": "腹膜炎"
+ },
+ "因腹部创伤导致的血液动力学不稳定": {
+  "label": "Check",
+  "canonical": "因腹部创伤导致的血液动力学不稳定"
+ },
+ "火器伤（大部分）": {
+  "label": "Check",
+  "canonical": "火器伤（大部分）"
+ },
+ "内脏脱出": {
+  "label": "Check",
+  "canonical": "内脏脱出"
+ },
+ "影像学检查（超声": {
+  "label": "Check",
+  "canonical": "影像学检查（超声"
+ },
+ "CT）": {
+  "label": "Check",
+  "canonical": "CT）"
+ },
+ "操作（伤口探查": {
+  "label": "Check",
+  "canonical": "操作（伤口探查"
+ },
+ "诊断性腹腔灌洗术[DPL]）": {
+  "label": "Check",
+  "canonical": "诊断性腹腔灌洗术[DPL]）"
+ },
+ "膝关节评估": {
+  "label": "Disease",
+  "canonical": "膝关节评估"
+ },
+ "自主神经病": {
+  "label": "Disease",
+  "canonical": "自主神经病"
+ },
+ "有时需要进行实验室评估": {
+  "label": "Check",
+  "canonical": "有时需要进行实验室评估"
+ },
+ "自主神经系统概述": {
+  "label": "Disease",
+  "canonical": "自主神经系统概述"
+ },
+ "热耐受不良": {
+  "label": "Check",
+  "canonical": "热耐受不良"
+ },
+ "尿便功能障碍": {
+  "label": "Check",
+  "canonical": "尿便功能障碍"
+ },
+ "性功能障碍": {
+  "label": "Check",
+  "canonical": "性功能障碍"
+ },
+ "包括男性勃起功能障碍": {
+  "label": "Check",
+  "canonical": "包括男性勃起功能障碍"
+ },
+ "致心律失常性右心室心肌病及其变异型": {
+  "label": "Disease",
+  "canonical": "致心律失常性右心室心肌病及其变异型"
+ },
+ "有时需要进行信号平均心电图": {
+  "label": "Check",
+  "canonical": "有时需要进行信号平均心电图"
+ },
+ "心脏成像（例如": {
+  "label": "Check",
+  "canonical": "心脏成像（例如"
+ },
+ "心脏CT": {
+  "label": "Check",
+  "canonical": "心脏CT"
+ },
+ "心脏MRI": {
+  "label": "Check",
+  "canonical": "心脏MRI"
+ },
+ "右心室造影）": {
+  "label": "Check",
+  "canonical": "右心室造影）"
+ },
+ "有时进行右心室活检": {
+  "label": "Check",
+  "canonical": "有时进行右心室活检"
+ },
+ "心室活检显示心肌细胞被纤维组织": {
+  "label": "Check",
+  "canonical": "心室活检显示心肌细胞被纤维组织"
+ },
+ "脂肪组织或两者所替代": {
+  "label": "Check",
+  "canonical": "脂肪组织或两者所替代"
+ },
+ "心电图复极变化": {
+  "label": "Check",
+  "canonical": "心电图复极变化"
+ },
+ "包括右心前区T波倒置": {
+  "label": "Check",
+  "canonical": "包括右心前区T波倒置"
+ },
+ "心电图去极化改变包括右心前区ε波": {
+  "label": "Check",
+  "canonical": "心电图去极化改变包括右心前区ε波"
+ },
+ "显示晚期电位的信号平均心电图": {
+  "label": "Check",
+  "canonical": "显示晚期电位的信号平均心电图"
+ },
+ "已证实的室性心律失常": {
+  "label": "Check",
+  "canonical": "已证实的室性心律失常"
+ },
+ "起源于心室瘢痕（最常见于右心室）": {
+  "label": "Check",
+  "canonical": "起源于心室瘢痕（最常见于右心室）"
+ },
+ "ARVC或其变异型": {
+  "label": "Check",
+  "canonical": "ARVC或其变异型"
+ },
+ "或猝死的家族史": {
+  "label": "Check",
+  "canonical": "或猝死的家族史"
+ },
+ "鉴定与ARVC或其变异型相关的基因突变": {
+  "label": "Check",
+  "canonical": "鉴定与ARVC或其变异型相关的基因突变"
+ },
+ "踌躇": {
+  "label": "Symptom",
+  "canonical": "踌躇"
+ },
+ "间歇性": {
+  "label": "Symptom",
+  "canonical": "间歇性"
+ },
+ "长期憋尿": {
+  "label": "Symptom",
+  "canonical": "长期憋尿"
+ },
+ "制动": {
+  "label": "Symptom",
+  "canonical": "制动"
+ },
+ "受寒": {
+  "label": "Symptom",
+  "canonical": "受寒"
+ },
+ "使用麻醉药": {
+  "label": "Symptom",
+  "canonical": "使用麻醉药"
+ },
+ "抗胆碱能药": {
+  "label": "Symptom",
+  "canonical": "抗胆碱能药"
+ },
+ "拟交感神经药": {
+  "label": "Symptom",
+  "canonical": "拟交感神经药"
+ },
+ "阿片类药或饮酒": {
+  "label": "Symptom",
+  "canonical": "阿片类药或饮酒"
+ },
+ "泌尿道感染引起前列腺肿大": {
+  "label": "Symptom",
+  "canonical": "泌尿道感染引起前列腺肿大"
+ },
+ "症状轻微：1~7分": {
+  "label": "Symptom",
+  "canonical": "症状轻微：1~7分"
+ },
+ "症状中等：8~19分": {
+  "label": "Symptom",
+  "canonical": "症状中等：8~19分"
+ },
+ "症状严重：20~35分": {
+  "label": "Symptom",
+  "canonical": "症状严重：20~35分"
+ },
+ "0 = 欣喜": {
+  "label": "Symptom",
+  "canonical": "0 = 欣喜"
+ },
+ "1 = 满意": {
+  "label": "Symptom",
+  "canonical": "1 = 满意"
+ },
+ "2 = 大多满意": {
+  "label": "Symptom",
+  "canonical": "2 = 大多满意"
+ },
+ "3 = 满意与不满意各占一半": {
+  "label": "Symptom",
+  "canonical": "3 = 满意与不满意各占一半"
+ },
+ "4 = 大多不满意": {
+  "label": "Symptom",
+  "canonical": "4 = 大多不满意"
+ },
+ "5 = 不高兴": {
+  "label": "Symptom",
+  "canonical": "5 = 不高兴"
+ },
+ "6 = 糟糕": {
+  "label": "Symptom",
+  "canonical": "6 = 糟糕"
+ },
+ "良性前列腺增生（BPH）的下尿路症状": {
+  "label": "Check",
+  "canonical": "良性前列腺增生（BPH）的下尿路症状"
+ },
+ "直肠指检（DRE）": {
+  "label": "Check",
+  "canonical": "直肠指检（DRE）"
+ },
+ "尿检与尿液培养": {
+  "label": "Check",
+  "canonical": "尿检与尿液培养"
+ },
+ "前列腺特异性抗原水平": {
+  "label": "Check",
+  "canonical": "前列腺特异性抗原水平"
+ },
+ "尿流速计与膀胱超声": {
+  "label": "Check",
+  "canonical": "尿流速计与膀胱超声"
+ },
+ "包括前列腺的CT": {
+  "label": "Check",
+  "canonical": "包括前列腺的CT"
+ },
+ "超声或MRI成像（即骨盆视图）": {
+  "label": "Check",
+  "canonical": "超声或MRI成像（即骨盆视图）"
+ },
+ "血管性水肿（面部": {
+  "label": "Check",
+  "canonical": "血管性水肿（面部"
+ },
+ "嘴唇或舌头肿胀）": {
+  "label": "Check",
+  "canonical": "嘴唇或舌头肿胀）"
+ },
+ "哮鸣或其他呼吸窘迫的迹象": {
+  "label": "Check",
+  "canonical": "哮鸣或其他呼吸窘迫的迹象"
+ },
+ "色素沉着性皮损": {
+  "label": "Check",
+  "canonical": "色素沉着性皮损"
+ },
+ "溃疡或持续>48小时的风团": {
+  "label": "Check",
+  "canonical": "溃疡或持续>48小时的风团"
+ },
+ "系统疾病体征（如发热": {
+  "label": "Check",
+  "canonical": "系统疾病体征（如发热"
+ },
+ "淋巴结肿大": {
+  "label": "Check",
+  "canonical": "淋巴结肿大"
+ },
+ "恶病质）": {
+  "label": "Check",
+  "canonical": "恶病质）"
+ },
+ "药物不良反应": {
+  "label": "Disease",
+  "canonical": "药物不良反应"
+ },
+ "再激发的考虑": {
+  "label": "Check",
+  "canonical": "再激发的考虑"
+ },
+ "药物相关性颌骨坏死": {
+  "label": "Disease",
+  "canonical": "药物相关性颌骨坏死"
+ },
+ "药物超敏反应": {
+  "label": "Disease",
+  "canonical": "药物超敏反应"
+ },
+ "血清病": {
+  "label": "Symptom",
+  "canonical": "血清病"
+ },
+ "药物诱导免疫 溶血性贫血": {
+  "label": "Symptom",
+  "canonical": "药物诱导免疫 溶血性贫血"
+ },
+ "DRESS（伴有嗜酸性粒细胞增多和全身症状的药疹）": {
+  "label": "Symptom",
+  "canonical": "DRESS（伴有嗜酸性粒细胞增多和全身症状的药疹）"
+ },
+ "肺部的影响": {
+  "label": "Symptom",
+  "canonical": "肺部的影响"
+ },
+ "肾脏的影响": {
+  "label": "Symptom",
+  "canonical": "肾脏的影响"
+ },
+ "其他自身免疫现象": {
+  "label": "Symptom",
+  "canonical": "其他自身免疫现象"
+ },
+ "患者自述服用某种药物后随即出现反应": {
+  "label": "Check",
+  "canonical": "患者自述服用某种药物后随即出现反应"
+ },
+ "有时进行药物激发试验": {
+  "label": "Check",
+  "canonical": "有时进行药物激发试验"
+ },
+ "有时进行直接和间接抗球蛋白试验": {
+  "label": "Check",
+  "canonical": "有时进行直接和间接抗球蛋白试验"
+ },
+ "发病时间": {
+  "label": "Check",
+  "canonical": "发病时间"
+ },
+ "药物的已知作用": {
+  "label": "Check",
+  "canonical": "药物的已知作用"
+ },
+ "重复用药激发的结果": {
+  "label": "Check",
+  "canonical": "重复用药激发的结果"
+ },
+ "虐待老人": {
+  "label": "Disease",
+  "canonical": "虐待老人"
+ },
+ "受伤或疾病与寻求医学关注之间的时间延误": {
+  "label": "Check",
+  "canonical": "受伤或疾病与寻求医学关注之间的时间延误"
+ },
+ "患者与照护者的描述差异": {
+  "label": "Check",
+  "canonical": "患者与照护者的描述差异"
+ },
+ "与照护者解释不相符的严重受伤": {
+  "label": "Check",
+  "canonical": "与照护者解释不相符的严重受伤"
+ },
+ "患者或照护者给出的令人难以置信或含糊关于受伤的解释": {
+  "label": "Check",
+  "canonical": "患者或照护者给出的令人难以置信或含糊关于受伤的解释"
+ },
+ "尽管有合适的照护计划以及充足的资源": {
+  "label": "Check",
+  "canonical": "尽管有合适的照护计划以及充足的资源"
+ },
+ "因慢性病加重频繁急诊就诊": {
+  "label": "Check",
+  "canonical": "因慢性病加重频繁急诊就诊"
+ },
+ "功能受损的患者就医时照护人员不在场": {
+  "label": "Check",
+  "canonical": "功能受损的患者就医时照护人员不在场"
+ },
+ "与病史不相符的实验室检查发现": {
+  "label": "Check",
+  "canonical": "与病史不相符的实验室检查发现"
+ },
+ "照护者不愿接受家庭健康照护（例如家访护士）或将老年患者独自留给健康照护医务人员": {
+  "label": "Check",
+  "canonical": "照护者不愿接受家庭健康照护（例如家访护士）或将老年患者独自留给健康照护医务人员"
+ },
+ "往往在几分钟到几小时内发生": {
+  "label": "Symptom",
+  "canonical": "往往在几分钟到几小时内发生"
+ },
+ "可能伴随有其他急性过敏反应表现（如瘙痒": {
+  "label": "Symptom",
+  "canonical": "可能伴随有其他急性过敏反应表现（如瘙痒"
+ },
+ "潮红": {
+  "label": "Symptom",
+  "canonical": "潮红"
+ },
+ "支气管痉挛": {
+  "label": "Symptom",
+  "canonical": "支气管痉挛"
+ },
+ "过敏性休克）": {
+  "label": "Symptom",
+  "canonical": "过敏性休克）"
+ },
+ "往往在几小时到几天内发生": {
+  "label": "Symptom",
+  "canonical": "往往在几小时到几天内发生"
+ },
+ "不伴有其他过敏反应的表现": {
+  "label": "Symptom",
+  "canonical": "不伴有其他过敏反应的表现"
+ },
+ "角化棘皮瘤": {
+  "label": "Disease",
+  "canonical": "角化棘皮瘤"
+ },
+ "活检或切除": {
+  "label": "Check",
+  "canonical": "活检或切除"
+ },
+ "足部评估": {
+  "label": "Disease",
+  "canonical": "足部评估"
+ },
+ "踝关节的评估": {
+  "label": "Disease",
+  "canonical": "踝关节的评估"
+ },
+ "软组织梭菌感染": {
+  "label": "Disease",
+  "canonical": "软组织梭菌感染"
+ },
+ "革兰染色和细菌培养": {
+  "label": "Check",
+  "canonical": "革兰染色和细菌培养"
+ },
+ "革兰染色显示有大量细菌存在": {
+  "label": "Check",
+  "canonical": "革兰染色显示有大量细菌存在"
+ },
+ "渗出液中几乎看不到多形核中性粒细胞（PMN）": {
+  "label": "Check",
+  "canonical": "渗出液中几乎看不到多形核中性粒细胞（PMN）"
+ },
+ "苏丹染色可见游离脂肪球": {
+  "label": "Check",
+  "canonical": "苏丹染色可见游离脂肪球"
+ },
+ "过敏与特应性疾病概述": {
+  "label": "Disease",
+  "canonical": "过敏与特应性疾病概述"
+ },
+ "鼻塞（上呼吸道）": {
+  "label": "Symptom",
+  "canonical": "鼻塞（上呼吸道）"
+ },
+ "呼吸困难（下呼吸道）": {
+  "label": "Symptom",
+  "canonical": "呼吸困难（下呼吸道）"
+ },
+ "瘙痒（眼睛": {
+  "label": "Symptom",
+  "canonical": "瘙痒（眼睛"
+ },
+ "皮肤）": {
+  "label": "Symptom",
+  "canonical": "皮肤）"
+ },
+ "完善血常规（排查嗜酸性粒细胞升高）": {
+  "label": "Check",
+  "canonical": "完善血常规（排查嗜酸性粒细胞升高）"
+ },
+ "血清总 IgE 检测（非特异性筛查项目）": {
+  "label": "Check",
+  "canonical": "血清总 IgE 检测（非特异性筛查项目）"
+ },
+ "常进行皮肤试验和过敏原特异性血清IgE检测（特异性试验）": {
+  "label": "Check",
+  "canonical": "常进行皮肤试验和过敏原特异性血清IgE检测（特异性试验）"
+ },
+ "激发试验": {
+  "label": "Check",
+  "canonical": "激发试验"
+ },
+ "较少应用": {
+  "label": "Check",
+  "canonical": "较少应用"
+ },
+ "发作的频率": {
+  "label": "Check",
+  "canonical": "发作的频率"
+ },
+ "持续时间和随时间的变化情况": {
+  "label": "Check",
+  "canonical": "持续时间和随时间的变化情况"
+ },
+ "是否有相关的促发因素": {
+  "label": "Check",
+  "canonical": "是否有相关的促发因素"
+ },
+ "家族中有出现相似症状或有特应性疾病的家族史": {
+  "label": "Check",
+  "canonical": "家族中有出现相似症状或有特应性疾病的家族史"
+ },
+ "试验性治疗的效果": {
+  "label": "Check",
+  "canonical": "试验性治疗的效果"
+ },
+ "经皮点刺": {
+  "label": "Check",
+  "canonical": "经皮点刺"
+ },
+ "皮内试验": {
+  "label": "Check",
+  "canonical": "皮内试验"
+ },
+ "清除会积尘的物品": {
+  "label": "Prevent",
+  "canonical": "清除会积尘的物品"
+ },
+ "例如小摆设": {
+  "label": "Prevent",
+  "canonical": "例如小摆设"
+ },
+ "杂志": {
+  "label": "Prevent",
+  "canonical": "杂志"
+ },
+ "书籍和毛绒玩具": {
+  "label": "Prevent",
+  "canonical": "书籍和毛绒玩具"
+ },
+ "使用合成纤维枕头及防渗透的床垫罩": {
+  "label": "Prevent",
+  "canonical": "使用合成纤维枕头及防渗透的床垫罩"
+ },
+ "用热水勤洗床单": {
+  "label": "Prevent",
+  "canonical": "用热水勤洗床单"
+ },
+ "枕套及毛毯": {
+  "label": "Prevent",
+  "canonical": "枕套及毛毯"
+ },
+ "经常打扫房屋": {
+  "label": "Prevent",
+  "canonical": "经常打扫房屋"
+ },
+ "包括除尘": {
+  "label": "Prevent",
+  "canonical": "包括除尘"
+ },
+ "吸尘和湿拖地": {
+  "label": "Prevent",
+  "canonical": "吸尘和湿拖地"
+ },
+ "移除软垫家具": {
+  "label": "Prevent",
+  "canonical": "移除软垫家具"
+ },
+ "地毯或经常吸尘软垫家具和地毯": {
+  "label": "Prevent",
+  "canonical": "地毯或经常吸尘软垫家具和地毯"
+ },
+ "用百叶窗代替厚窗帘和遮光帘": {
+  "label": "Prevent",
+  "canonical": "用百叶窗代替厚窗帘和遮光帘"
+ },
+ "杀灭蟑螂以消除接触": {
+  "label": "Prevent",
+  "canonical": "杀灭蟑螂以消除接触"
+ },
+ "在地下室和其他通气不良": {
+  "label": "Prevent",
+  "canonical": "在地下室和其他通气不良"
+ },
+ "潮湿的房间里使用除湿设备": {
+  "label": "Prevent",
+  "canonical": "潮湿的房间里使用除湿设备"
+ },
+ "使用高效微粒空气（HEPA）吸尘器和过滤器": {
+  "label": "Prevent",
+  "canonical": "使用高效微粒空气（HEPA）吸尘器和过滤器"
+ },
+ "避免食物或药物诱因": {
+  "label": "Prevent",
+  "canonical": "避免食物或药物诱因"
+ },
+ "宠物限定饲养于固定房间或完全不入户饲养": {
+  "label": "Prevent",
+  "canonical": "宠物限定饲养于固定房间或完全不入户饲养"
+ },
+ "对于严重季节性过敏的人": {
+  "label": "Prevent",
+  "canonical": "对于严重季节性过敏的人"
+ },
+ "可以搬到没有过敏原的地区": {
+  "label": "Prevent",
+  "canonical": "可以搬到没有过敏原的地区"
+ },
+ "过敏性结膜炎": {
+  "label": "Disease",
+  "canonical": "过敏性结膜炎"
+ },
+ "双眼轻度至重度瘙痒": {
+  "label": "Symptom",
+  "canonical": "双眼轻度至重度瘙痒"
+ },
+ "时伴有灼热感": {
+  "label": "Symptom",
+  "canonical": "时伴有灼热感"
+ },
+ "结膜充血": {
+  "label": "Symptom",
+  "canonical": "结膜充血"
+ },
+ "光敏感（严重者畏光）": {
+  "label": "Symptom",
+  "canonical": "光敏感（严重者畏光）"
+ },
+ "眼睑水肿": {
+  "label": "Symptom",
+  "canonical": "眼睑水肿"
+ },
+ "水样或者纤维样分泌物": {
+  "label": "Symptom",
+  "canonical": "水样或者纤维样分泌物"
+ },
+ "需要时进行皮肤试验": {
+  "label": "Check",
+  "canonical": "需要时进行皮肤试验"
+ },
+ "过敏原特异的血清IgE检测或两者都做": {
+  "label": "Check",
+  "canonical": "过敏原特异的血清IgE检测或两者都做"
+ },
+ "有时脱敏治疗": {
+  "label": "Prevent",
+  "canonical": "有时脱敏治疗"
+ },
+ "选用合成纤维枕芯搭配防渗床笠": {
+  "label": "Prevent",
+  "canonical": "选用合成纤维枕芯搭配防渗床笠"
+ },
+ "地毯或者经常用吸尘器清理它们": {
+  "label": "Prevent",
+  "canonical": "地毯或者经常用吸尘器清理它们"
+ },
+ "将布艺窗帘和遮光帘替换为百叶窗": {
+  "label": "Prevent",
+  "canonical": "将布艺窗帘和遮光帘替换为百叶窗"
+ },
+ "使用高效微粒空气 (HEPA) 吸尘器和过滤器": {
+  "label": "Prevent",
+  "canonical": "使用高效微粒空气 (HEPA) 吸尘器和过滤器"
+ },
+ "限制宠物活动区域": {
+  "label": "Prevent",
+  "canonical": "限制宠物活动区域"
+ },
+ "或将宠物完全饲养在室外": {
+  "label": "Prevent",
+  "canonical": "或将宠物完全饲养在室外"
+ },
+ "症状严重": {
+  "label": "Prevent",
+  "canonical": "症状严重"
+ },
+ "无法避免过敏原": {
+  "label": "Prevent",
+  "canonical": "无法避免过敏原"
+ },
+ "药物治疗效果不佳": {
+  "label": "Prevent",
+  "canonical": "药物治疗效果不佳"
+ },
+ "适应性障碍": {
+  "label": "Disease",
+  "canonical": "适应性障碍"
+ },
+ "与压力源不成比例的明显困扰（考虑到文化和其他因素）": {
+  "label": "Check",
+  "canonical": "与压力源不成比例的明显困扰（考虑到文化和其他因素）"
+ },
+ "这些症状严重损害社交": {
+  "label": "Check",
+  "canonical": "这些症状严重损害社交"
+ },
+ "职业或其他重要功能领域": {
+  "label": "Check",
+  "canonical": "职业或其他重要功能领域"
+ },
+ "遗传性和获得性C1抑制剂缺乏或功能障碍": {
+  "label": "Disease",
+  "canonical": "遗传性和获得性C1抑制剂缺乏或功能障碍"
+ },
+ "补体水平检测": {
+  "label": "Check",
+  "canonical": "补体水平检测"
+ },
+ "C4水平低": {
+  "label": "Check",
+  "canonical": "C4水平低"
+ },
+ "即使在发作之间": {
+  "label": "Check",
+  "canonical": "即使在发作之间"
+ },
+ "C1抑制剂水平或功能下降": {
+  "label": "Check",
+  "canonical": "C1抑制剂水平或功能下降"
+ },
+ "获得性C1抑制剂 缺乏：C1q水平低": {
+  "label": "Check",
+  "canonical": "获得性C1抑制剂 缺乏：C1q水平低"
+ },
+ "3型遗传性C1抑制剂缺乏：C1抑制剂水平": {
+  "label": "Check",
+  "canonical": "3型遗传性C1抑制剂缺乏：C1抑制剂水平"
+ },
+ "C1抑制剂功能和C1q水平均正常": {
+  "label": "Check",
+  "canonical": "C1抑制剂功能和C1q水平均正常"
+ },
+ "血浆来源的C1抑制剂（人源）": {
+  "label": "Prevent",
+  "canonical": "血浆来源的C1抑制剂（人源）"
+ },
+ "Lanadelumab": {
+  "label": "Prevent",
+  "canonical": "Lanadelumab"
+ },
+ "贝洛特勒斯特(Berotralstat)": {
+  "label": "Prevent",
+  "canonical": "贝洛特勒斯特(Berotralstat)"
+ },
+ "加达西单抗": {
+  "label": "Prevent",
+  "canonical": "加达西单抗"
+ },
+ "弱效雄激素": {
+  "label": "Prevent",
+  "canonical": "弱效雄激素"
+ },
+ "抗纤溶药（如氨甲环酸）": {
+  "label": "Prevent",
+  "canonical": "抗纤溶药（如氨甲环酸）"
+ },
+ "酒精性肝病": {
+  "label": "Disease",
+  "canonical": "酒精性肝病"
+ },
+ "明确的饮酒史": {
+  "label": "Check",
+  "canonical": "明确的饮酒史"
+ },
+ "肝脏检查及全血细胞计数（CBC）": {
+  "label": "Check",
+  "canonical": "肝脏检查及全血细胞计数（CBC）"
+ },
+ "有时肝活检": {
+  "label": "Check",
+  "canonical": "有时肝活检"
+ },
+ "血清胆红素（反映分泌功能）": {
+  "label": "Check",
+  "canonical": "血清胆红素（反映分泌功能）"
+ },
+ "PT或INR反映合成功能": {
+  "label": "Check",
+  "canonical": "PT或INR反映合成功能"
+ },
+ "临床怀疑存在>1种病因导致的肝病（例如酒精性肝病合并病毒性肝炎）": {
+  "label": "Check",
+  "canonical": "临床怀疑存在>1种病因导致的肝病（例如酒精性肝病合并病毒性肝炎）"
+ },
+ "酸碱平衡紊乱": {
+  "label": "Disease",
+  "canonical": "酸碱平衡紊乱"
+ },
+ "动脉血气（ABG）": {
+  "label": "Check",
+  "canonical": "动脉血气（ABG）"
+ },
+ "血电解质": {
+  "label": "Check",
+  "canonical": "血电解质"
+ },
+ "阴离子间隙": {
+  "label": "Check",
+  "canonical": "阴离子间隙"
+ },
+ "代谢性酸中毒时": {
+  "label": "Check",
+  "canonical": "代谢性酸中毒时"
+ },
+ "应计算delta间隙": {
+  "label": "Check",
+  "canonical": "应计算delta间隙"
+ },
+ "并使用Winter公式": {
+  "label": "Check",
+  "canonical": "并使用Winter公式"
+ },
+ "寻找代偿性改变": {
+  "label": "Check",
+  "canonical": "寻找代偿性改变"
+ },
+ "Na：137": {
+  "label": "Check",
+  "canonical": "Na：137"
+ },
+ "K：3.8": {
+  "label": "Check",
+  "canonical": "K：3.8"
+ },
+ "Cl：90": {
+  "label": "Check",
+  "canonical": "Cl：90"
+ },
+ "HCO3−: 22": {
+  "label": "Check",
+  "canonical": "HCO3−: 22"
+ },
+ "pH：7.40": {
+  "label": "Check",
+  "canonical": "pH：7.40"
+ },
+ "Pco2:41": {
+  "label": "Check",
+  "canonical": "Pco2:41"
+ },
+ "Po2: 85": {
+  "label": "Check",
+  "canonical": "Po2: 85"
+ },
+ "重症患者中的躁动、意识模糊和神经肌肉阻滞问题": {
+  "label": "Disease",
+  "canonical": "重症患者中的躁动、意识模糊和神经肌肉阻滞问题"
+ },
+ "正常=警觉": {
+  "label": "Check",
+  "canonical": "正常=警觉"
+ },
+ "高度警觉=警醒": {
+  "label": "Check",
+  "canonical": "高度警觉=警醒"
+ },
+ "打瞌睡但易唤醒=嗜睡": {
+  "label": "Check",
+  "canonical": "打瞌睡但易唤醒=嗜睡"
+ },
+ "难以唤醒=昏睡": {
+  "label": "Check",
+  "canonical": "难以唤醒=昏睡"
+ },
+ "不能唤醒=昏迷": {
+  "label": "Check",
+  "canonical": "不能唤醒=昏迷"
+ },
+ "门体分流性脑病": {
+  "label": "Disease",
+  "canonical": "门体分流性脑病"
+ },
+ "有时需进行心理测评（用于检测轻微的神经精神功能缺损": {
+  "label": "Check",
+  "canonical": "有时需进行心理测评（用于检测轻微的神经精神功能缺损"
+ },
+ "以帮助确诊早期脑病）": {
+  "label": "Check",
+  "canonical": "以帮助确诊早期脑病）"
+ },
+ "通常氨水平": {
+  "label": "Check",
+  "canonical": "通常氨水平"
+ },
+ "除外其他可治疗的疾病": {
+  "label": "Check",
+  "canonical": "除外其他可治疗的疾病"
+ },
+ "门静脉高压": {
+  "label": "Disease",
+  "canonical": "门静脉高压"
+ },
+ "有时会使用超声": {
+  "label": "Check",
+  "canonical": "有时会使用超声"
+ },
+ "内窥镜检查或直接经颈静脉测量门静脉压力梯度": {
+  "label": "Check",
+  "canonical": "内窥镜检查或直接经颈静脉测量门静脉压力梯度"
+ },
+ "女孩到13岁还没有青春期体征（如乳房发育": {
+  "label": "Check",
+  "canonical": "女孩到13岁还没有青春期体征（如乳房发育"
+ },
+ "生长突增）": {
+  "label": "Check",
+  "canonical": "生长突增）"
+ },
+ "乳房初现（乳房开始发育）后3年": {
+  "label": "Check",
+  "canonical": "乳房初现（乳房开始发育）后3年"
+ },
+ "15岁（第二性征生长发育正常的患者）": {
+  "label": "Check",
+  "canonical": "15岁（第二性征生长发育正常的患者）"
+ },
+ "一年月经次数 38 天（少经）": {
+  "label": "Check",
+  "canonical": "一年月经次数 38 天（少经）"
+ },
+ "月经模式出现新的持续性变化（频率": {
+  "label": "Check",
+  "canonical": "月经模式出现新的持续性变化（频率"
+ },
+ "经量": {
+  "label": "Check",
+  "canonical": "经量"
+ },
+ "持续时间）": {
+  "label": "Check",
+  "canonical": "持续时间）"
+ },
+ "末次月经的第一天": {
+  "label": "Check",
+  "canonical": "末次月经的第一天"
+ },
+ "周期频率": {
+  "label": "Check",
+  "canonical": "周期频率"
+ },
+ "过去3至12个月的周期规律以及月经周期是否曾经规律过": {
+  "label": "Check",
+  "canonical": "过去3至12个月的周期规律以及月经周期是否曾经规律过"
+ },
+ "出血时间": {
+  "label": "Check",
+  "canonical": "出血时间"
+ },
+ "出血量": {
+  "label": "Check",
+  "canonical": "出血量"
+ },
+ "患者的饮食和运动习惯如何？": {
+  "label": "Check",
+  "canonical": "患者的饮食和运动习惯如何？"
+ },
+ "是否有潮热或其他更年期症状？": {
+  "label": "Check",
+  "canonical": "是否有潮热或其他更年期症状？"
+ },
+ "有乳头溢液吗？": {
+  "label": "Check",
+  "canonical": "有乳头溢液吗？"
+ },
+ "是否有盆腔感染史": {
+  "label": "Check",
+  "canonical": "是否有盆腔感染史"
+ },
+ "尤其是在进行宫腔手术（例如": {
+  "label": "Check",
+  "canonical": "尤其是在进行宫腔手术（例如"
+ },
+ "扩张和刮宫术）的情况下？": {
+  "label": "Check",
+  "canonical": "扩张和刮宫术）的情况下？"
+ },
+ "成长和发展的里程碑发生在什么年龄？": {
+  "label": "Check",
+  "canonical": "成长和发展的里程碑发生在什么年龄？"
+ },
+ "是否已发生月经初潮（以区分原发性与继发性闭经）？若已发生": {
+  "label": "Check",
+  "canonical": "是否已发生月经初潮（以区分原发性与继发性闭经）？若已发生"
+ },
+ "初潮年龄为多少？": {
+  "label": "Check",
+  "canonical": "初潮年龄为多少？"
+ },
+ "是否发生了青春期的变化（如乳房发育": {
+  "label": "Check",
+  "canonical": "是否发生了青春期的变化（如乳房发育"
+ },
+ "生长突增": {
+  "label": "Check",
+  "canonical": "生长突增"
+ },
+ "腋毛和阴毛的存在）？": {
+  "label": "Check",
+  "canonical": "腋毛和阴毛的存在）？"
+ },
+ "有没有先天性尿路异常？": {
+  "label": "Check",
+  "canonical": "有没有先天性尿路异常？"
+ },
+ "面部或体毛过多：多内分泌代谢性卵巢综合征": {
+  "label": "Check",
+  "canonical": "面部或体毛过多：多内分泌代谢性卵巢综合征"
+ },
+ "溢乳": {
+  "label": "Check",
+  "canonical": "溢乳"
+ },
+ "听力丧失和视野缺损：垂体疾病": {
+  "label": "Check",
+  "canonical": "听力丧失和视野缺损：垂体疾病"
+ },
+ "上腹部或脐周疼痛": {
+  "label": "Symptom",
+  "canonical": "上腹部或脐周疼痛"
+ },
+ "之后伴短暂恶心": {
+  "label": "Symptom",
+  "canonical": "之后伴短暂恶心"
+ },
+ "呕吐及厌食": {
+  "label": "Symptom",
+  "canonical": "呕吐及厌食"
+ },
+ "右下腹麦氏点（髂前上棘与脐之间连线中外1/3处）出现压痛及反跳痛": {
+  "label": "Symptom",
+  "canonical": "右下腹麦氏点（髂前上棘与脐之间连线中外1/3处）出现压痛及反跳痛"
+ },
+ "若有需要": {
+  "label": "Check",
+  "canonical": "若有需要"
+ },
+ "行腹部CT": {
+  "label": "Check",
+  "canonical": "行腹部CT"
+ },
+ "超声可作为CT的替代选择": {
+  "label": "Check",
+  "canonical": "超声可作为CT的替代选择"
+ },
+ "非典型纤维黄瘤": {
+  "label": "Disease",
+  "canonical": "非典型纤维黄瘤"
+ },
+ "非自杀性自伤": {
+  "label": "Disease",
+  "canonical": "非自杀性自伤"
+ },
+ "自杀行为的排除": {
+  "label": "Check",
+  "canonical": "自杀行为的排除"
+ },
+ "自伤行为评估": {
+  "label": "Check",
+  "canonical": "自伤行为评估"
+ },
+ "有5天或更多天的时间发生有意造成自身伤害": {
+  "label": "Check",
+  "canonical": "有5天或更多天的时间发生有意造成自身伤害"
+ },
+ "且无自杀意图": {
+  "label": "Check",
+  "canonical": "且无自杀意图"
+ },
+ "期望缓解负面情绪/认知状态": {
+  "label": "Check",
+  "canonical": "期望缓解负面情绪/认知状态"
+ },
+ "或创造积极感觉": {
+  "label": "Check",
+  "canonical": "或创造积极感觉"
+ },
+ "或解决人际问题": {
+  "label": "Check",
+  "canonical": "或解决人际问题"
+ },
+ "与人际困难或负面想法/情绪相关": {
+  "label": "Check",
+  "canonical": "与人际困难或负面想法/情绪相关"
+ },
+ "不被社会认可": {
+  "label": "Check",
+  "canonical": "不被社会认可"
+ },
+ "不限于咬指甲或抠痂皮": {
+  "label": "Check",
+  "canonical": "不限于咬指甲或抠痂皮"
+ },
+ "导致显著功能障碍和/或痛苦": {
+  "label": "Check",
+  "canonical": "导致显著功能障碍和/或痛苦"
+ },
+ "不能更好地用其他精神状况": {
+  "label": "Check",
+  "canonical": "不能更好地用其他精神状况"
+ },
+ "一般躯体疾病或物质使用/戒断来解释": {
+  "label": "Check",
+  "canonical": "一般躯体疾病或物质使用/戒断来解释"
+ },
+ "通过沟通表明他们已听取患者并认真对待患者的经历来验证患者的体验": {
+  "label": "Check",
+  "canonical": "通过沟通表明他们已听取患者并认真对待患者的经历来验证患者的体验"
+ },
+ "理解病人的情绪（例如": {
+  "label": "Check",
+  "canonical": "理解病人的情绪（例如"
+ },
+ "根据病人的情况确认病人的情绪和行为是可以理解的）": {
+  "label": "Check",
+  "canonical": "根据病人的情况确认病人的情绪和行为是可以理解的）"
+ },
+ "确定患者实施了何种类型的自伤以及有多少种类型的自伤": {
+  "label": "Check",
+  "canonical": "确定患者实施了何种类型的自伤以及有多少种类型的自伤"
+ },
+ "确定非自杀性自伤行为发生的频率及其持续时间": {
+  "label": "Check",
+  "canonical": "确定非自杀性自伤行为发生的频率及其持续时间"
+ },
+ "确定患者非自杀性自伤行为的功能": {
+  "label": "Check",
+  "canonical": "确定患者非自杀性自伤行为的功能"
+ },
+ "检查是否存在共病性精神障碍": {
+  "label": "Check",
+  "canonical": "检查是否存在共病性精神障碍"
+ },
+ "评估自杀未遂风险": {
+  "label": "Check",
+  "canonical": "评估自杀未遂风险"
+ },
+ "评估患者参与治疗的意愿程度": {
+  "label": "Check",
+  "canonical": "评估患者参与治疗的意愿程度"
+ },
+ "颈部肿块": {
+  "label": "Disease",
+  "canonical": "颈部肿块"
+ },
+ "肿块坚硬": {
+  "label": "Check",
+  "canonical": "肿块坚硬"
+ },
+ "固定": {
+  "label": "Check",
+  "canonical": "固定"
+ },
+ "肿块大小＞1.5厘米": {
+  "label": "Check",
+  "canonical": "肿块大小＞1.5厘米"
+ },
+ "表面皮肤溃疡": {
+  "label": "Check",
+  "canonical": "表面皮肤溃疡"
+ },
+ "老年患者出现新肿块": {
+  "label": "Check",
+  "canonical": "老年患者出现新肿块"
+ },
+ "存在口咽部病变（除外单纯咽炎和牙科感染）": {
+  "label": "Check",
+  "canonical": "存在口咽部病变（除外单纯咽炎和牙科感染）"
+ },
+ "持续声嘶或吞咽困难病史": {
+  "label": "Check",
+  "canonical": "持续声嘶或吞咽困难病史"
+ },
+ "食物过敏": {
+  "label": "Disease",
+  "canonical": "食物过敏"
+ },
+ "过敏原特异性血清IgE检测": {
+  "label": "Check",
+  "canonical": "过敏原特异性血清IgE检测"
+ },
+ "试验性排除食谱法（单独进行或在皮肤试验或过敏原特异性血清IgE检测后进行）": {
+  "label": "Check",
+  "canonical": "试验性排除食谱法（单独进行或在皮肤试验或过敏原特异性血清IgE检测后进行）"
+ },
+ "根据患者的饮食日记剔除患者怀疑会引起症状的食物": {
+  "label": "Check",
+  "canonical": "根据患者的饮食日记剔除患者怀疑会引起症状的食物"
+ },
+ "然后评估症状是否缓解": {
+  "label": "Check",
+  "canonical": "然后评估症状是否缓解"
+ },
+ "骨髓病性贫血": {
+  "label": "Disease",
+  "canonical": "骨髓病性贫血"
+ },
+ "髋关节评估": {
+  "label": "Disease",
+  "canonical": "髋关节评估"
+ },
+ "疼痛": {
+  "label": "Check",
+  "canonical": "疼痛"
+ },
+ "下肢短缩": {
+  "label": "Check",
+  "canonical": "下肢短缩"
+ },
+ "屈曲挛缩": {
+  "label": "Check",
+  "canonical": "屈曲挛缩"
+ },
+ "膝盖病变": {
+  "label": "Check",
+  "canonical": "膝盖病变"
+ },
+ "高原病": {
+  "label": "Disease",
+  "canonical": "高原病"
+ },
+ "缓慢海拔上升": {
+  "label": "Prevent",
+  "canonical": "缓慢海拔上升"
+ },
+ "必要时使用乙酰唑胺或地塞米松": {
+  "label": "Prevent",
+  "canonical": "必要时使用乙酰唑胺或地塞米松"
+ },
+ "麻痹性肠梗阻": {
+  "label": "Disease",
+  "canonical": "麻痹性肠梗阻"
+ },
+ "有时需进行平片检查": {
+  "label": "Check",
+  "canonical": "有时需进行平片检查"
+ },
+ "明显的腹部疼痛和压痛": {
+  "label": "Check",
+  "canonical": "明显的腹部疼痛和压痛"
+ },
+ "神志的改变": {
+  "label": "Check",
+  "canonical": "神志的改变"
+ },
+ "消化道出血（隐性的或明显的）": {
+  "label": "Check",
+  "canonical": "消化道出血（隐性的或明显的）"
+ },
+ "瘀斑": {
+  "label": "Check",
+  "canonical": "瘀斑"
+ },
+ "瘀点或紫癜": {
+  "label": "Check",
+  "canonical": "瘀点或紫癜"
+ },
+ "既往健康的患者近期服用药物或接触毒物后出现急性黄疸可能是由于药物或毒物所致": {
+  "label": "Check",
+  "canonical": "既往健康的患者近期服用药物或接触毒物后出现急性黄疸可能是由于药物或毒物所致"
+ },
+ "长期大量饮酒史提示 酒精性肝病": {
+  "label": "Check",
+  "canonical": "长期大量饮酒史提示 酒精性肝病"
+ },
+ "尤其是在出现典型临床表现时": {
+  "label": "Check",
+  "canonical": "尤其是在出现典型临床表现时"
+ },
+ "逐渐出现的黄疸伴有瘙痒": {
+  "label": "Check",
+  "canonical": "逐渐出现的黄疸伴有瘙痒"
+ },
+ "体重减轻和陶土色便提示肝内或肝外胆汁淤积": {
+  "label": "Check",
+  "canonical": "体重减轻和陶土色便提示肝内或肝外胆汁淤积"
+ },
+ "老年患者出现无痛性的黄疸伴有体重减轻和肿块及轻度瘙痒提示癌症所致的胆道梗阻": {
+  "label": "Check",
+  "canonical": "老年患者出现无痛性的黄疸伴有体重减轻和肿块及轻度瘙痒提示癌症所致的胆道梗阻"
+ },
+ "血液检查（胆红素": {
+  "label": "Check",
+  "canonical": "血液检查（胆红素"
+ },
+ "氨基转移酶": {
+  "label": "Check",
+  "canonical": "氨基转移酶"
+ },
+ "碱性磷酸酶）": {
+  "label": "Check",
+  "canonical": "碱性磷酸酶）"
+ },
+ "通常进行影像学检查": {
+  "label": "Check",
+  "canonical": "通常进行影像学检查"
+ },
+ "有时 活检 （经皮或经颈静脉入路）": {
+  "label": "Check",
+  "canonical": "有时 活检 （经皮或经颈静脉入路）"
+ },
+ "出现发热": {
+  "label": "Check",
+  "canonical": "出现发热"
+ },
+ "腹痛和腹部压痛：全血细胞计数和血培养": {
+  "label": "Check",
+  "canonical": "腹痛和腹部压痛：全血细胞计数和血培养"
+ },
+ "黑素瘤": {
+  "label": "Disease",
+  "canonical": "黑素瘤"
+ },
+ "A：不对称—不对称的外观": {
+  "label": "Symptom",
+  "canonical": "A：不对称—不对称的外观"
+ },
+ "B：边界—边界不规则（例如": {
+  "label": "Symptom",
+  "canonical": "B：边界—边界不规则（例如"
+ },
+ "非圆形或椭圆形）": {
+  "label": "Symptom",
+  "canonical": "非圆形或椭圆形）"
+ },
+ "C：颜色—痣的颜色不均一": {
+  "label": "Symptom",
+  "canonical": "C：颜色—痣的颜色不均一"
+ },
+ "颜色不寻常": {
+  "label": "Symptom",
+  "canonical": "颜色不寻常"
+ },
+ "或者颜色与患者其他的痣不同或更深": {
+  "label": "Symptom",
+  "canonical": "或者颜色与患者其他的痣不同或更深"
+ },
+ "D：直径—>6毫米": {
+  "label": "Symptom",
+  "canonical": "D：直径—>6毫米"
+ },
+ "E：进展—年龄大于30岁的患者出现新痣或者变化的痣": {
+  "label": "Symptom",
+  "canonical": "E：进展—年龄大于30岁的患者出现新痣或者变化的痣"
+ },
+ "近期增大或者形状改变": {
+  "label": "Symptom",
+  "canonical": "近期增大或者形状改变"
+ },
+ "表面特征或质地发生改变": {
+  "label": "Symptom",
+  "canonical": "表面特征或质地发生改变"
+ },
+ "周围皮肤的炎症反应": {
+  "label": "Symptom",
+  "canonical": "周围皮肤的炎症反应"
+ },
+ "可能有出血": {
+  "label": "Symptom",
+  "canonical": "可能有出血"
+ },
+ "破溃": {
+  "label": "Symptom",
+  "canonical": "破溃"
+ },
+ "瘙痒或触痛": {
+  "label": "Symptom",
+  "canonical": "瘙痒或触痛"
+ },
+ "病史和体格检查（即临床怀疑）": {
+  "label": "Check",
+  "canonical": "病史和体格检查（即临床怀疑）"
+ },
+ "皮肤镜检查": {
+  "label": "Check",
+  "canonical": "皮肤镜检查"
+ },
+ "活检及组织病理学检查": {
+  "label": "Check",
+  "canonical": "活检及组织病理学检查"
+ },
+ "实验室检查（例如": {
+  "label": "Check",
+  "canonical": "实验室检查（例如"
+ },
+ "乳酸脱氢酶": {
+  "label": "Check",
+  "canonical": "乳酸脱氢酶"
+ },
+ "肝功能检查）": {
+  "label": "Check",
+  "canonical": "肝功能检查）"
+ },
+ "影像学检查（胸部X线": {
+  "label": "Check",
+  "canonical": "影像学检查（胸部X线"
+ },
+ "CT及正电子发射断层扫描[PET]）": {
+  "label": "Check",
+  "canonical": "CT及正电子发射断层扫描[PET]）"
+ },
+ "Breslow厚度（精确至0.1毫米）": {
+  "label": "Check",
+  "canonical": "Breslow厚度（精确至0.1毫米）"
+ },
+ "是否存在溃疡": {
+  "label": "Check",
+  "canonical": "是否存在溃疡"
+ },
+ "皮肤有丝分裂率（每平方毫米有丝分裂数）": {
+  "label": "Check",
+  "canonical": "皮肤有丝分裂率（每平方毫米有丝分裂数）"
+ },
+ "深部和周边切缘状态（阳性或阴性": {
+  "label": "Check",
+  "canonical": "深部和周边切缘状态（阳性或阴性"
+ },
+ "并注明为原位或侵袭性黑色素瘤）": {
+  "label": "Check",
+  "canonical": "并注明为原位或侵袭性黑色素瘤）"
+ },
+ "是否存在微卫星灶": {
+  "label": "Check",
+  "canonical": "是否存在微卫星灶"
+ },
+ "是否存在单纯性促纤维增生性改变": {
+  "label": "Check",
+  "canonical": "是否存在单纯性促纤维增生性改变"
+ },
+ "淋巴血管（血管淋巴管）侵犯": {
+  "label": "Check",
+  "canonical": "淋巴血管（血管淋巴管）侵犯"
+ },
+ "嗜神经性或神经周围侵犯": {
+  "label": "Check",
+  "canonical": "嗜神经性或神经周围侵犯"
+ },
+ "I期和II期：局部原发性黑色素瘤": {
+  "label": "Check",
+  "canonical": "I期和II期：局部原发性黑色素瘤"
+ },
+ "III期：转移至区域淋巴结": {
+  "label": "Check",
+  "canonical": "III期：转移至区域淋巴结"
+ },
+ "IV期：远处转移性疾病": {
+  "label": "Check",
+  "canonical": "IV期：远处转移性疾病"
+ },
+ "鼻塞和鼻漏": {
+  "label": "Disease",
+  "canonical": "鼻塞和鼻漏"
+ },
+ "出现单侧鼻漏": {
+  "label": "Check",
+  "canonical": "出现单侧鼻漏"
+ },
+ "尤其当分泌物为脓性和血性时": {
+  "label": "Check",
+  "canonical": "尤其当分泌物为脓性和血性时"
+ },
+ "面部疼痛": {
+  "label": "Check",
+  "canonical": "面部疼痛"
+ },
+ "面部压痛或两者兼而有之": {
+  "label": "Check",
+  "canonical": "面部压痛或两者兼而有之"
+ },
+ "鼻衄": {
+  "label": "Disease",
+  "canonical": "鼻衄"
+ },
+ "血容量不足或失血性休克的体征": {
+  "label": "Check",
+  "canonical": "血容量不足或失血性休克的体征"
+ },
+ "抗凝剂的使用": {
+  "label": "Check",
+  "canonical": "抗凝剂的使用"
+ },
+ "出血性疾病在皮肤上的表现": {
+  "label": "Check",
+  "canonical": "出血性疾病在皮肤上的表现"
+ },
+ "直接按压或缩血管药浸润过的纱条无法止血": {
+  "label": "Check",
+  "canonical": "直接按压或缩血管药浸润过的纱条无法止血"
+ },
+ "多次复发者": {
+  "label": "Check",
+  "canonical": "多次复发者"
+ },
+ "尤其是无明显病因者": {
+  "label": "Check",
+  "canonical": "尤其是无明显病因者"
+ },
+ "龋齿": {
+  "label": "Disease",
+  "canonical": "龋齿"
+ },
+ "直接目视检查并谨慎使用牙科探针": {
+  "label": "Check",
+  "canonical": "直接目视检查并谨慎使用牙科探针"
+ },
+ "定期进行牙科 X 光检查": {
+  "label": "Check",
+  "canonical": "定期进行牙科 X 光检查"
+ },
+ "有时是特殊的辅助测试": {
+  "label": "Check",
+  "canonical": "有时是特殊的辅助测试"
+ },
+ "常规刷牙和使用牙线": {
+  "label": "Prevent",
+  "canonical": "常规刷牙和使用牙线"
+ },
+ "含氟的饮水或牙膏": {
+  "label": "Prevent",
+  "canonical": "含氟的饮水或牙膏"
+ },
+ "或者饮水和牙膏都加氟": {
+  "label": "Prevent",
+  "canonical": "或者饮水和牙膏都加氟"
+ },
+ "常规的专业洁治": {
+  "label": "Prevent",
+  "canonical": "常规的专业洁治"
+ },
+ "极少使用氯己定含漱和局部氟化物应用": {
+  "label": "Prevent",
+  "canonical": "极少使用氯己定含漱和局部氟化物应用"
  }
 }

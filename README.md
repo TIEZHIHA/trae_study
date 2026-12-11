@@ -73,9 +73,11 @@ Qdrant 不可用时自动退回 SQLite 向量表，状态如实标注 `sqlite-fa
 py -3 GUI.py                          # 启动服务
 py -3 -m models.train_all             # 训练 NER + 意图并导出资产
 py -3 -m models.train --ner-epochs 30 # 只训练
-py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA19 / VB1–VB8 / S1–S4）
+py -3 verify.py                       # 验收对照验证（V1–V8 / VA1–VA19 / VB1–VB9 / S1–S4）
 py -3 selfcheck.py                    # 对照打分表自检，输出 evidence/self-score.csv
 py -3 -m rag.ingest                   # RAG 灌库（--rebuild 全量重建；容器内同样可用）
+py -3 msd_crawl.py --source home --limit 400          # 默沙东专题采集（正文→RAG，列表项→图谱）
+py -3 msd_crawl.py --source professional --limit 260  # 专业版，补治疗/病因/预后章节
 ./pack_submission.ps1                 # 打包 dist/<编号>_<姓名>_A（排除权重/数据库/.env）
 py -3 -m backup.daemon                # 独立备份守护（容器里用）
 ```
@@ -117,6 +119,13 @@ py -3 -m backup.daemon                # 独立备份守护（容器里用）
 旧关系不会残留（同步详情里状态为 `updated`），历史版本不会在 `clean_kb` 里越攒越多。
 
 审核模式：`KB_REQUIRE_REVIEW=true` 时先入 `pending_kb`，调用 `/admin/kb/approve` 才进图谱。
+
+### 默沙东专题语料（2026-12-11 扩充）
+
+- `msd_crawl.py` 从官网 sitemap 按科室轮转抽样，遵守 robots、限速 0.5s/页、失败重试一次；URL 全部写回语料。
+- 已收录 567 篇专题（大众版 343、专业版 224），正文按「症状/诊断/治疗/病因/预后/并发症/预防」分节，共 5203 个检索片段。
+- 其中 348 篇的症状/检查/预防列表项转成结构化疾病记录入图，图谱规模 4100 节点 / 4857 关系。
+- 采集报告：`data/corpus/msd/report-home.json`、`report-professional.json`；失败页逐条记录原因。
 
 ## 备份与安全
 

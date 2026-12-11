@@ -23,11 +23,12 @@ STATUS_FILE = config.LOGS_DIR / "backup-status.json"
 REPORT_FILE = config.EVIDENCE_DIR / "backup-report.txt"
 
 # 纳入备份的范围
-INCLUDE_DIRS = ["kb", "backup", "web", "mobile", "docs", "resource",
-                "data/inbox", "data/train", "data/crawl_samples", "logs", "exports"]
+INCLUDE_DIRS = ["kb", "rag", "backup", "web", "mobile", "docs", "resource",
+                "data/inbox", "data/corpus", "data/train", "data/crawl_samples",
+                "logs", "exports"]
 INCLUDE_FILES = [
     "config.py", "schema.py", "storage.py", "clean.py", "segment.py",
-    "build_graph.py", "crawler.py", "resources.py", "runtime.py",
+    "build_graph.py", "crawler.py", "msd_crawl.py", "resources.py", "runtime.py",
     "qa_service.py", "GUI.py", "verify.py", "selfcheck.py",
     "requirements.txt", "README.md", "NOTES.md", "submission.json",
     ".env.example", "docker-compose.yml", "Dockerfile",

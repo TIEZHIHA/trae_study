@@ -1,0 +1,55 @@
+{
+  "source": "professional",
+  "requested": 11,
+  "ok": 0,
+  "inbox_written": 0,
+  "failed": 11,
+  "elapsed_s": 13.6,
+  "finished_at": "2026-12-11 16:52:03",
+  "failures": [
+    {
+      "url": "https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/chromium-deficiency",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/critical-care-medicine/approach-to-the-critically-ill-patient/critical-care-scoring-systems",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/eye-disorders/approach-to-the-ophthalmologic-patient/ophthalmic-anatomy",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/geriatrics/aging-and-quality-of-life/therapeutic-objectives-in-older-adults",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/chromium-toxicity",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/pediatrics/behavioral-problems-in-children/eating-behavior-in-children",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/clinical-pharmacology/concepts-in-pharmacotherapy/introduction-to-concepts-in-pharmacotherapy",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/genitourinary-disorders/approach-to-the-patient-with-urologic-issues/cystoscopy",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/critical-care-medicine/approach-to-the-critically-ill-patient/introduction-to-the-approach-to-the-critically-ill-patient",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/gynecology-and-obstetrics/abnormal-uterine-bleeding/introduction-to-abnormal-uterine-bleeding",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/professional/clinical-pharmacology/factors-affecting-response-to-medications/adherence-to-a-medication-regimen",
+      "reason": "未解析到有效小节"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+﻿[msd] source=home 待抓 400，已入库 3
+[1/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/bones 未解析到有效小节
+[3/400] SKIP https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/chromium-deficiency 未解析到有效小节
+[5/400] SKIP https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/effects-of-aging-on-the-eyes 未解析到有效小节
+[6/400] SKIP https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/arrhythmogenic-cardiomyopathies 未解析到有效小节
+[15/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/biology-of-the-mouth-and-teeth/biology-of-the-mouth 未解析到有效小节
+[20/400] ok=15 inbox=8 fail=5 19s
+[38/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/bladder 未解析到有效小节
+[39/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/effects-of-aging-on-the-female-reproductive-system 未解析到有效小节
+[40/400] ok=33 inbox=20 fail=7 40s
+[41/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/effects-of-aging-on-the-musculoskeletal-system 未解析到有效小节
+[45/400] SKIP https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/chromium-excess 未解析到有效小节
+[46/400] SKIP https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/effects-of-aging-on-the-ears-nose-and-throat 未解析到有效小节
+[47/400] SKIP https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/muscles-nerves-and-blood-vessels-of-the-eyes 未解析到有效小节
+[48/400] SKIP https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/artificial-pacemakers 未解析到有效小节
+[53/400] SKIP https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/effects-of-aging-on-the-liver 未解析到有效小节
+[60/400] ok=47 inbox=28 fail=13 62s
+[79/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/cystoscopy 未解析到有效小节
+[80/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/female-external-genital-organs 未解析到有效小节
+[82/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/introduction-to-the-biology-of-the-musculoskeletal-system 未解析到有效小节
+[87/400] SKIP https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/introduction-to-biology-of-the-ears-nose-and-throat 未解析到有效小节
+[88/400] SKIP https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/protective-features-of-the-eyes 未解析到有效小节
+[94/400] SKIP https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/gallbladder-and-biliary-tract 未解析到有效小节
+[98/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/biology-of-the-mouth-and-teeth/effects-of-aging-on-the-mouth-and-teeth 未解析到有效小节
+[99/400] SKIP https://www.msdmanuals.cn/home/older-people-s-health-issues/aging-and-quality-of-life/therapeutic-objectives-in-older-adults 未解析到有效小节
+[100/400] ok=79 inbox=49 fail=21 103s
+[120/400] ok=99 inbox=61 fail=21 123s
+[123/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/joints 未解析到有效小节
+[129/400] SKIP https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/structure-and-function-of-the-eyes 未解析到有效小节
+[140/400] ok=117 inbox=67 fail=23 145s
+[160/400] ok=137 inbox=79 fail=23 166s
+[163/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/ligaments 未解析到有效小节
+[167/400] SKIP https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/fluoride-deficiency 未解析到有效小节
+[168/400] SKIP https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/throat 未解析到有效小节
+[171/400] SKIP https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/adrenal-gland-disorders/nonfunctional-adrenal-masses 未解析到有效小节
+[175/400] SKIP https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/overview-of-the-liver-and-gallbladder 未解析到有效小节
+[179/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/lip-and-tongue-swelling 未解析到有效小节
+[180/400] ok=151 inbox=86 fail=29 187s
+[200/400] ok=171 inbox=98 fail=29 208s
+[201/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/overview-of-the-female-reproductive-system 未解析到有效小节
+[203/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/muscles 未解析到有效小节
+[207/400] SKIP https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/fluoride-excess 未解析到有效小节
+[220/400] ok=188 inbox=104 fail=32 230s
+[240/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/overview-of-the-urinary-tract 未解析到有效小节
+[241/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/puberty-in-girls 未解析到有效小节
+[243/400] SKIP https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/tendons-and-bursae 未解析到有效小节
+[255/400] SKIP https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/blood-vessel-disorders-of-the-liver/congestive-hepatopathy 未解析到有效小节
+[257/400] SKIP https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/male-reproductive-function 未解析到有效小节
+[258/400] SKIP https://www.msdmanuals.cn/home/mental-health-disorders/anxiety-and-trauma-and-stressor-related-disorders/overview-of-trauma-and-stressor-related-disorders 未解析到有效小节
+[259/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/lips-and-sun-damage 未解析到有效小节
+[260/400] ok=221 inbox=123 fail=39 273s
+[278/400] SKIP https://www.msdmanuals.cn/home/skin-disorders/biology-of-the-skin/effects-of-aging-on-the-skin 未解析到有效小节
+[280/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/breast-disorders/breast-abscess 未解析到有效小节
+[289/400] SKIP https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/cardioversion-defibrillation 未解析到有效小节
+[290/400] SKIP https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/biology-of-the-endocrine-system/effects-of-aging-on-the-endocrine-system 未解析到有效小节
+[296/400] SKIP https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/puberty-in-boys 未解析到有效小节
+[300/400] ok=256 inbox=144 fail=44 313s
+[318/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/ureters 未解析到有效小节
+[319/400] SKIP https://www.msdmanuals.cn/home/women-s-health-issues/breast-disorders/breast-cysts 未解析到有效小节
+[320/400] ok=274 inbox=157 fail=46 335s
+[322/400] SKIP https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/overview-of-the-nervous-system 未解析到有效小节
+[328/400] SKIP https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/destroying-abnormal-heart-tissue-ablation 未解析到有效小节
+[329/400] SKIP https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/biology-of-the-endocrine-system/endocrine-disorders 未解析到有效小节
+[335/400] SKIP https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/structure-of-the-male-reproductive-system 未解析到有效小节
+[337/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-discomfort 未解析到有效小节
+[340/400] ok=289 inbox=165 fail=51 358s
+[357/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/urethra 未解析到有效小节
+[360/400] ok=308 inbox=179 fail=52 381s
+[361/400] SKIP https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/spinal-cord 未解析到有效小节
+[364/400] SKIP https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/iron-excess 未解析到有效小节
+[366/400] SKIP https://www.msdmanuals.cn/home/eye-disorders/conjunctival-and-scleral-disorders/overview-of-conjunctival-and-scleral-disorders 未解析到有效小节
+[367/400] SKIP https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/implantable-cardioverter-defibrillator-icd 未解析到有效小节
+[372/400] SKIP https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/blood-vessel-disorders-of-the-liver/overview-of-blood-vessel-disorders-of-the-liver 未解析到有效小节
+[373/400] SKIP https://www.msdmanuals.cn/home/lung-and-airway-disorders/biology-of-the-lungs-and-airways/chest-cavity 未解析到有效小节
+[376/400] SKIP https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-injury 未解析到有效小节
+[380/400] ok=321 inbox=187 fail=59 401s
+[396/400] SKIP https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/urinalysis-and-urine-culture 未解析到有效小节
+[400/400] ok=340 inbox=202 fail=60 424s
+[msd] 完成 ok=340 inbox=202 fail=60 424.4s -> D:\C\医药问答系统\data\corpus\msd\topics.jsonl

@@ -1,0 +1,251 @@
+{
+  "source": "home",
+  "requested": 400,
+  "ok": 340,
+  "inbox_written": 202,
+  "failed": 60,
+  "elapsed_s": 424.4,
+  "finished_at": "2026-12-11 16:09:42",
+  "failures": [
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/bones",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/chromium-deficiency",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/effects-of-aging-on-the-eyes",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/arrhythmogenic-cardiomyopathies",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/biology-of-the-mouth-and-teeth/biology-of-the-mouth",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/bladder",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/effects-of-aging-on-the-female-reproductive-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/effects-of-aging-on-the-musculoskeletal-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/chromium-excess",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/effects-of-aging-on-the-ears-nose-and-throat",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/muscles-nerves-and-blood-vessels-of-the-eyes",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/artificial-pacemakers",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/effects-of-aging-on-the-liver",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/cystoscopy",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/female-external-genital-organs",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/introduction-to-the-biology-of-the-musculoskeletal-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/introduction-to-biology-of-the-ears-nose-and-throat",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/protective-features-of-the-eyes",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/gallbladder-and-biliary-tract",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/biology-of-the-mouth-and-teeth/effects-of-aging-on-the-mouth-and-teeth",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/older-people-s-health-issues/aging-and-quality-of-life/therapeutic-objectives-in-older-adults",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/joints",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/eye-disorders/biology-of-the-eyes/structure-and-function-of-the-eyes",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/ligaments",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/fluoride-deficiency",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/ear-nose-and-throat-disorders/biology-of-the-ears-nose-and-throat/throat",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/adrenal-gland-disorders/nonfunctional-adrenal-masses",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/biology-of-the-liver-and-gallbladder/overview-of-the-liver-and-gallbladder",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/lip-and-tongue-swelling",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/overview-of-the-female-reproductive-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/muscles",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/fluoride-excess",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/overview-of-the-urinary-tract",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/biology-of-the-female-reproductive-system/puberty-in-girls",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/bone-joint-and-muscle-disorders/biology-of-the-musculoskeletal-system/tendons-and-bursae",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/blood-vessel-disorders-of-the-liver/congestive-hepatopathy",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/male-reproductive-function",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mental-health-disorders/anxiety-and-trauma-and-stressor-related-disorders/overview-of-trauma-and-stressor-related-disorders",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/lips-and-sun-damage",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/skin-disorders/biology-of-the-skin/effects-of-aging-on-the-skin",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/breast-disorders/breast-abscess",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/cardioversion-defibrillation",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/biology-of-the-endocrine-system/effects-of-aging-on-the-endocrine-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/puberty-in-boys",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/ureters",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/women-s-health-issues/breast-disorders/breast-cysts",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/overview-of-the-nervous-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/destroying-abnormal-heart-tissue-ablation",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/hormonal-and-metabolic-disorders/biology-of-the-endocrine-system/endocrine-disorders",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/men-s-health-issues/biology-of-the-male-reproductive-system/structure-of-the-male-reproductive-system",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-discomfort",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/urethra",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/spinal-cord",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/disorders-of-nutrition/minerals/iron-excess",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/eye-disorders/conjunctival-and-scleral-disorders/overview-of-conjunctival-and-scleral-disorders",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/abnormal-heart-rhythms/implantable-cardioverter-defibrillator-icd",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/liver-and-gallbladder-disorders/blood-vessel-disorders-of-the-liver/overview-of-blood-vessel-disorders-of-the-liver",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/lung-and-airway-disorders/biology-of-the-lungs-and-airways/chest-cavity",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-injury",
+      "reason": "未解析到有效小节"
+    },
+    {
+      "url": "https://www.msdmanuals.cn/home/urinary-tract-disorders/diagnosis-of-urinary-tract-disorders/urinalysis-and-urine-culture",
+      "reason": "未解析到有效小节"
+    }
+  ]
+}

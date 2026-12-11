@@ -70,26 +70,27 @@ def _ensure_table():
 
 
 def build_index(force=False):
-    """为图谱全部节点名建向量索引；已建且不强制则直接返回。"""
+    """为图谱节点名建向量索引；增量补建，只有 force=True 才全量重算。"""
     _ensure_table()
     conn = storage.get_conn()
-    have = conn.execute("SELECT COUNT(*) c FROM embeddings").fetchone()["c"]
-    total = conn.execute("SELECT COUNT(*) c FROM nodes").fetchone()["c"]
-    if not force and have == total and have > 0:
-        return {"indexed": have, "rebuilt": False}
     rows = conn.execute("SELECT label, name FROM nodes").fetchall()
-    conn.execute("DELETE FROM embeddings")
-    conn.commit()
-    names = [r["name"] for r in rows]
-    vectors = embed(names)
-    for row, vec in zip(rows, vectors):
+    if not rows:
+        return {"indexed": 0, "rebuilt": False}
+    existing = {r["ref"] for r in conn.execute("SELECT ref FROM embeddings")}
+    todo = [(r["label"], r["name"]) for r in rows
+            if force or f"{r['label']}:{r['name']}" not in existing]
+    if not todo:
+        return {"indexed": len(existing), "rebuilt": False}
+    vectors = embed([name for _, name in todo])
+    for (label, name), vec in zip(todo, vectors):
         conn.execute(
             "INSERT OR REPLACE INTO embeddings(ref, label, name, vec) VALUES(?,?,?,?)",
-            (f"{row['label']}:{row['name']}", row["label"], row["name"], json.dumps(vec)),
+            (f"{label}:{name}", label, name, json.dumps(vec)),
         )
     conn.commit()
     _INDEX_CACHE.clear()
-    return {"indexed": len(vectors), "rebuilt": True}
+    total = conn.execute("SELECT COUNT(*) c FROM embeddings").fetchone()["c"]
+    return {"indexed": total, "added": len(todo), "rebuilt": force}
 
 
 def search(query, topk=3, min_cos=None):

@@ -27,7 +27,7 @@
 ## 3. 做法
 
 ```
-data/inbox + crawl_samples + 45 份说明书 + clean_kb
+data/inbox + crawl_samples + 默沙东分节语料 + 45 份说明书 + clean_kb
   → rag.chunk        按「疾病/药品 + 小节」切块（≤420 字，重叠 60）
   → rag.ingest       sha1(text) 去重 → Ollama 向量化 → Qdrant + SQLite 镜像
   → rag.pipeline     查询向量化 → Qdrant 召回（实体过滤）→ 词面重排
@@ -78,9 +78,11 @@ docker compose exec -T app python -m rag.ingest        # 增量灌库
 | VB6 | `embed/search/rerank/generate/total` 五段耗时齐备 |
 | VB7 | `/rag` 页面可达，含检索脚本与证据区块 |
 | VB8 | 10 条真实问题至少 8 条在证据中召回预期关键词 |
+| VB9 | 默沙东语料 ≥500 篇、URL 全可溯源、索引 ≥3000 块 |
 
 ## 7. 已知边界
 
 - 本机 Ollama 只有 embedding 模型，未拉取 `qwen2.5:0.5b`，因此默认走抽取式；`RAG_LLM=1` 且模型就绪后自动切换，失败仍降级。
 - 抽取式答案不做多跳推理，只摘与问题最相关的原句；复杂归纳仍需图谱链路或人工。
-- SQLite 镜像保存 1024 维向量，库体积会随片段数增长；当前 830 块量级可接受，扩到万级应只保留 Qdrant。
+- SQLite 镜像保存 1024 维向量，库体积会随片段数增长；当前 5203 块量级仍可接受，扩到数万级应只保留 Qdrant。
+- 语料扩充走 `msd_crawl.py`：sitemap 按科室轮转抽样，正文分节入库，列表项进图谱；567 篇专题、5203 个片段。

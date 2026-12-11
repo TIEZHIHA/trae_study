@@ -1,0 +1,67 @@
+﻿[msd] source=professional 待抓 260，已入库 343
+[20/260] ok=20 inbox=17 fail=0 56s
+[21/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/chromium-deficiency 未解析到有效小节
+[28/260] SKIP https://www.msdmanuals.cn/professional/critical-care-medicine/approach-to-the-critically-ill-patient/critical-care-scoring-systems 未解析到有效小节
+[33/260] SKIP https://www.msdmanuals.cn/professional/eye-disorders/approach-to-the-ophthalmologic-patient/ophthalmic-anatomy 未解析到有效小节
+[36/260] SKIP https://www.msdmanuals.cn/professional/geriatrics/aging-and-quality-of-life/therapeutic-objectives-in-older-adults 未解析到有效小节
+[40/260] ok=36 inbox=29 fail=4 80s
+[46/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/chromium-toxicity 未解析到有效小节
+[48/260] SKIP https://www.msdmanuals.cn/professional/pediatrics/behavioral-problems-in-children/eating-behavior-in-children 未解析到有效小节
+[52/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/concepts-in-pharmacotherapy/introduction-to-concepts-in-pharmacotherapy 未解析到有效小节
+[60/260] SKIP https://www.msdmanuals.cn/professional/genitourinary-disorders/approach-to-the-patient-with-urologic-issues/cystoscopy 未解析到有效小节
+[78/260] SKIP https://www.msdmanuals.cn/professional/critical-care-medicine/approach-to-the-critically-ill-patient/introduction-to-the-approach-to-the-critically-ill-patient 未解析到有效小节
+[80/260] ok=71 inbox=57 fail=9 154s
+[87/260] SKIP https://www.msdmanuals.cn/professional/gynecology-and-obstetrics/abnormal-uterine-bleeding/introduction-to-abnormal-uterine-bleeding 未解析到有效小节
+[100/260] ok=90 inbox=70 fail=10 187s
+[102/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/factors-affecting-response-to-medications/adherence-to-a-medication-regimen 未解析到有效小节
+[120/260] ok=109 inbox=87 fail=11 216s
+[121/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/fluorine-deficiency 未解析到有效小节
+[135/260] SKIP https://www.msdmanuals.cn/professional/genitourinary-disorders/approach-to-the-patient-with-urologic-issues/urethral-dilation 未解析到有效小节
+[140/260] ok=127 inbox=99 fail=13 258s
+[146/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/fluorine-toxicity 未解析到有效小节
+[148/260] SKIP https://www.msdmanuals.cn/professional/pediatrics/behavioral-problems-in-children/temper-tantrums 未解析到有效小节
+[152/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/factors-affecting-response-to-medications/pharmacogenetics 未解析到有效小节
+[160/260] ok=144 inbox=112 fail=16 284s
+[167/260] SKIP https://www.msdmanuals.cn/professional/injuries-poisoning/bites-and-stings/centipede-and-millipede-bites 未解析到有效小节
+[174/260] SKIP https://www.msdmanuals.cn/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/overview-of-trauma-and-stressor-related-disorders 未解析到有效小节
+[177/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/factors-affecting-response-to-medications/tolerance-and-resistance 未解析到有效小节
+[180/260] ok=161 inbox=125 fail=19 309s
+[196/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/iodine-toxicity 未解析到有效小节
+[200/260] ok=180 inbox=140 fail=20 339s
+[202/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/pharmacodynamics/chemical-interactions 未解析到有效小节
+[204/260] SKIP https://www.msdmanuals.cn/professional/dental-disorders/dental-emergencies/mandibular-dislocation 未解析到有效小节
+[213/260] SKIP https://www.msdmanuals.cn/professional/hematology/anemias-caused-by-deficient-erythropoiesis/overview-of-decreased-erythropoiesis 未解析到有效小节
+[220/260] ok=197 inbox=154 fail=23 365s
+[221/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/iron-deficiency 未解析到有效小节
+[226/260] SKIP https://www.msdmanuals.cn/professional/cardiovascular-disorders/arrhythmogenic-cardiac-disorders/isolated-progressive-cardiac-conduction-disease 未解析到有效小节
+[227/260] SKIP https://www.msdmanuals.cn/professional/clinical-pharmacology/pharmacodynamics/dose-response-relationships 未解析到有效小节
+[240/260] ok=214 inbox=166 fail=26 392s
+[246/260] SKIP https://www.msdmanuals.cn/professional/nutritional-disorders/mineral-deficiency-and-toxicity/iron-toxicity 未解析到有效小节
+python.exe : Traceback (most recent call last):
+所在位置 行:15 字符: 878
++ ... \C\医药问答系统"; & "D:\C\python.exe" msd_crawl.py --source professional -- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\C\医药问答系统\msd_crawl.py", line 281, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\C\医药问答系统\msd_crawl.py", line 261, in main
+    if record["name"] not in used_names and write_inbox(record, inbox_dir, used_names):
+                                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C\医药问答系统\msd_crawl.py", line 207, in write_inbox
+    (Path(out_dir) / f"{record['name']}.md").write_text("\n".join(lines).rstrip() + "\n",
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                         encoding="utf-8")
+                                                         ^^^^^^^^^^^^^^^^^
+  File "D:\C\Lib\pathlib\_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C\Lib\pathlib\_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\C\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\C\\医药问答系统\\data\\inbox\\msd\\Lamin A\\C 心肌病.md'

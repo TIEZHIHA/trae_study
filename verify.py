@@ -6,7 +6,7 @@
 覆盖：
   通用 V1–V8
   方案 A VA1–VA19
-  方案 B VB1–VB8（RAG：Qdrant 状态 / 灌库幂等 / 检索 / 空问题兜底 / 引用 / 耗时 / 页面 / 质量）
+  方案 B VB1–VB9（RAG：Qdrant 状态 / 灌库幂等 / 检索 / 空问题兜底 / 引用 / 耗时 / 页面 / 质量 / 语料规模）
   静态 S1–S4
 
 状态说明：PASS 通过 / FAIL 不通过 / SKIP 环境不具备（不伪造 PASS）。
@@ -117,7 +117,7 @@ def v3_up_script():
 
 
 def v4_full_verify():
-    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB8 / S1–S4）"
+    return "PASS", "本日志即全量验证结果（V1–V8 / VA1–VA19 / VB1–VB9 / S1–S4）"
 
 
 def v5_cross_platform():
@@ -518,6 +518,25 @@ def vb7_rag_page():
         f"HTTP={code} 标记 {sum(k in html for k in keys)}/3"
 
 
+def vb9_corpus_scale():
+    """语料规模与可追溯：默沙东分节语料 ≥500 篇、URL 全部可回溯、RAG 块 ≥3000。"""
+    path = config.BASE_DIR / "data" / "corpus" / "msd" / "topics.jsonl"
+    if not path.exists():
+        return "FAIL", "data/corpus/msd/topics.jsonl 缺失"
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            records.append(json.loads(line))
+        except ValueError:
+            continue
+    traced = sum(1 for r in records if str(r.get("url", "")).startswith("https://www.msdmanuals.cn/"))
+    code, status = http_status("/api/rag/status", timeout=10)
+    chunks = int((status or {}).get("chunks") or 0)
+    ok = len(records) >= 500 and traced == len(records) and chunks >= 3000
+    return ("PASS" if ok else "FAIL"), \
+        f"语料 {len(records)} 篇（可追溯 {traced}），索引 {chunks} 块"
+
+
 # 检索质量回归：问题 -> 证据中必须出现的关键词（来自库内真实原文）
 RAG_EVAL = [
     ("阿莫西林一次吃多少", ["0.5g"]),
@@ -687,6 +706,7 @@ def main():
         ("VB6", "五段耗时", vb6_rag_timings),
         ("VB7", "RAG 页面可达", vb7_rag_page),
         ("VB8", "RAG 检索质量", vb8_rag_quality),
+        ("VB9", "语料规模与溯源", vb9_corpus_scale),
         ("D6", "PWA 可安装性", d6_pwa),
         ("S1", "SQL 注入面", s1_sql_injection),
         ("S2", "备份范围", s2_backup_scope),

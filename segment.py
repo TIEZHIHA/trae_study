@@ -39,6 +39,9 @@ def load_base_words():
     return words
 
 
+_LABEL_PRIORITY = {"Disease": 0, "Symptom": 1, "Drug": 2, "Check": 3, "Prevent": 4}
+
+
 def build_dict(force=False):
     """合并实体词典与基础词表，返回切分用词典。图谱变化后调用 force=True。"""
     global _DICT, _MAX_LEN
@@ -48,8 +51,9 @@ def build_dict(force=False):
     for name, label, canonical in all_names():
         if not name:
             continue
-        # 同一词优先保留疾病（避免药名覆盖疾病名）
-        if name in d and d[name][0] == "Disease":
+        # 同名多标签时按 疾病 > 症状 > 药品 > 检查 > 预防 取一个，避免“咳嗽”
+        # 这类同名实体被 Check 抢走，导致症状问句识别不到 Symptom
+        if name in d and _LABEL_PRIORITY.get(d[name][0], 9) <= _LABEL_PRIORITY.get(label, 9):
             continue
         d[name] = (label, canonical)
     for w in load_base_words():

@@ -150,6 +150,31 @@ def crawl_chunks():
     return out
 
 
+def msd_chunks():
+    """data/corpus/msd/topics.jsonl：默沙东分节正文（症状/诊断/治疗/并发症/预后/预防）。"""
+    path = config.BASE_DIR / "data" / "corpus" / "msd" / "topics.jsonl"
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        name = (rec.get("name") or "").strip()
+        if not name:
+            continue
+        for sec in rec.get("sections") or []:
+            body = (sec.get("text") or "").strip()
+            kind = (sec.get("kind") or "简介").strip()
+            if not body:
+                continue
+            text = f"{name}的{kind}：{body}" if kind != "简介" else f"{name}：{body}"
+            out.extend(make_chunks(f"msd:{rec.get('url', '')}", f"默沙东/{name}",
+                                   kind, name, text, [name]))
+    return out
+
+
 def clean_kb_chunks():
     """图谱清洗层：补齐 inbox 之外的来源（与 inbox 重复的文本后面会按 chunk_id 去重）。"""
     conn = storage.get_conn()
@@ -167,7 +192,8 @@ def clean_kb_chunks():
 def collect():
     """收集全部候选块，按 chunk_id 去重（同一段原文只保留首次出现的来源）。"""
     seen, out = set(), []
-    for group in (inbox_chunks(), crawl_chunks(), drug_label_chunks(), clean_kb_chunks()):
+    for group in (msd_chunks(), inbox_chunks(), crawl_chunks(),
+                  drug_label_chunks(), clean_kb_chunks()):
         for c in group:
             if c["chunk_id"] in seen:
                 continue

@@ -561,6 +561,15 @@
 - 修复：compose 增加 `ollama` 服务（复用 `medqa-ollama` 卷，11435 映射），app 改走 `http://ollama:11434`，up 双脚本自动拉模型；用 CDP 重截 demo-web/mobile/app（4100 节点/4857 关系，备份区块可见）；submission 补班级与 12-11 时间；`evidence/kb-sync.log` 补齐；新增 `metrics.csv`/`model_card.json`。
 - 结果：V1 Up=4，verify 40 PASS/0 FAIL/1 SKIP，自检 94/100。
 
+### 56. 2026-12-11 打包与自检并发导致 D6-6 假失败
+
+- 时间：18:20
+- 操作：`pack_submission.ps1` 与 `selfcheck.py` 在同一条命令里先后执行
+- 报错原文：`[FAIL] D6-6 必演用例 0.0 11 条符合预期`（13 条用例，2 条请求超时被记为 bad）
+- 根因：`selfcheck.http_json` 默认超时 3 秒；打包压缩 510 个文件时磁盘 I/O 争用，`/ask` 两次超过 3 秒，被当成状态不符。
+- 修复：D6-6 的 `/ask` 超时放宽到 30 秒，失败重试一次；打包与自检改为串行执行。
+- 结果：单独重跑自检 13/13，回到 94/100。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。

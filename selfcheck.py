@@ -261,7 +261,9 @@ def check_d6():
     bad = []
     if cases:
         for c in cases["cases"]:
-            r = http_json("/ask", "POST", {"question": c["question"]})
+            r = http_json("/ask", "POST", {"question": c["question"]}, timeout=30)
+            if not r:  # 打包/备份并发时首次请求可能超时，重试一次再判
+                r = http_json("/ask", "POST", {"question": c["question"]}, timeout=30)
             if not r or r["status"] != c["expect"]:
                 bad.append(c["question"])
     add("D6", "D6-6 必演用例", 3, grade_status(bool(cases) and not bad),

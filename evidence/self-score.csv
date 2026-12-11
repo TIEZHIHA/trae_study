@@ -4,7 +4,7 @@ D1,D1-2 目录树结构,1,PART,0.6,根目录平铺，未采用 src/ 子目录（
 D1,D1-3 元数据 id/name/scheme,1,PASS,1.0,26215150425/王茂麒/A
 D1,D1-4 元数据时间/仓库/备注,1,PASS,1.0,齐全
 D1,D1-5 必交 1–4 项,2,PASS,2.0,齐备
-D1,D1-6 必交 5–8 项,2,PASS,2.0,脚本齐全，证据 57 份
+D1,D1-6 必交 5–8 项,2,PASS,2.0,脚本齐全，证据 58 份
 D1,D1-7 无 .env 与真实密钥,1,PASS,1.0,无 .env
 D1,D1-8 无模型权重/数据库卷,1,PASS,1.0,无权重与库卷
 D2,D2-1 up.sh 存在,1,PASS,1.0,up.sh
@@ -20,7 +20,7 @@ D3,A2 分词与词典,4,PASS,4.0,分词=感冒药物治疗 -> 感冒/药物/治�
 D3,A3 建图,8,PASS,8.0,二次新增=0 方向异常=0 唯一索引=True 节点=4100
 D3,A4 模型训练,6,PASS,6.0,best_f1=1.0 曲线最大=1.0 curves.png=True
 D3,A5 问答链路,6,PASS,6.0,10 条用例全中，参数化查询=True
-D4,D4-1 目录监听,1,PASS,1.0,watcher=True last=
+D4,D4-1 目录监听,1,PASS,1.0,watcher=True last=2026-12-11 13:17:05 [timer] scanned=356 added=0 pending=0 el
 D4,D4-2 接口触发,1,PASS,1.0,scanned=356
 D4,D4-3 定时同步,1,PART,0.6,interval=10min（未等满一个周期，按设计给档）
 D4,D4-4 重复同步不增,3,PASS,3.0,二次新增=0

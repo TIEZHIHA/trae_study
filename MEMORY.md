@@ -553,6 +553,14 @@
 - 修复：改增量补建（只算缺失 ref），并在数据入图后主动预建；本次新增 2824 条，耗时约 12 分钟。
 - 结果：索引 4100/4100，D6-6 恢复 PASS，自检 94/100。
 
+### 55. 2026-12-11 对照官方打分表发现的三处提交风险
+
+- 时间：18:05
+- 操作：按 `_tmp/ref/.../方案AB_项目验收标准与100分打分表` 自查
+- 问题：① compose 只有 app/backup/qdrant，Ollama 是外部容器，验收机隔离起环境时 embedding 不可用、V1 只算 3 服务；② `demo-web.png` 仍是 1276 节点/1597 关系、377 题库，与当前库不一致，有 R5 演示造假风险；③ `submission.json` 的 class 空、submitted_at 停在 11-13。
+- 修复：compose 增加 `ollama` 服务（复用 `medqa-ollama` 卷，11435 映射），app 改走 `http://ollama:11434`，up 双脚本自动拉模型；用 CDP 重截 demo-web/mobile/app（4100 节点/4857 关系，备份区块可见）；submission 补班级与 12-11 时间；`evidence/kb-sync.log` 补齐；新增 `metrics.csv`/`model_card.json`。
+- 结果：V1 Up=4，verify 40 PASS/0 FAIL/1 SKIP，自检 94/100。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。

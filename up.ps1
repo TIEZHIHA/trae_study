@@ -18,6 +18,22 @@ function Wait-Health([int]$tries = 40) {
     return $false
 }
 
+function Ensure-Model {
+    try {
+        $tags = Invoke-RestMethod -Uri "http://127.0.0.1:11435/api/tags" -TimeoutSec 5
+        if ($tags.models.name -contains "qwen3-embedding:0.6b") { return }
+    } catch {}
+    Write-Host "[up] pulling qwen3-embedding:0.6b (first run, ~610MB)"
+    try {
+        Invoke-RestMethod -Uri "http://127.0.0.1:11435/api/pull" -Method Post `
+            -ContentType "application/json" `
+            -Body '{"model":"qwen3-embedding:0.6b","stream":false}' -TimeoutSec 1800 | Out-Null
+        Write-Host "[up] embedding model ready"
+    } catch {
+        Write-Host "[up] model pull skipped: $($_.Exception.Message)"
+    }
+}
+
 function Ensure-Rag {
     try {
         $s = Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/rag/status" -TimeoutSec 5
@@ -37,6 +53,7 @@ if ($Docker) {
     docker compose up -d --wait
     if ($LASTEXITCODE -ne 0) { Write-Host "[up] docker compose failed"; exit 1 }
     if (-not (Wait-Health 90)) { exit 1 }
+    Ensure-Model
 } else {
     py -3 -c "import fastapi, uvicorn, torch" 2>$null
     if ($LASTEXITCODE -ne 0) {

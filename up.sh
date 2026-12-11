@@ -6,6 +6,13 @@ cd "$(dirname "$0")"
 if [ "${1:-}" = "--docker" ]; then
   echo "[up] docker compose up -d --wait"
   docker compose up -d --wait
+  if ! curl -sf http://127.0.0.1:11435/api/tags 2>/dev/null | grep -q "qwen3-embedding:0.6b"; then
+    echo "[up] 拉取 qwen3-embedding:0.6b（首次约 610MB）"
+    curl -sf -X POST http://127.0.0.1:11435/api/pull \
+      -H "Content-Type: application/json" \
+      -d '{"model":"qwen3-embedding:0.6b","stream":false}' >/dev/null \
+      || echo "[up] 模型拉取失败，RAG 将跳过"
+  fi
 else
   if ! python3 -c "import fastapi, uvicorn, torch" 2>/dev/null; then
     echo "[up] 安装依赖"

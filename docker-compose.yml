@@ -14,8 +14,8 @@ services:
       KB_SYNC_INTERVAL_MIN: "10"
       KB_REQUIRE_REVIEW: "false"
       ENABLE_MODEL: "true"
-      # 本地 Ollama 跑在宿主机 11435（Windows 版 Ollama 占用 11434）
-      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11435}
+      # 本地 Ollama 由 compose 的 ollama 服务提供；宿主机也可用 11435 访问
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
       # RAG（方案 B）：容器内走 compose 网络访问 qdrant
       QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
       RAG_LLM: ${RAG_LLM:-0}
@@ -62,6 +62,22 @@ services:
       - medqa-qdrant:/qdrant/storage
     restart: unless-stopped
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: medqa_ollama
+    ports:
+      - "11435:11434"
+    volumes:
+      - medqa-ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
 volumes:
   medqa-data:
   medqa-qdrant:
+  medqa-ollama:
+    name: medqa-ollama

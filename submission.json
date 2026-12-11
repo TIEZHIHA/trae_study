@@ -1,9 +1,9 @@
 {
   "id": "26215150425",
   "name": "王茂麒",
-  "class": "",
+  "class": "26软工专升本1班",
   "scheme": "A",
-  "submitted_at": "2026-11-13T00:00:00+08:00",
+  "submitted_at": "2026-12-11T18:30:00+08:00",
   "repo_url": "https://github.com/TIEZHIHA/trae_study",
   "notes": "存储层用 SQLite 单文件替代 MongoDB + Neo4j；Docker 已可用，compose 运行 app/backup/qdrant 三服务；问答链路保留知识图谱（方案 A），并补充 Qdrant RAG 原文检索（方案 B），答案均带来源、不编造。",
   "integrity_hash": ""

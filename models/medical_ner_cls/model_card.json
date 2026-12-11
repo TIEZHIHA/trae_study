@@ -1,0 +1,19 @@
+{
+  "model": "BiLSTM NER + TextCNN intent",
+  "ner_best_f1": 1.0,
+  "intent_best_acc": 0.92,
+  "metrics": {
+    "best_ner_f1": 1.0,
+    "best_intent_acc": 0.92,
+    "samples": 5415
+  },
+  "epochs_logged": 33,
+  "ner_metric": "实体级 P/R/F1（BIO 片段解码后按实体匹配）",
+  "artifacts": [
+    "best_model.pt",
+    "metrics.jsonl",
+    "metrics.csv",
+    "curves.png"
+  ],
+  "selection_rule": "仅当 dev F1 创新高时覆盖 best_model.pt"
+}

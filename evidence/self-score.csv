@@ -20,7 +20,7 @@ D3,A2 分词与词典,4,PASS,4.0,分词=感冒药物治疗 -> 感冒/药物/治�
 D3,A3 建图,8,PASS,8.0,二次新增=0 方向异常=0 唯一索引=True 节点=4100
 D3,A4 模型训练,6,PASS,6.0,best_f1=1.0 曲线最大=1.0 curves.png=True
 D3,A5 问答链路,6,PASS,6.0,10 条用例全中，参数化查询=True
-D4,D4-1 目录监听,1,PASS,1.0,watcher=True last=2026-12-11 13:17:05 [timer] scanned=356 added=0 pending=0 el
+D4,D4-1 目录监听,1,PASS,1.0,watcher=True last=
 D4,D4-2 接口触发,1,PASS,1.0,scanned=356
 D4,D4-3 定时同步,1,PART,0.6,interval=10min（未等满一个周期，按设计给档）
 D4,D4-4 重复同步不增,3,PASS,3.0,二次新增=0
@@ -29,7 +29,7 @@ D4,D4-6 stats 四项,1,PASS,1.0,"{'inbox_files': 356, 'docs_processed': 455, 'qu
 D4,D4-7 审核开关,1,PASS,1.0,KB_REQUIRE_REVIEW -> pending
 D4,D4-8 同步日志,1,PASS,1.0,"['added', 'elapsed_ms', 'invalid', 'pending', 'questions', 'scanned', 'skipped', 'time', 'updated']"
 D5,D5-1 定时配置,2,PART,1.2,BACKUP_CRON_HOUR=3（宿主常驻线程，未跨天实跑）
-D5,D5-2/3/4 打包范围,2,PASS,2.0,包内 435 项，含导出/词典/语料
+D5,D5-2/3/4 打包范围,2,PASS,2.0,包内 436 项，含导出/词典/语料
 D5,D5-5/6 排除项,2,PASS,2.0,无 .env/.pt/.db
 D5,D5-7 敏感扫描拦截,2,PASS,2.0,注入探针 -> blocked
 D5,D5-8 认证与默认态,2,PASS,2.0,env 注入 + 默认 DRY_RUN=true

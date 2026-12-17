@@ -18,6 +18,7 @@ py -3 selfcheck.py    # 对照验收表自检，输出 evidence/self-score.csv
 ```
 
 `verify.py` 覆盖：通用 V1–V8、方案 A 专属 VA1–VA19、方案 B 专属 VB1–VB9、静态 S1–S4。
+实验报告见 `docs/实验报告.md`：方案 A/B 汇总，含数据规模、模型指标、RAG 降级实验与验收结果。
 
 默沙东专题语料：`msd_crawl.py` 采集 567 篇（大众 343 / 专业 224），分节正文进 RAG（5203 块），
 列表项进图谱（4100 节点 / 4857 关系）；URL 可溯源，采集报告在 `data/corpus/msd/report-*.json`。
@@ -54,7 +55,7 @@ py -3 -m models.train_all
 - 备份包排除 `.env`、`*.pt`、`*.db`、`*.pyc`；命中敏感正则（`sk-`、私钥、手机号、证件号、密码赋值）即中止。
 - 备份产物：`backups/backup-<时间戳>.tar.gz`；报告：`evidence/backup-report.txt`。
 
-## 6. 验收自查（2026-12-11）
+## 6. 验收自查（2026-12-17 复跑）
 
 | 维度 | 自评 | 说明 |
 | --- | --- | --- |

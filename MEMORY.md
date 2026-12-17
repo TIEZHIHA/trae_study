@@ -579,6 +579,15 @@
 - 修复：删除该一次性脚本（表名可枚举，不需要保留）；未改 S1 规则，避免降低检查强度。
 - 结果：复跑 `verify.py` 为 `PASS 40 / FAIL 0 / SKIP 1`，`selfcheck.py` 仍 94/100。
 
+### 58. 2026-12-17 D:\C\python 没有 pywin32，无法用 COM 导出 PDF
+
+- 时间：16:40
+- 操作：写 `_tmp/docx_pdf.py`，用 `win32com.client` 打开 Word 统计页数并导出 PDF 核对版式
+- 报错原文：`ModuleNotFoundError: No module named 'win32com'`
+- 根因：`D:\C\python.exe` 只装了 python-docx 与 pymupdf，没有 pywin32；为一次性核对去装一个 COM 绑定不值当。
+- 修复：改用 PowerShell 直接 `New-Object -ComObject Word.Application`，`ComputeStatistics(2)` 取页数、`ExportAsFixedFormat(..., 17)` 导 PDF，再用已装的 pymupdf 渲染成 PNG 逐页看。
+- 结果：11 页、正文汉字 5858、封面与两张数据表版式核对通过；`实验报告.docx` 与 `实验报告.md` 放到仓库根目录（外层），打包 511 个文件。
+
 ## 环境事实
 
 - 2026-12-04 起已安装 Docker Desktop 与本机 Ollama（`127.0.0.1:11434`）；旧记录“未安装 Docker”已失效。
